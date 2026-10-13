@@ -4,6 +4,9 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 First, run the development server:
 
+# Message from Ben - if you have just Git Pulled the whole project, you will first need to run "cd main/my-app"
+# This will change into the web app directory. If you don't your terminal won't find anything to run!
+
 ```bash
 npm run dev
 # or
