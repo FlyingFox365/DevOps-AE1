@@ -1,21 +1,27 @@
 import Image from "next/image";
+import Searchbar from "./search-bar";
 
 export default function Header() {
       return (
-      <header className="sticky w-full bg-[#CCCCFF]">
-            <div className="flex justify-center font-jua text-white py-4 pl-4 justify-start text-4xl">
-                  <Image
-                  src="/dish-icons/light-dish-icon.png"
-                  alt="DishIT Logo"
-                  width={100}
-                  height={100}
-                  priority
-                  />
-                  <p>
-                  DishIT!
-                  </p>
-            </div>
-            
-      </header>
+            <header className="sticky top-0 w-full bg-[#CCCCFF] border border-black">
+                  <div className="flex items-center justify-between py-4 px-4">
+                        <div className="flex items-center gap-2 font-jua text-white text-4xl">
+                              <ul>
+                               {/* PUT LINK TO HOMEPAGE HERE */}
+                              <Image
+                                    src="/dish-icons/light-dish-icon.png"
+                                    alt="DishIT Logo"
+                                    width={100}
+                                    height={100}
+                                    priority
+                              />
+                              <p>DishIT!</p>
+                              </ul>
+                        </div>
+                        <div className="absolute left-1/2 -translate-x-1/2 text-white">
+                              <Searchbar />
+                        </div>
+                  </div>
+            </header>
       );
 }
