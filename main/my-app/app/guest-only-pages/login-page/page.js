@@ -1,4 +1,11 @@
+"use client"
+import React from "react";
+
 export default function Login() {
+    const [email, setEmail] = React.useState("");
+    const [password, setPassword] = React.useState("");
+    const [error, setError] = React.useState(false);
+
     return (
         <div className="flex h-screen flex-col items-center justify-center bg-[#f3f2f5]">
 
@@ -10,6 +17,14 @@ export default function Login() {
                     </div>
                 </div>
 
+                <form onSubmit={(e) => {
+                    e.preventDefault();
+                    setError(false);
+                    if (email.trim() === "" || password.trim() === "") {
+                        setError(true);
+                    }
+                }}>
+
                     <div className="mb-5 text-left">
                         <label className="mb-[6px] block text-[14px]">
                             Your email
@@ -17,8 +32,10 @@ export default function Login() {
 
                         <input
                             type="email"
+                            onChange={(e) => setEmail(e.target.value)}
                             className="w-full rounded-md border border-[#ccc] bg-white p-[10px]"
                         />
+                        {!email.trim() && error && <p className="text-[#FF0000]">Please enter your email address</p>} 
                     </div>
 
                     <div className="mb-5 text-left">
@@ -29,7 +46,9 @@ export default function Login() {
                         <input
                             type="password"
                             className="w-full rounded-md border border-[#ccc] bg-white p-[10px]"
+                            onChange={(e) => setPassword(e.target.value)}
                         />
+                        {!password.trim() && error && <p className="text-[#FF0000]">Please enter your password</p>}
                     </div>
 
                     <button
@@ -54,7 +73,8 @@ export default function Login() {
                             Forgot password
                         </a>
                     </div>
-                </div>
+                </form>
             </div>
+        </div>
     );
 }
