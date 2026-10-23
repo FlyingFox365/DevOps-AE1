@@ -6,14 +6,14 @@ export default function Searchbar() {
       return (
             <div className="rounded-full bg-[#D9D9D] overflow-hidden relative w-[350px] h-[35px] border border-black">
                   <Image
-                        src="/searchbar-background.png"
+                        src="/ui-buttons/searchbar-background.png"
                         alt="DishIT Logo"
                         fill
                         className="absolute"
                   />
                   {/* Turn this into a button to initiate the search */}
                   <Image
-                        src="/search-button-icon.png"
+                        src="/ui-buttons/search-button-icon.png"
                         alt="DishIT Logo"
                         width={35}
                         height={35}

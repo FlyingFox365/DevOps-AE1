@@ -1,0 +1,18 @@
+import Image from "next/image";
+import Searchbar from "./search-bar";
+
+
+export default function Footer() {
+      return (
+            <footer className="fixed bottom-0 w-full bg-[#CCCCFF] py-3 px-3">
+                  <div className="center text-white bg-[#CCCCFF] flex items-center h-16 justify-between width-full pl-4 pr-4">
+                        <p>About Us</p>
+                        <p className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap">© 2023 DishIT. All rights reserved.</p>
+                        <div>
+                              <p>Registered Business Address</p>
+                              <p>Phone Number</p>
+                        </div>
+                  </div>
+            </footer>
+      );
+}
