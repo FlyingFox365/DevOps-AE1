@@ -14,17 +14,17 @@ export default function Searchbar() {
                   {/* Turn this into a button to initiate the search */}
                   <Image
                         src="/ui-buttons/search-button-icon.png"
-                        alt="DishIT Logo"
+                        alt="Magnifying Glass Button"
                         width={35}
                         height={35}
                         priority
-                        className="absolute right-0"
+                        className="absolute right-0 animate-icon-bounce"
                   />
 
                   <input 
                   type="text" 
                   placeholder="Find Your Next Meal" 
-                  className="absolute pl-2  top-1/2 -translate-y-1/2 bg-transparent border-none focus:outline-none">
+                  className="absolute pl-2  top-1/2 -translate-y-1/2 bg-transparent border-none focus:outline-none w-full pr-[35px]">
                         {/* Read/Write to this textbox to search */}
                   </input>
                   

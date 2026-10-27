@@ -24,3 +24,17 @@ body {
   color: var(--foreground);
   font-family: Jua, var(--font-sans), sans-serif;
 }
+
+@keyframes icon-bounce {
+    0%, 100% {
+        transform: translateY(-5px);
+    }
+
+    50% {
+        transform: translateY(0);
+    }
+}
+
+.animate-icon-bounce {
+    animation: icon-bounce 5s infinite;
+}
