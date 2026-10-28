@@ -7,15 +7,23 @@ export default function Login() {
     const [error, setError] = React.useState(false);
 
     return (
-        <div className="flex h-screen flex-col items-center justify-center bg-[#f3f2f5]">
+        <div className="flex h-screen">
 
-            <div className="w-[550px] rounded-xl bg-[#CCCCFF] p-[50px] text-center">
-                <div className="mb-5 text-center">
-                    
-                    <div className="mt-[6px] text-[40px] text-black">
-                        Welcome back
-                    </div>
+            <div className="flex w-full h-screen">
+                <div className = "w-1/2">
+                <img
+                src="/dishIT-login/pexels-klaus-nielsen-6287316.jpg"
+                className="w-full h-full object-cover"
+                />
                 </div>
+
+                <div className="w-1/2 flex items-center justify-start pl-40 bg-[#FFFDD0]">
+                <div className="w-[80%]">
+
+                    
+                    <div className="mb-12 text-[37px] text-black">
+                        Welcome back to DishIT
+                    </div>
 
                 <form onSubmit={(e) => {
                     e.preventDefault();
@@ -26,54 +34,56 @@ export default function Login() {
                 }}>
 
                     <div className="mb-5 text-left">
-                        <label className="mb-[6px] block text-[14px]">
+                        <label className="mb-[6px] block text-[20px]">
                             Your email
                         </label>
 
                         <input
                             type="email"
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full rounded-md border border-[#ccc] bg-white p-[10px]"
+                            className="w-full rounded-md border border-[#ccc] bg-white p-[8px]"
                         />
-                        {!email.trim() && error && <p className="text-[#FF0000]">Please enter your email address</p>} 
+                        {!email.trim() && error && <p className="text-sm text-[#FF0000]">Please enter your email address</p>} 
                     </div>
 
                     <div className="mb-5 text-left">
-                        <label className="mb-[6px] block text-[14px]">
+                        <label className="mb-[6px] block text-[20px]">
                             Your password
                         </label>
 
                         <input
                             type="password"
-                            className="w-full rounded-md border border-[#ccc] bg-white p-[10px]"
+                            className="w-full rounded-md border border-[#ccc] bg-white p-[8px]"
                             onChange={(e) => setPassword(e.target.value)}
                         />
-                        {!password.trim() && error && <p className="text-[#FF0000]">Please enter your password</p>}
+                        {!password.trim() && error && <p className="text-sm text-[#FF0000]">Please enter your password</p>}
                     </div>
 
                     <button
                         type="submit"
-                        className="mt-[10px] w-full cursor-pointer rounded-md border-0 bg-[#7E7AE6] p-3 text-white"
+                        className="mt-[10px] w-full cursor-pointer rounded-md border-0 bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8]"
                     >
                         Login
                     </button>
 
-                    <div className="mt-5 text-[14px]">
+                    <div className="mt-5 flex justify-between text-[14px]">
                         <a
                             href="/register"
-                            className="mt-[6px] block text-black no-underline"
+                            className="mt-[6px] block text-black no-underline hover:text-[#7E7AE6]"
                         >
                             Don't have an account?
                         </a>
 
                         <a
                             href="/reset"
-                            className="mt-[6px] block text-black no-underline"
+                            className="mt-[6px] block text-black no-underline hover:text-[#7E7AE6]"
                         >
                             Forgot password
                         </a>
                     </div>
-                </form>
+                </form>                
+                </div>
+                </div>
             </div>
         </div>
     );
