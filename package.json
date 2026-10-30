@@ -1,5 +1,8 @@
 {
   "devDependencies": {
     "cypress": "^16.2.1"
+  },
+  "dependencies": {
+    "@types/express": "^5.0.6"
   }
 }
