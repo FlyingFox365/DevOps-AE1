@@ -36,5 +36,5 @@ body {
 }
 
 .animate-icon-bounce {
-    animation: icon-bounce 5s infinite;
+    /* animation: icon-bounce 20s infinite; */
 }
