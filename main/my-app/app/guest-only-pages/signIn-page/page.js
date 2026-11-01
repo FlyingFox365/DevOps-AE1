@@ -1,5 +1,6 @@
 "use client"
 import React from "react";
+import Link from "next/link";
 
 export default function SignIn() {
     const [email, setEmail] = React.useState("");
@@ -57,12 +58,12 @@ export default function SignIn() {
                     </button>
 
                     <div className="mt-5 flex justify-between text-[14px]">
-                        <a
-                            href="/register"
+                        <Link
+                            href="/guest-only-pages/signUp-page"
                             className="mt-[6px] block text-black no-underline hover:text-[#7E7AE6]"
                         >
                             Don't have an account?
-                        </a>
+                        </Link>
 
                         <a
                             href="/reset"
