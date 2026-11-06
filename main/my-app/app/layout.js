@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono, Jua } from "next/font/google";
 import "./globals.css";
 import Header from "./components/header";
+import Footer from "./components/footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,13 +28,15 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${jua.variable} ${jua.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
+      className={`${jua.variable} ${jua.variable} h-full antialiased`}>
+      <body className="min-h-full max-h-full flex flex-col">
         <Header />
-        <main className="flex-1">
-          {children}
-        </main>
+        <div className="min-h-screen max-w-full border-x-20 border-[#CCCCFF] py-2 px-2">
+          <main className="flex-1">
+            {children}
+          </main>
+        </div>
+        <Footer />
       </body>
     </html>
   );
