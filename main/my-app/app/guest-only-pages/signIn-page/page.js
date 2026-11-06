@@ -65,12 +65,12 @@ export default function SignIn() {
                             Don't have an account?
                         </Link>
 
-                        <a
-                            href="/reset"
+                        <Link
+                            href="/guest-only-pages/reset-page"
                             className="mt-[6px] block text-black no-underline hover:text-[#7E7AE6]"
                         >
                             Forgot password
-                        </a>
+                        </Link>
                     </div>
                 </form>                
                 </div>
