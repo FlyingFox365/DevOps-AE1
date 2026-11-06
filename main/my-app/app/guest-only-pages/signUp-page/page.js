@@ -7,6 +7,8 @@ export default function SignUp() {
     const [password, setPassword] = React.useState("");
     const [error, setError] = React.useState(false);
     const [username, setUsername] = React.useState("");
+    const[invalidUsername, setInvalidUsername]=React.useState(false)
+    const[invalidPassword, setInvalidPassword]=React.useState(false)
 
     return (
         <div className="flex min-h-screen flex-col items-center justify-center bg-[#CCCCFF] py-10">
@@ -24,6 +26,12 @@ export default function SignUp() {
                     || username.trim() === "") {
                         setError(true);
                     }
+                    setInvalidUsername(username.trim() !== "" && (username.length < 8 
+                        || !/^[a-zA-Z][a-zA-Z0-9]+$/.test(username)) );
+
+                    setInvalidPassword(password.trim() !== "" && (password.length < 8 
+                        || !/(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).*/.test(password)) );
+
                 }}>
 
                     <div className="mb-5 text-left">
@@ -54,6 +62,7 @@ export default function SignUp() {
                             onChange={(e) => setUsername(e.target.value)}
                         />
                         {!username.trim() && error && <p className="text-sm text-[#FF0000]">Please enter a username</p>}
+                        {invalidUsername && <p className="text-sm text-[#FF0000]">Must contain minimum of 8 characters, using only letters or numbers and starting with a letter</p>}
                     </div>
 
                     <div className="mb-5 text-left">
@@ -69,6 +78,8 @@ export default function SignUp() {
                             onChange={(e) => setPassword(e.target.value)}
                         />
                         {!password.trim() && error && <p className="text-sm text-[#FF0000]">Please enter a password</p>}
+                        {invalidPassword && <p className="text-sm text-[#FF0000]">Must contain minimum of 8 characters, using minimum one lower and upper case letter and one special character</p>}
+
                     </div>
 
                     <button
