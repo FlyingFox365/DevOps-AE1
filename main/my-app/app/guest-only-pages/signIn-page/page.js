@@ -8,7 +8,7 @@ export default function SignIn() {
     const [error, setError] = React.useState(false);
 
     return (
-        <div className="flex h-screen flex-col items-center justify-center bg-[#CCCCFF]">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-[#CCCCFF] py-10">
 
                 <div className="w-[550px] rounded-xl bg-white p-[50px] text-center">
                     
@@ -29,6 +29,8 @@ export default function SignIn() {
                             Your email
                         </label>
 
+                    <p className="mb-3 text-sm text-[#666]">Please enter your email address</p> 
+
                         <input
                             type="email"
                             onChange={(e) => setEmail(e.target.value)}
@@ -41,6 +43,8 @@ export default function SignIn() {
                         <label className="mb-[6px] block text-[20px]">
                             Your password
                         </label>
+
+                        <p className="mb-3 text-sm text-[#666]">Please enter your password</p> 
 
                         <input
                             type="password"

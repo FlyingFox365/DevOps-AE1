@@ -9,11 +9,11 @@ export default function SignUp() {
     const [username, setUsername] = React.useState("");
 
     return (
-        <div className="flex h-screen flex-col items-center justify-center bg-[#CCCCFF]">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-[#CCCCFF] py-10">
 
-                <div className="w-[550px] rounded-xl bg-white px-[50px] py-[15px] text-center">
+                <div className="w-[550px] rounded-xl bg-white p-[50px] text-center">
                     
-                    <div className="mb-4 text-[37px] text-black">
+                    <div className="mb-12 text-[37px] text-black">
                         Welcome to DishIT
                     </div>
 
@@ -31,6 +31,8 @@ export default function SignUp() {
                             Email Address
                         </label>
 
+                        <p className="mb-3 text-sm text-[#666]">Please provide an email address for your account</p> 
+
                         <input
                             type="email"
                             onChange={(e) => setEmail(e.target.value)}
@@ -43,6 +45,8 @@ export default function SignUp() {
                         <label className="mb-[6px] block text-[20px]">
                             Username
                         </label>
+
+                         <p className="mb-3 text-sm text-[#666]">Please provide a username for your account</p> 
 
                         <input
                             type="text"
@@ -57,12 +61,14 @@ export default function SignUp() {
                             Password
                         </label>
 
+                        <p className="mb-3 text-sm text-[#666]">Please provide a password for your account</p> 
+
                         <input
                             type="password"
                             className="w-full rounded-md border border-[#ccc] bg-[#F2F2F2] p-[8px]"
                             onChange={(e) => setPassword(e.target.value)}
                         />
-                        {!password.trim() && error && <p className="text-sm text-[#FF0000]">Please enter your password</p>}
+                        {!password.trim() && error && <p className="text-sm text-[#FF0000]">Please enter a password</p>}
                     </div>
 
                     <button
