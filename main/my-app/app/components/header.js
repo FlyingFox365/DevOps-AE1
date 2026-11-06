@@ -13,7 +13,7 @@ const [dishColorChange, setDishColorChange] = useState(false);
 
 return (
       
-      <header className="fixed top-0 left-0 z-50 w-screen bg-[#CCCCFF]">
+      <header className="sticky top-0 w-full z-50 bg-[#CCCCFF]">
             <div className="grid grid-cols-3 items-center w-full px-4 py-4">
 
             <div className="flex justify-start">
