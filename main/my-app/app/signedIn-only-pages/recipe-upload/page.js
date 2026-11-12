@@ -1,14 +1,49 @@
-export default function RecipeUpload(){
-    return (
+"use client"
+import React from "react";
+
+export default function RecipeUpload(){    
+
+    const[uploadedImage,setUploadedImage]=React.useState()
+
+    function selectImage(event) {
+        setUploadedImage(URL.createObjectURL(event.target.files[0]))
+    }
+
+     let image
+     let imageLayout
+
+    if(uploadedImage){
+        image = uploadedImage
+        imageLayout = "w-[300px] h-[300px] object-cover -m-[50px] max-w-none"        
+    }
+
+    else{
+        image ="/upload-icons/upload-icon.svg"
+        imageLayout = "w-[150px] h-[100px] ml-5"
+    }
+    
+    return ( 
         <div className="flex items-start gap-[200px]">
         
         <div className="w-[300px] h-[300px] bg-gray-300 p-[50px] ml-20 mt-15">
+
+        <label htmlFor="recipeImage">
         
-        <img src="/upload-icons/upload-icon.svg" alt="Upload Icon" className="w-[150px] h-[100px] ml-5"/>
+        <img src={image} alt="Recipe Image" className={imageLayout}/>
         
-        <p className="text-[30px] text-black ml-12">Upload Image</p>
+        {!uploadedImage && (<p className="text-[30px] text-black ml-12">Upload Image</p>)}
+
+        </label>
+
+        <input 
+            type="file"
+            className="mt-14 -ml-13"
+            accept="image/*"
+            id="recipeImage" 
+            onChange={selectImage}
+        />    
     
-        <div className="w-[300px] h-[10px] bg-gray-300 flex items-center p-[30px] -ml-12 mt-37">
+        <div className="w-[300px] h-[10px] bg-gray-300 flex items-center p-[30px] -ml-12 mt-15">
             
             <p className="text-[20px] text-black -ml-5">Recipe Name</p>
             
