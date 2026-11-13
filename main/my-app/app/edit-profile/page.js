@@ -9,9 +9,13 @@ export default async function editProfile() {
             <div className="text-black">
                   <p>Edit Profile</p>
 
-                  <p>Name: {session.user.name}</p>
-
                   <p>Email: {session.user.email}</p>
+
+                  <p>Username: {session.user.username}</p>
+
+                  <p>Theme Preference: {session.user.theme}</p>
+
+                  <p>Account Type: {session.user.role}</p>
             </div>
       );
 }

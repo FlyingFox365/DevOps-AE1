@@ -5,16 +5,16 @@ export const dynamic = 'force-dynamic';
 export async function GET(request) {
 try {
       const { searchParams } = new URL(request.url);
-      const username = searchParams.get('email');
-      if (!username) {
+      const email = searchParams.get('email');
+      if (!email) {
             return Response.json(
-            { error: 'Username is required' },
+            { error: 'Email is required' },
             { status: 400 }
             );
       }
       const [rows] = await pool.query(
             'SELECT password_hash FROM users WHERE email = ? LIMIT 1',
-            [username]
+            [email]
       );
       if (rows.length === 0) {
             return Response.json(

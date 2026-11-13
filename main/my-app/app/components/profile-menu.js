@@ -1,13 +1,16 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
-import loggedIn from "../global-variables";
-import { signOut } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 
 export default function ProfileMenu({ isOpen }) {
       const [profileColorChange, setProfileColorChange] = useState(false);
       const [settingsColorChange, setSettingsColorChange] = useState(false);
       const [logoutColorChange, setLogoutColorChange] = useState(false);
+      const [loginColorChange, setLoginColorChange] = useState(false);
+      const { data: session, status } = useSession();
+      const isLoggedIn = !!session;
+
       return (
             <div className="absolute w-[50px] h-[50px]">
                               <div
@@ -84,44 +87,45 @@ export default function ProfileMenu({ isOpen }) {
                                                 Settings
                                                 </a></li>
                                           </button>
-
-                                          <button
-                                                className={`border-2 border-[#CCCCFF] rounded-lg
-                                                ${logoutColorChange ? " border-[#D9D9D9] " : "border-[#CCCCFF]"}`}
+                                          {!isLoggedIn && (
+                                                <button
+                                                className="border-2 border-[#CCCCFF] rounded-lg"
                                                 onClick={() => {
-                                                      setLogoutColorChange(!logoutColorChange);
-                                                      setLogoutColorChange(true);
-                                                      setTimeout(() => setLogoutColorChange(false), 150);
-                                                }}>
-                                                <li><a href="/guest-only-pages/signIn-page" className="flex flex-col items-center text-white">
-                                                <Image
-                                                src="/ui-buttons/logout.png"
-                                                alt="Logout Icon"
-                                                width={30}
-                                                height={30}
-                                                className="object-contain"
-                                                />
-                                                Log-In
-                                                </a></li>
-                                          </button>
+                                                      window.location.href = "/guest-only-pages/signIn-page";
+                                                }}
+                                                >
+                                                <li>
+                                                      <div className="flex flex-col items-center text-white">
+                                                            <Image
+                                                            src="/ui-buttons/login.png"
+                                                            alt="Login Icon"
+                                                            width={30}
+                                                            height={30}
+                                                            />
+                                                            Log-In
+                                                      </div>
+                                                </li>
+                                                </button>
+                                          )}
 
-                                          <button
-                                                className={`border-2 border-[#CCCCFF] rounded-lg
-                                                ${logoutColorChange ? " border-[#D9D9D9] " : "border-[#CCCCFF]"}`}
-                                                onClick={() => 
-                                                signOut({ callbackUrl: "/"
-                                                })}>
-                                                <li><a href="/" className="flex flex-col items-center text-white">
-                                                <Image
-                                                src="/ui-buttons/logout.png"
-                                                alt="Logout Icon"
-                                                width={30}
-                                                height={30}
-                                                className="object-contain"
-                                                />
-                                                Log-Out
-                                                </a></li>
-                                          </button>
+                                          {isLoggedIn && (
+                                                <button
+                                                className="border-2 border-[#CCCCFF] rounded-lg"
+                                                onClick={() => signOut({ redirectTo: "/" })}
+                                                >
+                                                <li>
+                                                      <div className="flex flex-col items-center text-white">
+                                                            <Image
+                                                            src="/ui-buttons/logout.png"
+                                                            alt="Logout Icon"
+                                                            width={30}
+                                                            height={30}
+                                                            />
+                                                            Log-Out
+                                                      </div>
+                                                </li>
+                                                </button>
+                                          )}
                                     </ul>
                               </div>
                   </div>  

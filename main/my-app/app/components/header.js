@@ -1,15 +1,20 @@
 "use client";
 
+import { auth } from "@/auth";
 import Image from "next/image";
 import Searchbar from "./search-bar";
 import ProfileMenu from "./profile-menu";
 import { useState } from "react";
+import { signOut, useSession } from "next-auth/react";
 
 export default function Header() {
 const [profileMenuState, setProfileMenuState] = useState(false);
 const [darkModeColorChange, setDarkModeColorChange] = useState(false);
 const [profileColorChange, setProfileColorChange] = useState(false);
 const [dishColorChange, setDishColorChange] = useState(false);
+const { data: session, status } = useSession();
+const isLoggedIn = !!session;
+
 
 return (
       
@@ -84,6 +89,17 @@ return (
                               height={50}
                         />
                         </button>
+
+                        {isLoggedIn && (
+                              <p className="text-white font-bold absolute -translate-x-1/5">
+                                    {session.user.username}
+                              </p>
+                        )}
+                        {!isLoggedIn && (
+                              <p className="text-white absolute -translate-x-1/5">
+                                    Guest Account
+                              </p>
+                        )}
 
                         <ProfileMenu isOpen={profileMenuState} />
                   </div>

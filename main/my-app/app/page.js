@@ -6,6 +6,7 @@ import { signIn } from "next-auth/react";
 export default function LandingPage() {
   const [usernames, setUsernames] = useState([]);
   const [error, setError] = useState('');
+  const [passwords, setPasswords] = useState([]);
 
   async function getUsernames() {
     try {
@@ -21,6 +22,7 @@ export default function LandingPage() {
       setError(err.message || 'No Emails Retrieved');
     }
   }
+
 
   async function handleAutoLogin() {
         await signIn("credentials", {
@@ -68,13 +70,9 @@ export default function LandingPage() {
 
         FOR TESTING SESSIONS PRESS THIS TO PRINT ALL EMAILS IN THE DATABASE
         <button onClick={getUsernames}>
-          Print Usernames
+          Print Emails
         </button>
         <p>{usernames.length > 0 ? `Usernames (${usernames.length}): ${usernames.join(', ')}` : 'No usernames to display'}</p>
-
-        <button onClick={handleAutoLogin}>
-            Test Login by logging in with a default user
-        </button>
     </div>
   );
 }
