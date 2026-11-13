@@ -4,6 +4,10 @@ import React from "react";
 export default function RecipeUpload(){    
 
     const[uploadedImage,setUploadedImage]=React.useState()
+    const[steps, setSteps]=React.useState([""])
+    const[currentSteps, setCurrentSteps]=React.useState(0)
+    const [ingredients, setIngredients] = React.useState([""])
+    const [currentIngredients, setCurrentIngredients] = React.useState(0)
 
     function selectImage(event) {
         setUploadedImage(URL.createObjectURL(event.target.files[0]))
@@ -22,7 +26,7 @@ export default function RecipeUpload(){
         imageLayout = "w-[150px] h-[100px] ml-5"
     }
     
-    return ( 
+    return (
         <div className="flex items-start gap-[200px]">
         
         <div className="w-[300px] h-[300px] bg-gray-300 p-[50px] ml-20 mt-15">
@@ -49,7 +53,7 @@ export default function RecipeUpload(){
             
             <input 
                 type="text" 
-                className="w-[130px] h-[30px] bg-white ml-5" 
+                className="w-[130px] h-[30px] bg-white ml-5"
             />
 
             </div>
@@ -60,25 +64,74 @@ export default function RecipeUpload(){
 
             <p className="mb-3 text-sm text-[#666]">Please provide all steps needed</p> 
 
-        <textarea className="block w-[300px] h-[25px] bg-white resize-none mb-2"></textarea>
+            <div className="flex items-start gap-[5px]">
 
-        <div className="flex gap-[10px]">
+            <p>{currentSteps + 1}.</p>
+
+        <textarea 
+            className="block w-[300px] h-[25px] bg-white resize-none mb-2"
+            value={steps[currentSteps]}
+            onChange={(e) => {
+            let currentNumOfSteps = 0
+            const newStepsArray = []
+
+            while (currentNumOfSteps < steps.length) {
+                if (currentNumOfSteps === currentSteps) {
+                    newStepsArray.push(e.target.value)
+                } else {
+                    newStepsArray.push(steps[currentNumOfSteps])
+                }
+                currentNumOfSteps++
+            }
+            setSteps(newStepsArray)
+        }}
+        >
+        </textarea>
+
+        </div>
+
+        <div className="flex gap-[10px] ml-[15px]">
 
         <button 
             type="button" 
-            className="block mt-[10px] w-[60px] h-[25px] cursor-pointer border-0 bg-white text-center text-[12px] hover:bg-gray-400">
+            className="block mt-[10px] w-[60px] h-[25px] cursor-pointer border-0 bg-white text-center text-[12px] hover:bg-gray-400"
+            onClick={() => {
+            if (currentSteps > 0) {
+                setCurrentSteps(currentSteps - 1)
+            }
+        }}
+            >
             Previous
         </button>
 
         <button
             type="button"
-            className="block mt-[10px] w-[70px] h-[25px] cursor-pointer border-0 bg-white text-center text-[12px] hover:bg-gray-400" >
+            className="block mt-[10px] w-[70px] h-[25px] cursor-pointer border-0 bg-white text-center text-[12px] hover:bg-gray-400" 
+            onClick={() => {
+            let currentNumOfSteps = 0
+            const newStepsArray = []
+
+            while (currentNumOfSteps < steps.length) {
+                newStepsArray.push(steps[currentNumOfSteps])
+                currentNumOfSteps++
+            }
+            newStepsArray.push("")
+            setSteps(newStepsArray)
+            setCurrentSteps(currentSteps + 1)
+        }}
+        >
             + Add step
         </button>
 
         <button 
             type="button" 
-            className="block mt-[10px] w-[45px] h-[25px] cursor-pointer border-0 bg-white text-center text-[12px] hover:bg-gray-400">
+            className="block mt-[10px] w-[45px] h-[25px] cursor-pointer border-0 bg-white text-center text-[12px] hover:bg-gray-400"
+            onClick={() => {
+            if (currentSteps < steps.length - 1) {
+                setCurrentSteps(currentSteps + 1)
+            }
+        }}
+            >
             Next
         </button>
 
@@ -86,27 +139,76 @@ export default function RecipeUpload(){
                     
             <h2 className="mt-[40px] text-[40px] text-black">Ingredients</h2>
 
-            <p className="mb-3 text-sm text-[#666]">Please provide all ingredients needed</p> 
+            <p className="mb-3 text-sm text-[#666]">Please provide all ingredients needed</p>
 
-        <textarea className="block w-[300px] h-[25px] bg-white resize-none mb-2"></textarea>
+            <div className="flex items-start gap-[5px]">
+            
+            <p>{currentIngredients + 1}.</p> 
 
-        <div className="flex gap-[10px]">
+        <textarea 
+            className="block w-[300px] h-[25px] bg-white resize-none mb-2"
+            value={ingredients[currentIngredients]}
+            onChange={(e) => {
+            let currentNumOfIngredients = 0
+            const newIngredientsArray = []
+
+            while (currentNumOfIngredients < ingredients.length) {
+                if (currentNumOfIngredients === currentIngredients) {
+                    newIngredientsArray.push(e.target.value)
+                } else {
+                    newIngredientsArray.push(ingredients[currentNumOfIngredients])
+                }
+                currentNumOfIngredients++
+            }
+            setIngredients(newIngredientsArray)
+        }}
+        >
+        </textarea>
+
+        </div>
+        
+        <div className="flex gap-[10px] ml-[15px]">
 
         <button 
             type="button" 
-            className="block mt-[10px] w-[60px] h-[25px] cursor-pointer border-0 bg-white text-center text-[12px] hover:bg-gray-400">
+            className="block mt-[10px] w-[60px] h-[25px] cursor-pointer border-0 bg-white text-center text-[12px] hover:bg-gray-400"
+            onClick={() => {
+            if (currentIngredients > 0) {
+                setCurrentIngredients(currentIngredients - 1)
+            }
+        }}
+            >
             Previous
         </button>
 
         <button 
             type="button" 
-            className="block mt-[10px] w-[100px] h-[25px] cursor-pointer border-0 bg-white text-center text-[12px] hover:bg-gray-400">
+            className="block mt-[10px] w-[100px] h-[25px] cursor-pointer border-0 bg-white text-center text-[12px] hover:bg-gray-400"
+            onClick={() => {
+            let currentNumOfIngredients = 0
+            const newIngredientsArray = []
+
+            while (currentNumOfIngredients < ingredients.length) {
+                newIngredientsArray.push(ingredients[currentNumOfIngredients])
+                currentNumOfIngredients++
+            }
+            newIngredientsArray.push("")
+            setIngredients(newIngredientsArray)
+            setCurrentIngredients(currentIngredients + 1)
+        }}
+        >
             + Add ingredient
         </button>
 
         <button 
             type="button" 
-            className="block mt-[10px] w-[45px] h-[25px] cursor-pointer border-0 bg-white text-center text-[12px] hover:bg-gray-400">
+            className="block mt-[10px] w-[45px] h-[25px] cursor-pointer border-0 bg-white text-center text-[12px] hover:bg-gray-400"
+            onClick={() => {
+            if (currentIngredients < ingredients.length - 1) {
+                setCurrentIngredients(currentIngredients + 1)
+            }
+        }}
+            >
             Next
         </button>
 
@@ -117,7 +219,6 @@ export default function RecipeUpload(){
         </button>
 
         </div> 
-
         </div>
         </div>
     )
