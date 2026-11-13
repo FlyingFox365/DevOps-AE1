@@ -1,25 +1,36 @@
 'use client'
 import Image from "next/image";
 import { useState } from 'react';
+import { signIn } from "next-auth/react";
 
 export default function LandingPage() {
   const [usernames, setUsernames] = useState([]);
   const [error, setError] = useState('');
+  const [passwords, setPasswords] = useState([]);
 
   async function getUsernames() {
     try {
-      const response = await fetch('/api/users');
+      const response = await fetch('/api/email');
       const body = await response.text();
       const data = body ? JSON.parse(body) : {};
       if (!response.ok) {
-        throw new Error(data.error || 'Could not load usernames');
+        throw new Error(data.error || 'Could not load emails');
       }
       setError('');
-      setUsernames(data.usernames || []);
+      setUsernames(data.emails || []);
     } catch (err) {
-      setError(err.message || 'No UserNames Retrieved');
+      setError(err.message || 'No Emails Retrieved');
     }
   }
+
+
+  async function handleAutoLogin() {
+        await signIn("credentials", {
+            email: "test@dishit.com",
+            password: "password123",
+            redirectTo: "/edit-profile",
+        });
+    }
 
   return (
     <div className="flex flex-col flex-1 w-full items-center justify-center bg-zinc-50 dark:bg-black">
@@ -57,9 +68,9 @@ export default function LandingPage() {
         </div>
 
 
-        FOR TESTING SESSIONS PRESS THIS TO PRINT ALL USERNAMES IN THE DATABASE
+        FOR TESTING SESSIONS PRESS THIS TO PRINT ALL EMAILS IN THE DATABASE
         <button onClick={getUsernames}>
-          Print Usernames
+          Print Emails
         </button>
         <p>{usernames.length > 0 ? `Usernames (${usernames.length}): ${usernames.join(', ')}` : 'No usernames to display'}</p>
     </div>
