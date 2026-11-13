@@ -155,7 +155,7 @@ export default function ProfileMenu({ isOpen }) {
                                                       setLogoutColorChange(true);
                                                       setTimeout(() => setLogoutColorChange(false), 150);
                                                 }}>
-                                                <li><a href="/" className="flex flex-col items-center text-white">
+                                                <li><a href="/guest-only-pages/signIn-page" className="flex flex-col items-center text-white">
                                                 <Image
                                                 src="/ui-buttons/logout.png"
                                                 alt="Logout Icon"
@@ -163,7 +163,7 @@ export default function ProfileMenu({ isOpen }) {
                                                 height={30}
                                                 className="object-contain"
                                                 />
-                                                Logout
+                                                Log-In
                                                 </a></li>
                                           </button>
                                     </ul>
