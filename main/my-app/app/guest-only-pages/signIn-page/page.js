@@ -1,11 +1,20 @@
 "use client"
 import React from "react";
 import Link from "next/link";
+import { signIn } from "next-auth/react";
 
 export default function SignIn() {
     const [email, setEmail] = React.useState("");
     const [password, setPassword] = React.useState("");
     const [error, setError] = React.useState(false);
+
+    async function attemptLogin(email, password) {
+        await signIn("credentials", {
+            email: email,
+            password: password,
+            redirectTo: "/edit-profile",
+        });
+    }
 
     return (
         <div className="flex min-h-screen flex-col items-center justify-center bg-[#CCCCFF] py-10">
@@ -21,6 +30,9 @@ export default function SignIn() {
                     setError(false);
                     if (email.trim() === "" || password.trim() === "") {
                         setError(true);
+                    }
+                    else {
+                        attemptLogin(email, password);
                     }
                 }}>
 

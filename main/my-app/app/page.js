@@ -9,16 +9,16 @@ export default function LandingPage() {
 
   async function getUsernames() {
     try {
-      const response = await fetch('/api/users');
+      const response = await fetch('/api/email');
       const body = await response.text();
       const data = body ? JSON.parse(body) : {};
       if (!response.ok) {
-        throw new Error(data.error || 'Could not load usernames');
+        throw new Error(data.error || 'Could not load emails');
       }
       setError('');
-      setUsernames(data.usernames || []);
+      setUsernames(data.emails || []);
     } catch (err) {
-      setError(err.message || 'No UserNames Retrieved');
+      setError(err.message || 'No Emails Retrieved');
     }
   }
 
@@ -66,7 +66,7 @@ export default function LandingPage() {
         </div>
 
 
-        FOR TESTING SESSIONS PRESS THIS TO PRINT ALL USERNAMES IN THE DATABASE
+        FOR TESTING SESSIONS PRESS THIS TO PRINT ALL EMAILS IN THE DATABASE
         <button onClick={getUsernames}>
           Print Usernames
         </button>
