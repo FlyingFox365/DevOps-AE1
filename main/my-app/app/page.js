@@ -1,6 +1,26 @@
+'use client'
 import Image from "next/image";
+import { useState } from 'react';
 
 export default function LandingPage() {
+  const [usernames, setUsernames] = useState([]);
+  const [error, setError] = useState('');
+
+  async function getUsernames() {
+    try {
+      const response = await fetch('/api/users');
+      const body = await response.text();
+      const data = body ? JSON.parse(body) : {};
+      if (!response.ok) {
+        throw new Error(data.error || 'Could not load usernames');
+      }
+      setError('');
+      setUsernames(data.usernames || []);
+    } catch (err) {
+      setError(err.message || 'No UserNames Retrieved');
+    }
+  }
+
   return (
     <div className="flex flex-col flex-1 w-full items-center justify-center bg-zinc-50 dark:bg-black">
         <div className="flex items-center gap-4 w-full justify-center">
@@ -35,6 +55,13 @@ export default function LandingPage() {
           />
           <p>Random Recipe</p>
         </div>
+
+
+        FOR TESTING SESSIONS PRESS THIS TO PRINT ALL USERNAMES IN THE DATABASE
+        <button onClick={getUsernames}>
+          Print Usernames
+        </button>
+        <p>{usernames.length > 0 ? `Usernames (${usernames.length}): ${usernames.join(', ')}` : 'No usernames to display'}</p>
     </div>
   );
 }
