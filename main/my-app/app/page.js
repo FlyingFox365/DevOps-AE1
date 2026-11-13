@@ -1,6 +1,7 @@
 'use client'
 import Image from "next/image";
 import { useState } from 'react';
+import { signIn } from "next-auth/react";
 
 export default function LandingPage() {
   const [usernames, setUsernames] = useState([]);
@@ -21,6 +22,13 @@ export default function LandingPage() {
     }
   }
 
+  async function handleAutoLogin() {
+        await signIn("credentials", {
+            email: "test@dishit.com",
+            password: "password123",
+            redirectTo: "/edit-profile",
+        });
+    }
 
   return (
     <div className="flex flex-col flex-1 w-full items-center justify-center bg-zinc-50 dark:bg-black">
@@ -63,6 +71,10 @@ export default function LandingPage() {
           Print Usernames
         </button>
         <p>{usernames.length > 0 ? `Usernames (${usernames.length}): ${usernames.join(', ')}` : 'No usernames to display'}</p>
+
+        <button onClick={handleAutoLogin}>
+            Test Login by logging in with a default user
+        </button>
     </div>
   );
 }
