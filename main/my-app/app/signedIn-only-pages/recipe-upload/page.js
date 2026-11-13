@@ -8,9 +8,15 @@ export default function RecipeUpload(){
     const[currentSteps, setCurrentSteps]=React.useState(0)
     const [ingredients, setIngredients] = React.useState([""])
     const [currentIngredients, setCurrentIngredients] = React.useState(0)
+    const[imageError,setImageError]=React.useState(false)
+    const[recipe,setRecipe]=React.useState("")
+    const[recipeError, setRecipeError]=React.useState(false);
+    const[stepsError, setStepsError] = React.useState(false)
+    const[ingredientsError, setIngredientsError] = React.useState(false)
 
     function selectImage(event) {
         setUploadedImage(URL.createObjectURL(event.target.files[0]))
+        setImageError(false)
     }
 
      let image
@@ -27,6 +33,39 @@ export default function RecipeUpload(){
     }
     
     return (
+
+        <form onSubmit={(e) => {
+            e.preventDefault();
+            setRecipeError(false);
+            setImageError(false)
+            setStepsError(false)
+            setIngredientsError(false)
+            if (recipe.trim() === "") {
+                setRecipeError(true);
+            }
+            if (!uploadedImage) {
+                setImageError(true)
+            }
+
+        let stepsCounter = 0
+    
+        while (stepsCounter < steps.length) {
+        if (steps[stepsCounter].trim() === "") {
+        setStepsError(true)
+        }
+        stepsCounter++
+    }
+
+        let ingredientsCounter = 0
+
+        while (ingredientsCounter < ingredients.length) {
+        if (ingredients[ingredientsCounter].trim() === "") {
+        setIngredientsError(true)
+    }
+    ingredientsCounter++
+}}}>
+
+
         <div className="flex items-start gap-[200px]">
         
         <div className="w-[300px] h-[300px] bg-gray-300 p-[50px] ml-20 mt-15">
@@ -37,6 +76,8 @@ export default function RecipeUpload(){
         
         {!uploadedImage && (<p className="text-[30px] text-black ml-12">Upload Image</p>)}
 
+        {imageError && (<p className="text-sm text-[#FF0000]">Please upload a recipe image</p>)}
+
         </label>
 
         <input 
@@ -46,7 +87,8 @@ export default function RecipeUpload(){
             id="recipeImage" 
             onChange={selectImage}
         />    
-    
+
+        <div>
         <div className="w-[300px] h-[10px] bg-gray-300 flex items-center p-[30px] -ml-12 mt-15">
             
             <p className="text-[20px] text-black -ml-5">Recipe Name</p>
@@ -54,8 +96,13 @@ export default function RecipeUpload(){
             <input 
                 type="text" 
                 className="w-[130px] h-[30px] bg-white ml-5"
+                value={recipe}
+                onChange={(e) => setRecipe(e.target.value)}
             />
+            </div>
 
+            {!recipe.trim() && recipeError && (<p className="mt-1 text-sm text-[#FF0000]">Please enter your recipe name</p>)}
+            
             </div>
             </div>
 
@@ -84,9 +131,20 @@ export default function RecipeUpload(){
                 currentNumOfSteps++
             }
             setSteps(newStepsArray)
-        }}
-        >
+            let checkStep = 0
+            let hasEmptyStep = false
+
+            while (checkStep < newStepsArray.length) {
+            if (newStepsArray[checkStep].trim() === "") {
+                hasEmptyStep = true
+            }
+            checkStep++
+        }
+            setStepsError(hasEmptyStep)
+        }}>
         </textarea>
+
+        {stepsError && <p className="text-sm text-[#FF0000]">Don't leave steps blank</p>}
 
         </div>
 
@@ -161,9 +219,20 @@ export default function RecipeUpload(){
                 currentNumOfIngredients++
             }
             setIngredients(newIngredientsArray)
-        }}
-        >
+            let checkIngredient = 0
+            let hasEmptyIngredient = false
+
+            while (checkIngredient < newIngredientsArray.length) {
+            if (newIngredientsArray[checkIngredient].trim() === "") {
+                hasEmptyIngredient = true
+            }
+            checkIngredient++
+        }
+            setIngredientsError(hasEmptyIngredient)
+        }}>
         </textarea>
+
+         {ingredientsError && (<p className="text-sm text-[#FF0000]">Don't leave ingredients blank</p>)}
 
         </div>
         
@@ -213,7 +282,7 @@ export default function RecipeUpload(){
         </button>
 
         <button 
-            type="button" 
+            type="submit" 
             className="ml-auto mt-[10px] w-[100px] h-[25px] bg-white cursor-pointer hover:bg-gray-400">
             Save recipe
         </button>
@@ -221,5 +290,6 @@ export default function RecipeUpload(){
         </div> 
         </div>
         </div>
+        </form>
     )
 }
