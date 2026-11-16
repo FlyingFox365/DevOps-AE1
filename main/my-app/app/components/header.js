@@ -6,6 +6,7 @@ import Searchbar from "./search-bar";
 import ProfileMenu from "./profile-menu";
 import { useState } from "react";
 import { signOut, useSession } from "next-auth/react";
+import { useTheme } from "./theme-provider";
 
 export default function Header() {
 const [profileMenuState, setProfileMenuState] = useState(false);
@@ -14,11 +15,12 @@ const [profileColorChange, setProfileColorChange] = useState(false);
 const [dishColorChange, setDishColorChange] = useState(false);
 const { data: session, status } = useSession();
 const isLoggedIn = !!session;
+const { theme, toggleTheme } = useTheme();
 
 
 return (
       
-      <header className="sticky top-0 w-full z-50 bg-[#CCCCFF]">
+      <header className="sticky top-0 w-full z-50 bg-[#CCCCFF] dark:bg-black">
             <div className="grid grid-cols-3 items-center w-full px-4 py-4">
 
             <div className="flex justify-start">
@@ -60,10 +62,13 @@ return (
                               setDarkModeColorChange(!darkModeColorChange);
                               setDarkModeColorChange(true);
                               setTimeout(() => setDarkModeColorChange(false), 150);
+                              toggleTheme()
                         }}
                   >
                         <Image
-                        src="/ui-buttons/light-to-dark.png"
+                        src={theme === "dark"
+                        ? "/ui-buttons/dark-to-light.png"
+                        : "/ui-buttons/light-to-dark.png"}
                         alt="Light/Dark Mode Filter Button"
                         width={50}
                         height={50}

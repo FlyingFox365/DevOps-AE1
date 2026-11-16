@@ -35,6 +35,9 @@ body {
     }
 }
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 .animate-icon-bounce {
     /* animation: icon-bounce 20s infinite; */
 }
+

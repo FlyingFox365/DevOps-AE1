@@ -27,46 +27,49 @@ export default function ProfileMenu({ isOpen }) {
                                     `}
                                     >
                                     <ul className="flex flex-col items-center space-y-4 py-4">
-
-                                          <button
-                                                className={`border-2 border-[#CCCCFF] rounded-lg
-                                                ${profileColorChange ? " border-[#D9D9D9] " : "border-[#CCCCFF]"}`}
-                                                onClick={() => {
-                                                      setProfileColorChange(!profileColorChange);
-                                                      setProfileColorChange(true);
-                                                      setTimeout(() => setProfileColorChange(false), 150);
-                                                }}>
-                                                <li><a href="/edit-profile" className="flex flex-col items-center text-white">
-                                                <Image
-                                                src="/ui-buttons/manage-profile.png"
-                                                alt="Manage Profile Icon"
-                                                width={30}
-                                                height={30}
-                                                className="object-contain"
-                                                />
-                                                Profile
-                                                </a></li>
-                                          </button>
-
-                                          <button
-                                                className={`border-2 border-[#CCCCFF] rounded-lg
-                                                ${profileColorChange ? " border-[#D9D9D9] " : "border-[#CCCCFF]"}`}
-                                                onClick={() => {
-                                                      setProfileColorChange(!profileColorChange);
-                                                      setProfileColorChange(true);
-                                                      setTimeout(() => setProfileColorChange(false), 150);
-                                                }}>
-                                                <li><a href="/my-recipes" className="flex flex-col items-center text-white">
-                                                <Image
-                                                src="/ui-buttons/recipe-icon.png"
-                                                alt="My Recipes Icon"
-                                                width={30}
-                                                height={30}
-                                                className="object-contain"
-                                                />
-                                                My Recipes
-                                                </a></li>
-                                          </button>
+                                          {isLoggedIn && (
+                                                <button
+                                                      className={`border-2 border-[#CCCCFF] rounded-lg
+                                                      ${profileColorChange ? " border-[#D9D9D9] " : "border-[#CCCCFF]"}`}
+                                                      onClick={() => {
+                                                            setProfileColorChange(!profileColorChange);
+                                                            setProfileColorChange(true);
+                                                            setTimeout(() => setProfileColorChange(false), 150);
+                                                      }}>
+                                                      <li><a href="/edit-profile" className="flex flex-col items-center text-white">
+                                                      <Image
+                                                      src="/ui-buttons/manage-profile.png"
+                                                      alt="Manage Profile Icon"
+                                                      width={30}
+                                                      height={30}
+                                                      className="object-contain"
+                                                      />
+                                                      Profile
+                                                      </a></li>
+                                                </button>
+                                          )}
+                                          {isLoggedIn && (
+                                                <button
+                                                      className={`border-2 border-[#CCCCFF] rounded-lg
+                                                      ${profileColorChange ? " border-[#D9D9D9] " : "border-[#CCCCFF]"}`}
+                                                      onClick={() => {
+                                                            setProfileColorChange(!profileColorChange);
+                                                            setProfileColorChange(true);
+                                                            setTimeout(() => setProfileColorChange(false), 150);
+                                                      }}>
+                                                      <li><a href="/my-recipes" className="flex flex-col items-center text-white">
+                                                      <Image
+                                                      src="/ui-buttons/recipe-icon.png"
+                                                      alt="My Recipes Icon"
+                                                      width={30}
+                                                      height={30}
+                                                      className="object-contain"
+                                                      />
+                                                      My Recipes
+                                                      </a></li>
+                                                </button>
+                                          )}
+                                          
                                           
                                           <button
                                                 className={`border-2 border-[#CCCCFF] rounded-lg

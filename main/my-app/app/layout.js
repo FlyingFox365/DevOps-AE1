@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "./components/header";
 import Footer from "./components/footer";
 import Providers from "./components/SessionProvider";
+import { ThemeProvider } from "./components/theme-provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,13 +34,15 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full max-h-full flex flex-col">
         <Providers>
-          <Header />
-          <div className="min-h-screen max-w-full border-x-20 border-[#CCCCFF] py-2 px-2">
-            <main className="flex-1">
-              {children}
-            </main>
-          </div>
-          <Footer />
+            <ThemeProvider>
+                <Header />
+              <div className="min-h-screen max-w-full border-x-20 border-[#CCCCFF] py-2 px-2">
+                <main className="flex-1">
+                  {children}
+                </main>
+              </div>
+              <Footer />
+            </ThemeProvider>
         </Providers>
       </body>
     </html>
