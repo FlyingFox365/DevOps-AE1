@@ -33,7 +33,7 @@ export default function LandingPage() {
     }
 
   return (
-    <div className="flex flex-col flex-1 w-full items-center justify-center bg-zinc-50 dark:bg-black">
+    <div className="flex flex-col flex-1 w-full items-center justify-center dark:bg-black">
         <div className="flex items-center gap-4 w-full justify-center">
           <Image
           src="/placeholder-items/pizza.png"
