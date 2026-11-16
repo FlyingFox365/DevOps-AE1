@@ -17,9 +17,9 @@ export default function SignIn() {
     }
 
     return (
-        <div className="flex min-h-screen flex-col items-center justify-center bg-[#CCCCFF] py-10">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-white dark:bg-[#121212] py-10">
 
-                <div className="w-[550px] rounded-xl bg-white p-[50px] text-center">
+                <div className="w-[550px] rounded-xl bg-[#CCCCFF] p-[50px] text-center">
                     
                     <div className="mb-12 text-[37px] text-black">
                         Welcome back to DishIT

@@ -5,6 +5,7 @@ import { signOut, useSession } from "next-auth/react";
 
 export default function ProfileMenu({ isOpen }) {
       const [profileColorChange, setProfileColorChange] = useState(false);
+      const [recipeColorChange, setRecipeColorChange] = useState(false);
       const [settingsColorChange, setSettingsColorChange] = useState(false);
       const [logoutColorChange, setLogoutColorChange] = useState(false);
       const [loginColorChange, setLoginColorChange] = useState(false);
@@ -19,6 +20,7 @@ export default function ProfileMenu({ isOpen }) {
                                     absolute left-1/2 -translate-x-1/2 z-50 w-max px-1
                                     bg-[#CCCCFF] rounded-lg
                                     origin-top transition-all duration-250 ease-out
+                                    dark:bg-[#37305C]
                                     ${
                                           isOpen
                                                 ? "opacity-100 scale-100"
@@ -29,8 +31,8 @@ export default function ProfileMenu({ isOpen }) {
                                     <ul className="flex flex-col items-center space-y-4 py-4">
                                           {isLoggedIn && (
                                                 <button
-                                                      className={`border-2 border-[#CCCCFF] rounded-lg
-                                                      ${profileColorChange ? " border-[#D9D9D9] " : "border-[#CCCCFF]"}`}
+                                                      className={`border-2 border-[#CCCCFF] dark:border-[#37305C] rounded-lg
+                                                      ${profileColorChange ? "border-[#D9D9D9] dark:border-[#D9D9D9]" : "border-[#CCCCFF] dark:border-[#37305C]"}`}
                                                       onClick={() => {
                                                             setProfileColorChange(!profileColorChange);
                                                             setProfileColorChange(true);
@@ -50,12 +52,12 @@ export default function ProfileMenu({ isOpen }) {
                                           )}
                                           {isLoggedIn && (
                                                 <button
-                                                      className={`border-2 border-[#CCCCFF] rounded-lg
-                                                      ${profileColorChange ? " border-[#D9D9D9] " : "border-[#CCCCFF]"}`}
+                                                      className={`border-2 border-[#CCCCFF] dark:border-[#37305C] rounded-lg
+                                                      ${recipeColorChange ? "border-[#D9D9D9] dark:border-[#D9D9D9]" : "border-[#CCCCFF] dark:border-[#37305C]"}`}
                                                       onClick={() => {
-                                                            setProfileColorChange(!profileColorChange);
-                                                            setProfileColorChange(true);
-                                                            setTimeout(() => setProfileColorChange(false), 150);
+                                                            setRecipeColorChange(!recipeColorChange);
+                                                            setRecipeColorChange(true);
+                                                            setTimeout(() => setRecipeColorChange(false), 150);
                                                       }}>
                                                       <li><a href="/my-recipes" className="flex flex-col items-center text-white">
                                                       <Image
@@ -72,14 +74,14 @@ export default function ProfileMenu({ isOpen }) {
                                           
                                           
                                           <button
-                                                className={`border-2 border-[#CCCCFF] rounded-lg
-                                                ${settingsColorChange ? " border-[#D9D9D9] " : "border-[#CCCCFF]"}`}
+                                                className={`border-2 border-[#CCCCFF] dark:border-[#37305C] rounded-lg
+                                                ${settingsColorChange ? "border-[#D9D9D9] dark:border-[#D9D9D9]" : "border-[#CCCCFF] dark:border-[#37305C]"}`}
                                                 onClick={() => {
                                                       setSettingsColorChange(!settingsColorChange);
                                                       setSettingsColorChange(true);
                                                       setTimeout(() => setSettingsColorChange(false), 150);
                                                 }}>
-                                                <li><a href="/" className="flex flex-col items-center text-white">
+                                                <li><a href="/settings-page" className="flex flex-col items-center text-white">
                                                 <Image
                                                 src="/ui-buttons/settings.png"
                                                 alt="Settings Icon"
@@ -92,8 +94,12 @@ export default function ProfileMenu({ isOpen }) {
                                           </button>
                                           {!isLoggedIn && (
                                                 <button
-                                                className="border-2 border-[#CCCCFF] rounded-lg"
+                                                className={`border-2 border-[#CCCCFF] dark:border-[#37305C] rounded-lg
+                                                ${loginColorChange ? "border-[#D9D9D9] dark:border-[#D9D9D9]" : "border-[#CCCCFF] dark:border-[#37305C]"}`}
                                                 onClick={() => {
+                                                      setLoginColorChange(!loginColorChange);
+                                                      setSettingsColorChange(true);
+                                                      setTimeout(() => setSettingsColorChange(false), 150);
                                                       window.location.href = "/guest-only-pages/signIn-page";
                                                 }}
                                                 >
@@ -113,9 +119,14 @@ export default function ProfileMenu({ isOpen }) {
 
                                           {isLoggedIn && (
                                                 <button
-                                                className="border-2 border-[#CCCCFF] rounded-lg"
-                                                onClick={() => signOut({ redirectTo: "/" })}
-                                                >
+                                                className={`border-2 border-[#CCCCFF] dark:border-[#37305C] rounded-lg
+                                                ${logoutColorChange ? "border-[#D9D9D9] dark:border-[#D9D9D9]" : "border-[#CCCCFF] dark:border-[#37305C]"}`}
+                                                onClick={() => {
+                                                      setLogoutColorChange(!logoutColorChange);
+                                                      setLogoutColorChange(true);
+                                                      setTimeout(() => setLogoutColorChange(false), 150);
+                                                      signOut({ redirectTo: "/" })}
+                                                }>
                                                 <li>
                                                       <div className="flex flex-col items-center text-white">
                                                             <Image

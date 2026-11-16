@@ -6,7 +6,7 @@ export default async function editProfile() {
             return <h1>You are not logged in!</h1>;
       }
       return (
-            <div className="text-black">
+            <div>
                   <p>Edit Profile</p>
 
                   <p>Email: {session.user.email}</p>

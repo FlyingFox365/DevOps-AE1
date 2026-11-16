@@ -11,7 +11,7 @@ export default function SignUp() {
     const[invalidPassword, setInvalidPassword]=React.useState(false)
 
     return (
-        <div className="flex min-h-screen flex-col items-center justify-center bg-[#CCCCFF] py-10">
+        <div className="flex flex-col items-center justify-center bg-[#CCCCFF] py-10">
 
                 <div className="w-[550px] rounded-xl bg-white p-[50px] text-center">
                     

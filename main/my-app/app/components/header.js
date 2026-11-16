@@ -20,7 +20,7 @@ const { theme, toggleTheme } = useTheme();
 
 return (
       
-      <header className="sticky top-0 w-full z-50 bg-[#CCCCFF] dark:bg-black">
+      <header className="sticky top-0 w-full z-50 bg-[#CCCCFF] dark:bg-[#37305C]">
             <div className="grid grid-cols-3 items-center w-full px-4 py-4">
 
             <div className="flex justify-start">
@@ -30,15 +30,17 @@ return (
                   >
                         <button
                         type="button"
-                        className={` rounded-lg border-2 "border-[#CCCCFF]
-                        ${dishColorChange ? "border-[#D9D9D9]" : "border-[#CCCCFF]"}`}
+                        className={` rounded-lg border-2 "border-[#CCCCFF] dark:border-[#37305C]
+                        ${dishColorChange ? "border-[#D9D9D9]" : "border-[#CCCCFF] dark:border-[#37305C]"}`}
                         onClick={() => {
                               setDishColorChange(!dishColorChange);
                               setDishColorChange(true);
                               setTimeout(() => setDishColorChange(false), 150);
                         }}>
                               <Image
-                              src="/dish-icons/light-dish-icon.png"
+                              src={theme === "dark"
+                              ? "/dish-icons/dark-dish-icon.png"
+                              : "/dish-icons/light-dish-icon.png"}
                               alt="DishIT Logo"
                               width={100}
                               height={100}
@@ -67,8 +69,8 @@ return (
                   >
                         <Image
                         src={theme === "dark"
-                        ? "/ui-buttons/dark-to-light.png"
-                        : "/ui-buttons/light-to-dark.png"}
+                        ? "/ui-buttons/dark-to-light2.png"
+                        : "/ui-buttons/light-to-dark2.png"}
                         alt="Light/Dark Mode Filter Button"
                         width={50}
                         height={50}

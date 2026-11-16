@@ -30,13 +30,27 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${jua.variable} h-full antialiased`}
     >
+
+      <head>
+          <script
+            dangerouslySetInnerHTML={{
+                __html: `
+                    (function() {
+                        const theme = localStorage.getItem("dishit-theme") || "light";
+                        document.documentElement.classList.toggle("dark", theme === "dark");
+                    })();
+                `,
+            }}
+        />
+      </head>
       <body className="min-h-full max-h-full flex flex-col">
         <Providers>
             <ThemeProvider>
                 <Header />
-              <div className="min-h-screen max-w-full border-x-20 border-[#CCCCFF] py-2 px-2">
+              <div className="min-h-screen max-w-full border-x-20 border-[#CCCCFF] dark:border-[#37305C] py-2 px-2 dark:bg-[#121212] dark:text-white">
                 <main className="flex-1">
                   {children}
                 </main>

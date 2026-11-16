@@ -13,7 +13,7 @@ useEffect(() => {
 }, []);
 
 useEffect(() => {
-      if (!theme) return;
+      if (theme === null) return;
 
       document.documentElement.classList.toggle("dark", theme === "dark");
       localStorage.setItem("dishit-theme", theme);
