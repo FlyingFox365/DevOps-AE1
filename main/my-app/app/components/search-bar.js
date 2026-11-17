@@ -1,5 +1,3 @@
-/* D9D9D9 */
-
 import Image from "next/image";
 import { useTheme } from "./theme-provider";
 
