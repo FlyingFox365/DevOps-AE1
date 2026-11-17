@@ -1,12 +1,15 @@
-/* D9D9D9 */
-
 import Image from "next/image";
+import { useTheme } from "./theme-provider";
 
 export default function Searchbar() {
+      const { theme } = useTheme();
+
       return (
-            <div className="rounded-full bg-[#D9D9D] overflow-hidden relative w-[350px] h-[35px] border border-black">
+            <div className="rounded-full bg-[#D9D9D] overflow-hidden relative w-[350px] h-[35px] border border-black dark:border-white">
                   <Image
-                        src="/ui-buttons/searchbar-background.png"
+                        src={theme === "dark"
+                        ? "/ui-buttons/dark-searchbar-background.png"
+                        : "/ui-buttons/searchbar-background.png"}
                         alt="DishIT Logo"
                         fill
                         className="absolute"
@@ -24,7 +27,7 @@ export default function Searchbar() {
                   <input 
                   type="text" 
                   placeholder="Find Your Next Meal" 
-                  className="absolute pl-2  top-1/2 -translate-y-1/2 bg-transparent border-none focus:outline-none w-full pr-[35px]">
+                  className="absolute pl-2  top-1/2 -translate-y-1/2 bg-transparent border-none focus:outline-none w-full pr-[35px] text-white">
                         {/* Read/Write to this textbox to search */}
                   </input>
                   

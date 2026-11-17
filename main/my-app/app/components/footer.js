@@ -4,8 +4,8 @@ import Searchbar from "./search-bar";
 
 export default function Footer() {
       return (
-            <footer className="w-full bg-[#CCCCFF] py-3 px-3 mt-auto">
-                  <div className="center text-white bg-[#CCCCFF] flex items-center h-16 justify-between width-full pl-4 pr-4">
+            <footer className="w-full bg-[#CCCCFF] dark:bg-[#37305C] py-3 px-3 mt-auto">
+                  <div className="center text-white bg-[#CCCCFF] dark:bg-[#37305C] flex items-center h-16 justify-between width-full pl-4 pr-4">
                         <div>
                               <p>About Us</p>
                               <p>Registered Business Address</p>

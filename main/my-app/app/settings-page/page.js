@@ -1,6 +1,6 @@
 export default function settings() {
       return (
-            <div className="text-black">
+            <div>
                   <p>Settings</p>
             </div>
       );

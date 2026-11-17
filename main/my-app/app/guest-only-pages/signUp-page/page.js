@@ -11,11 +11,11 @@ export default function SignUp() {
     const[invalidPassword, setInvalidPassword]=React.useState(false)
 
     return (
-        <div className="flex min-h-screen flex-col items-center justify-center bg-[#CCCCFF] py-10">
+        <div className="flex flex-1 flex-col items-center justify-center bg-[#D9D9D9] dark:bg-[#121212] py-10">
 
-                <div className="w-[550px] rounded-xl bg-white p-[50px] text-center">
+                <div className="w-[550px] rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] text-center">
                     
-                    <div className="mb-12 text-[37px] text-black">
+                    <div className="mb-12 text-[37px] text-white">
                         Welcome to DishIT
                     </div>
 
@@ -39,14 +39,14 @@ export default function SignUp() {
                             Email Address
                         </label>
 
-                        <p className="mb-3 text-sm text-[#666]">Please provide an email address for your account</p> 
+                        <p className="mb-3 text-white">Please provide an email address for your account</p> 
 
                         <input
                             type="email"
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full rounded-md border border-[#ccc] bg-[#F2F2F2] p-[8px]"
+                            className="w-full rounded-md border border-[#ccc] bg-[#F2F2F2] p-[8px] text-black dark:text-white dark:bg-[#7E7AE6]"
                         />
-                        {!email.trim() && error && <p className="text-sm text-[#FF0000]">Please enter your email address</p>} 
+                        {!email.trim() && error && <p className="text-white">Please enter your email address</p>} 
                     </div>
 
                     <div className="mb-5 text-left">
@@ -54,15 +54,15 @@ export default function SignUp() {
                             Username
                         </label>
 
-                         <p className="mb-3 text-sm text-[#666]">Please provide a username for your account</p> 
+                        <p className="mb-3 text-white">Please provide a username for your account</p> 
 
                         <input
                             type="text"
-                            className="w-full rounded-md border border-[#ccc] bg-[#F2F2F2] p-[8px]"
+                            className="w-full rounded-md border border-[#ccc] bg-[#F2F2F2] p-[8px] text-black dark:text-white dark:bg-[#7E7AE6]"
                             onChange={(e) => setUsername(e.target.value)}
                         />
-                        {!username.trim() && error && <p className="text-sm text-[#FF0000]">Please enter a username</p>}
-                        {invalidUsername && <p className="text-sm text-[#FF0000]">Must contain minimum of 8 characters, using only letters or numbers and starting with a letter</p>}
+                        {!username.trim() && error && <p className="text-white">Please enter a username</p>}
+                        {invalidUsername && <p className="text-white">Must contain minimum of 8 characters, using only letters or numbers and starting with a letter</p>}
                     </div>
 
                     <div className="mb-5 text-left">
@@ -70,11 +70,11 @@ export default function SignUp() {
                             Password
                         </label>
 
-                        <p className="mb-3 text-sm text-[#666]">Please provide a password for your account</p> 
+                        <p className="mb-3 text-white">Please provide a password for your account</p> 
 
                         <input
                             type="password"
-                            className="w-full rounded-md border border-[#ccc] bg-[#F2F2F2] p-[8px]"
+                            className="w-full rounded-md border border-[#ccc] bg-[#F2F2F2] p-[8px] text-black dark:text-white dark:bg-[#7E7AE6]"
                             onChange={(e) => setPassword(e.target.value)}
                         />
                         {!password.trim() && error && <p className="text-sm text-[#FF0000]">Please enter a password</p>}
@@ -84,7 +84,7 @@ export default function SignUp() {
 
                     <button
                         type="submit"
-                        className="mt-[10px] w-full cursor-pointer rounded-md border-0 bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8]"
+                        className="mt-[10px] w-full cursor-pointer rounded-md border-0 bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B]"
                     >
                         Sign Up
                     </button>
@@ -92,7 +92,7 @@ export default function SignUp() {
                     <div className="mt-5 text-[14px]">
                         <Link
                             href="/guest-only-pages/signIn-page"
-                            className="mt-[6px] block text-black no-underline hover:text-[#7E7AE6]"
+                            className="mt-[6px] block text-[#7E7AE6] no-underline hover:text-[#6B68D8] dark:text-[#D911CB] dark:hover:text-[#A60D9B]"
                         >
                             Already have an account?
                         </Link>
