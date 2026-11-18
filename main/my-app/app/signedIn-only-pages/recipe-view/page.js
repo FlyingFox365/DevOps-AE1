@@ -1,11 +1,15 @@
 "use client"
-import Image from "next/image";
+import React from "react";
 
 export default function RecipePage(){
 
     const steps = ["Cook The Pasta","Add The Sauce","Add Seasoning","Stir Thoroughly","Enjoy!"]
 
     const ingredients = ["4 Onions","500g Pasta","3 Tomatoes","200ml Water","Salt"]
+
+    const [comment,setComment]=React.useState("")
+
+    const [comments, setComments] = React.useState([])
 
     let imageLayout = "w-[250px] h-[250px] object-cover -m-[50px] max-w-none"
 
@@ -31,6 +35,26 @@ export default function RecipePage(){
         ingredientsCounter++
     }
 
+    let commentsCounter = 0
+    const commentsList = []
+
+    while (commentsCounter < comments.length) {
+        commentsList.push(
+            <div key={commentsCounter + 1} className="flex items-start gap-[5px]">
+
+            <img
+                src="/placeholder-items/profile.svg"
+                alt="Guest Profile Icon"
+                className="w-[30px] h-[30px]"
+            />
+
+            <p className="w-[280px] mb-[10px]"> 
+            {comments[commentsCounter]}</p>
+            </div>
+        )
+        commentsCounter++
+    }
+
     return (
         <div className="flex items-start gap-[200px]">
 
@@ -44,23 +68,42 @@ export default function RecipePage(){
 
         <h1 className="text-[30px] text-black ml-[80px] mt-5">Comments</h1>
 
-        <div className="flex items-start gap-[5px]">
+        <form onSubmit={(e) => {
+            e.preventDefault()
+            let commentsCounter = 0
+            const newCommentsArray = []
 
-        <Image
-            src="/placeholder-items/profile.svg"
-            alt="Guest Profile Icon"
-            width={30}
-            height={30}
-            className="ml-[70px]"
-        />
+            while (commentsCounter < comments.length) {
+                newCommentsArray.push(comments[commentsCounter])
+                commentsCounter++
+            }
+
+            newCommentsArray.push(comment)
+            setComments(newCommentsArray)
+            setComment("")
+        }}>
 
         <textarea
-            className="w-[230px] h-[30px] resize-none mt-[5px]"
+            className="w-[230px] h-[30px] resize-none mt-[5px] ml-[80px]"
             placeholder="Write a comment..."
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
         >
         </textarea>
 
+        <button
+            type="submit"
+            className="-translate-y-[10px]"
+        >
+            Send
+        </button>
+
+        </form>
+        
+        <div className="ml-[70px]">
+        {commentsList}
         </div>
+        
         </div>
 
         <div className="w-[600px] h-[450px] p-[50px] mt-5">

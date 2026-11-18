@@ -31,7 +31,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${jua.variable} h-full antialiased`}
     >
-      <body className="min-h-full max-h-full flex flex-col">
+      <body className="min-h-full flex flex-col">
         <Providers>
           <Header />
           <div className="min-h-screen max-w-full border-x-20 border-[#CCCCFF] py-2 px-2">
