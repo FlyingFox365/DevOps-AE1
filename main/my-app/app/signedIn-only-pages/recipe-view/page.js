@@ -57,6 +57,8 @@ export default function RecipePage(){
                 onChange={(e) => setCurrentlyEditing(e.target.value)}
             />
 
+            <div className="flex gap-[20px]">
+
             <button
                 type="button"
                 onClick={() => {
@@ -79,6 +81,19 @@ export default function RecipePage(){
             >
                 Save
             </button>
+
+            <button
+                type="button"
+                onClick={() => {
+                setCurrentSelectedComment("")
+                setCurrentlyEditing("")
+            }}
+        >
+            Cancel
+        </button>
+
+            </div>
+
             </div>
 
             </div>
