@@ -9,6 +9,8 @@ export default function RecipePage(){
     const [comments, setComments] = React.useState([])
     const [currentSelectedComment, setCurrentSelectedComment] = React.useState("")
     const [currentlyEditing, setCurrentlyEditing] = React.useState("")
+    const [commentError, setCommentError] = React.useState(false)
+    const [editedCommentError, setEditedCommentError] = React.useState(false)
 
     let imageLayout = "w-[250px] h-[250px] object-cover -m-[50px] max-w-none"
 
@@ -54,7 +56,12 @@ export default function RecipePage(){
             <textarea
                 className="w-[280px] h-[30px] resize-none"
                 value={currentlyEditing}
-                onChange={(e) => setCurrentlyEditing(e.target.value)}
+                onChange={(e) => {setCurrentlyEditing(e.target.value)
+
+                if (e.target.value.trim() !== "") {
+                    setEditedCommentError(false)
+                }
+            }}
             />
 
             <div className="flex gap-[20px]">
@@ -62,6 +69,12 @@ export default function RecipePage(){
             <button
                 type="button"
                 onClick={() => {
+                setEditedCommentError(false)
+
+                if (currentlyEditing.trim() === "") {
+                    setEditedCommentError(true)
+                    return
+                }
                 
                 let editedCommentCounter = 0
                 const editedCommentsList = []
@@ -87,12 +100,15 @@ export default function RecipePage(){
                 onClick={() => {
                 setCurrentSelectedComment("")
                 setCurrentlyEditing("")
+                setEditedCommentError(false)
             }}
         >
             Cancel
         </button>
 
             </div>
+
+            {editedCommentError && (<p className="text-sm text-[#FF0000]">Please enter a comment before saving</p>)}
 
             </div>
 
@@ -167,6 +183,13 @@ export default function RecipePage(){
 
         <form onSubmit={(e) => {
             e.preventDefault()
+            setCommentError(false)
+
+            if (comment.trim() === "") {
+                setCommentError(true)
+                return
+            }
+
             let commentsCounter = 0
             const newCommentsArray = []
 
@@ -184,7 +207,12 @@ export default function RecipePage(){
             className="w-[230px] h-[30px] resize-none mt-[5px] ml-[80px]"
             placeholder="Write a comment..."
             value={comment}
-            onChange={(e) => setComment(e.target.value)}
+            onChange={(e) => {setComment(e.target.value)
+
+            if (e.target.value.trim() !== "") {
+                setCommentError(false)
+            }
+        }}
         >
         </textarea>
 
@@ -194,6 +222,8 @@ export default function RecipePage(){
         >
             Send
         </button>
+
+        {commentError && (<p className="ml-[80px] text-sm text-[#FF0000]">Please don't leave the comment blank</p>)}
 
         </form>
         
