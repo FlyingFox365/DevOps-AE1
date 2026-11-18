@@ -4,12 +4,11 @@ import React from "react";
 export default function RecipePage(){
 
     const steps = ["Cook The Pasta","Add The Sauce","Add Seasoning","Stir Thoroughly","Enjoy!"]
-
     const ingredients = ["4 Onions","500g Pasta","3 Tomatoes","200ml Water","Salt"]
-
     const [comment,setComment]=React.useState("")
-
     const [comments, setComments] = React.useState([])
+    const [currentSelectedComment, setCurrentSelectedComment] = React.useState("")
+    const [currentlyEditing, setCurrentlyEditing] = React.useState("")
 
     let imageLayout = "w-[250px] h-[250px] object-cover -m-[50px] max-w-none"
 
@@ -39,7 +38,9 @@ export default function RecipePage(){
     const commentsList = []
 
     while (commentsCounter < comments.length) {
-        commentsList.push(
+        const commentIndex = commentsCounter
+        if (currentSelectedComment === commentsCounter){
+            commentsList.push(
             <div key={commentsCounter + 1} className="flex items-start gap-[5px]">
 
             <img
@@ -48,10 +49,91 @@ export default function RecipePage(){
                 className="w-[30px] h-[30px]"
             />
 
-            <p className="w-[280px] mb-[10px]"> 
-            {comments[commentsCounter]}</p>
+            <div>
+
+            <textarea
+                className="w-[280px] h-[30px] resize-none"
+                value={currentlyEditing}
+                onChange={(e) => setCurrentlyEditing(e.target.value)}
+            />
+
+            <button
+                type="button"
+                onClick={() => {
+                
+                let editedCommentCounter = 0
+                const editedCommentsList = []
+
+                while (editedCommentCounter < comments.length) {
+                    if (editedCommentCounter === currentSelectedComment) {
+                            editedCommentsList.push(currentlyEditing)
+                        } else {
+                            editedCommentsList.push(comments[editedCommentCounter])
+                        }
+                        editedCommentCounter++
+                    }
+
+                    setComments(editedCommentsList)
+                    setCurrentSelectedComment("")
+                }}
+            >
+                Save
+            </button>
+            </div>
+
             </div>
         )
+    } else {
+        commentsList.push(
+        <div key={commentsCounter + 1} className="flex items-start gap-[5px]">
+
+            <img
+                src="/placeholder-items/profile.svg"
+                alt="Guest Profile Icon"
+                className="w-[30px] h-[30px]"
+            />
+
+            <div>
+
+            <p className="w-[280px] mb-[10px]"> 
+            {comments[commentsCounter]}</p>
+
+            <div className="flex gap-[20px]">
+
+            <button
+                type="button"
+                onClick={() => {
+                setCurrentSelectedComment(commentIndex)
+                setCurrentlyEditing(comments[commentIndex])
+            }}
+            >
+                Edit
+            </button>
+
+            <button
+                type="button"
+                className="translate-x-[10px]"
+                onClick={() => {
+                let removeCounter = 0
+                const remainingComments = []
+
+                while (removeCounter < comments.length) {
+                    if (removeCounter !== commentIndex) {
+                        remainingComments.push(comments[removeCounter])
+                    }
+                    removeCounter++
+                }
+                setComments(remainingComments)
+            }}
+        >
+            Remove
+        </button>
+        </div>
+        </div>
+
+        </div>
+        )
+    }
         commentsCounter++
     }
 
