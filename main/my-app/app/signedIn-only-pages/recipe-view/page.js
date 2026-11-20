@@ -188,6 +188,8 @@ export default function RecipePage(){
 
         </div>
 
+        <h1 className="text-[30px] text-black ml-[80px] mt-5">Pasta</h1>
+
         <h1 className="text-[30px] text-black ml-[80px] mt-5">Comments</h1>
 
         <form onSubmit={(e) => {
