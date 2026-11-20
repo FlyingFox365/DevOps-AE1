@@ -180,7 +180,7 @@ export default function RecipePage(){
     return (
         <div className="flex items-start gap-[200px]">
 
-        <div>
+        <div className="w-[355px]">
 
         <div className="w-[250px] h-[250px] bg-gray-300 p-[50px] ml-20 mt-15">
 
@@ -236,7 +236,7 @@ export default function RecipePage(){
 
         </form>
         
-        <div className="ml-[70px]">
+        <div className="ml-[70px] space-y-[25px] pb-[30px]">
         {commentsList}
         </div>
         
@@ -244,7 +244,7 @@ export default function RecipePage(){
 
         <div className="w-[600px] h-[450px] p-[50px] mt-5">
 
-        <div className="flex items-start gap-[100px] -mt-[20px]">
+        <div className="flex items-start gap-[50px] -mt-[20px]">
 
         <div className="w-[200px]">
 
