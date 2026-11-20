@@ -58,17 +58,19 @@ export default function ProfileMenu({ isOpen }) {
                                                             setRecipeColorChange(!recipeColorChange);
                                                             setRecipeColorChange(true);
                                                             setTimeout(() => setRecipeColorChange(false), 150);
+                                                            window.location.href = "/signed-in-only-pages/my-recipes";
                                                       }}>
-                                                      <li><a href="/my-recipes" className="flex flex-col items-center text-white">
-                                                      <Image
-                                                      src="/ui-buttons/recipe-icon.png"
-                                                      alt="My Recipes Icon"
-                                                      width={30}
-                                                      height={30}
-                                                      className="object-contain"
-                                                      />
-                                                      My Recipes
-                                                      </a></li>
+                                                      <li>
+                                                            <div className="flex flex-col items-center text-white">
+                                                                  <Image
+                                                                  src="/ui-buttons/recipe-icon.png"
+                                                                  alt="My Recipes Icon"
+                                                                  width={30}
+                                                                  height={30}
+                                                                  />
+                                                                  My Recipes
+                                                            </div>
+                                                </li>
                                                 </button>
                                           )}
                                           
@@ -98,8 +100,8 @@ export default function ProfileMenu({ isOpen }) {
                                                 ${loginColorChange ? "border-[#D9D9D9] dark:border-[#D9D9D9]" : "border-[#CCCCFF] dark:border-[#37305C]"}`}
                                                 onClick={() => {
                                                       setLoginColorChange(!loginColorChange);
-                                                      setSettingsColorChange(true);
-                                                      setTimeout(() => setSettingsColorChange(false), 150);
+                                                      setLoginColorChange(true);
+                                                      setTimeout(() => setLoginColorChange(false), 150);
                                                       window.location.href = "/guest-only-pages/signIn-page";
                                                 }}
                                                 >
