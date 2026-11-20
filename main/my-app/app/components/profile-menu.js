@@ -13,14 +13,15 @@ export default function ProfileMenu({ isOpen }) {
       const isLoggedIn = !!session;
 
       return (
-            <div className="absolute w-[50px] h-[50px]">
+            <div className="absolute top-full left-1/2 -translate-x-1/2">
                               <div
                                     id="menu"
                                     className={`
-                                    absolute left-1/2 -translate-x-1/2 z-50 w-max px-1
+                                    absolute top-0 left-1/2 -translate-x-1/2 z-50 w-max px-1
                                     bg-[#CCCCFF] rounded-lg
                                     origin-top transition-all duration-250 ease-out
                                     dark:bg-[#37305C]
+                                    border-white border-1
                                     ${
                                           isOpen
                                                 ? "opacity-100 scale-100"
@@ -38,7 +39,7 @@ export default function ProfileMenu({ isOpen }) {
                                                             setProfileColorChange(true);
                                                             setTimeout(() => setProfileColorChange(false), 150);
                                                       }}>
-                                                      <li><a href="/edit-profile" className="flex flex-col items-center text-white">
+                                                      <li><a href="signed-in-only-pages/edit-profile" className="flex flex-col items-center text-white">
                                                       <Image
                                                       src="/ui-buttons/manage-profile.png"
                                                       alt="Manage Profile Icon"

@@ -6,7 +6,7 @@ export default async function editProfile() {
             return <h1>You are not logged in!</h1>;
       }
       return (
-            <div>
+            <div className="flex min-h-screen flex-col items-center justify-center bg-[#D9D9D9] dark:bg-[#121212] py-10">
                   <p>Edit Profile</p>
 
                   <p>Email: {session.user.email}</p>

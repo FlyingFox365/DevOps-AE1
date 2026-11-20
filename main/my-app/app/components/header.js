@@ -81,7 +81,7 @@ return (
                   <div className="relative animate-icon-bounce">
                         <button
                         type="button"
-                        className={`flex h-[50px] w-[50px] items-center justify-center p-0 rounded-full 
+                        className={`flex h-[50px] w-[50px] items-center justify-center p-0 rounded-full
                               ${profileColorChange ? "border-2 border-[#D9D9D9] rounded-lg" : "border-none"}`}
                         onClick={() => {
                               setProfileMenuState(!profileMenuState);
