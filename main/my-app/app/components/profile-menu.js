@@ -38,8 +38,9 @@ export default function ProfileMenu({ isOpen }) {
                                                             setProfileColorChange(!profileColorChange);
                                                             setProfileColorChange(true);
                                                             setTimeout(() => setProfileColorChange(false), 150);
+                                                            window.location.href = "/signed-in-only-pages/edit-profile";
                                                       }}>
-                                                      <li><a href="signed-in-only-pages/edit-profile" className="flex flex-col items-center text-white">
+                                                      <li><div className="flex flex-col items-center text-white">
                                                       <Image
                                                       src="/ui-buttons/manage-profile.png"
                                                       alt="Manage Profile Icon"
@@ -48,7 +49,7 @@ export default function ProfileMenu({ isOpen }) {
                                                       className="object-contain"
                                                       />
                                                       Profile
-                                                      </a></li>
+                                                      </div></li>
                                                 </button>
                                           )}
                                           {isLoggedIn && (

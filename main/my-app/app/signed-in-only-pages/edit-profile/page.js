@@ -1,4 +1,5 @@
 import { auth } from "@/auth";
+import Image from "next/image";
 export default async function editProfile() {
       const session = await auth();
 
@@ -6,16 +7,51 @@ export default async function editProfile() {
             return <h1>You are not logged in!</h1>;
       }
       return (
-            <div className="flex min-h-screen flex-col items-center justify-center bg-[#D9D9D9] dark:bg-[#121212] py-10">
-                  <p>Edit Profile</p>
+            <div className="items-center justify-center flex-col bg-[#D9D9D9] dark:bg-[#121212] p-2">
 
-                  <p>Email: {session.user.email}</p>
+                  <div className="rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full">
 
-                  <p>Username: {session.user.username}</p>
+                        <Image
+                        src="/ui-buttons/profile-icon.png"
+                        alt="Manage Profile Icon"
+                        width={300}
+                        height={300}
+                        className="object-contain absolute left-30"
+                        />
 
-                  <p>Theme Preference: {session.user.theme}</p>
+                        <h2>Edit Profile</h2>
 
-                  <p>Account Type: {session.user.role}</p>
+                              <div>
+                                    <p>Email</p>
+                                    <input
+                                    type="text"
+                                    placeholder={session.user.email}
+                                    className="border border-gray-400 rounded-lg p-2"
+                                    text={session.user.email}
+                                    />
+                              </div>
+
+                              <div>
+                                    <p>Username</p>
+                                    <input
+                                    type="text"
+                                    placeholder={session.user.username}
+                                    className="border border-gray-400 rounded-lg p-2"
+                                    text={session.user.username}
+                                    />
+                                    <button 
+                                          type="button" 
+                                          className="cursor-pointer border-0 bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]"
+                                          >
+                                          Save
+                                    </button>
+                              </div>
+
+                        <p>Theme Preference: {session.user.theme}</p>
+
+                        <p>Account Type: {session.user.role}</p>
+
+                  </div>
             </div>
       );
 }
