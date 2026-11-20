@@ -11,6 +11,7 @@ export default function RecipePage(){
     const [currentlyEditing, setCurrentlyEditing] = React.useState("")
     const [commentError, setCommentError] = React.useState(false)
     const [editedCommentError, setEditedCommentError] = React.useState(false)
+    const [like, setLike] = React.useState(false)
 
     let imageLayout = "w-[250px] h-[250px] object-cover -m-[50px] max-w-none"
 
@@ -168,6 +169,14 @@ export default function RecipePage(){
         commentsCounter++
     }
 
+    let heartIcon
+
+    if (like === true) {
+        heartIcon = "/ui-buttons/red-heart-icon.svg"
+    } else {
+    heartIcon = "/ui-buttons/heart-icon.svg"
+}
+
     return (
         <div className="flex items-start gap-[200px]">
 
@@ -253,7 +262,24 @@ export default function RecipePage(){
 
         <h2 className="text-[40px] text-black">Ingredients</h2>
 
-        {ingredientsList}
+        <button
+            type="button"
+            className="translate-x-[250px] -translate-y-[90px]"
+            onClick={() => {
+                setLike(!like);
+            }}
+        >
+
+        <img
+            src={heartIcon}
+            alt="Like Button"
+            className="w-[70px] h-[70px]"
+        />
+        </button>
+
+        <div className="-translate-y-[80px]">
+            {ingredientsList}
+        </div>
 
         </div>
         </div>
