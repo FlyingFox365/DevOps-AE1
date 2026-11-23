@@ -32,8 +32,6 @@ function upperCaseFirstLetter(string) {
 
 async function updateUserInformation() {
       try {
-            setMessage("Saving changes...");
-
             const response = await fetch("/api/updateUsernameThemeRole", {
             method: "POST",
             headers: {

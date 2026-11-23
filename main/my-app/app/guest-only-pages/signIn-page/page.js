@@ -2,11 +2,14 @@
 import React from "react";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 
 export default function SignIn() {
     const [email, setEmail] = React.useState("");
     const [password, setPassword] = React.useState("");
     const [error, setError] = React.useState(false);
+    const { theme, toggleTheme } = useTheme();
+    const { data: session, status } = useSession();
 
     async function attemptLogin(email, password) {
         await signIn("credentials", {
@@ -33,6 +36,13 @@ export default function SignIn() {
                     }
                     else {
                         attemptLogin(email, password);
+                        if (loggedIn) {
+                            if (theme != session.user.theme) {
+                                toggleTheme()
+                            }
+                            
+                        }
+                    
                     }
                 }}>
 
