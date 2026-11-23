@@ -20,10 +20,11 @@ const { theme, toggleTheme } = useTheme();
 
 return (
       
-      <header className="sticky top-0 w-full z-50 bg-[#CCCCFF] dark:bg-[#37305C] relative
-                  after:content-[''] after:absolute after:bg-white
-                  after:bottom-0 after:left-[40px] after:right-[40px] after:h-[2px]">
-            <div className="grid grid-cols-3 items-center w-full px-4 py-4">
+      <header className="sticky top-0 w-full z-50 isolate bg-[#CCCCFF] dark:bg-[#37305C]
+            after:content-[''] after:absolute after:bg-white
+            after:bottom-0 after:left-[40px] after:right-[40px] after:h-[2px] after:z-0">
+
+            <div className="relative z-10 grid grid-cols-3 items-center w-full px-4 py-4">
 
             <div className="flex justify-start">
                   <a

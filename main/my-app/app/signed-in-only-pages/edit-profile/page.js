@@ -1,120 +1,172 @@
-import { auth } from "@/auth";
+"use client";
+
 import Image from "next/image";
-export default async function editProfile() {
-      const session = await auth();
+import { useSession } from "next-auth/react";
+import { useState, useEffect } from "react";
+import { signOut } from "next-auth/react";
 
-      if (!session) {
-            return <h1>You are not logged in!</h1>;
+export default function EditProfile() {
+const { data: session, status } = useSession();
+
+const [username, setUsername] = useState("");
+const [theme, setTheme] = useState("light");
+
+useEffect(() => {
+      if (session?.user) {
+            setUsername(session.user.username);
+            setTheme(session.user.theme);
       }
+}, [session]);
 
-      function upperCaseFirstLetter(string) {
-            return string.charAt(0).toUpperCase() + string.slice(1);
+if (status === "loading") {
+      return <p>Loading...</p>;
+}
+
+if (!session) {
+      return <h1>You are not logged in!</h1>;
+}
+
+function upperCaseFirstLetter(string) {
+      return string.charAt(0).toUpperCase() + string.slice(1);
+}
+
+async function updateUserInformation() {
+      try {
+            setMessage("Saving changes...");
+
+            const response = await fetch("/api/updateUsernameThemeRole", {
+            method: "POST",
+            headers: {
+                  "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                  email: session.user.email,
+                  username: username,
+                  theme: theme
+            })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+            throw new Error(data.error);
+            }
+
+            await signOut({
+            redirectTo: "/guest-only-pages/signIn-page"
+            });
+
+
+
+      } catch (error) {
+            console.log(error)
       }
+}
 
-      return (
-            <div className="items-center justify-center flex-col bg-[#D9D9D9] dark:bg-[#121212] p-10">
+return (
+      <div className="items-center justify-center flex-col bg-[#D9D9D9] dark:bg-[#121212] p-10">
 
-                  <div className="rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full flex  border-2 border-white">
+            <div className="rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full flex border-2 border-white">
 
-                        <div className="relative w-1/3 aspect-square flex flex-col items-center justify-center">
-                              
-                              <Image
-                                    src="/ui-buttons/profile-icon.png"
-                                    alt="Manage Profile Icon"
-                                    width={300}
-                                    height={300}
-                                    className="object-contain left-30 h-full w-auto"
-                              />
+            <div className="relative w-1/3 aspect-square flex flex-col items-center justify-center">
 
-                              <button 
-                                    type="button" 
-                                    className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6] object-contain left-30 absolute bottom-5 px-10 py-3"
-                                    >
-                                    Change
-                              </button>
+                  <Image
+                        src="/ui-buttons/profile-icon.png"
+                        alt="Manage Profile Icon"
+                        width={300}
+                        height={300}
+                        className="object-contain h-full w-auto"
+                  />
 
-                        </div>
+                  <button
+                        type="button"
+                        className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] absolute bottom-5 px-10 py-3"
+                  >
+                        Change
+                  </button>
 
-                        <div className="flex flex-1 flex-col items-center text-center">
+            </div>
 
-                              <div className="py-3">
-                              
-                                    <p className="text-[37px] text-white">
-                                    Edit Profile 
-                                    </p>
+            <div className="flex flex-1 flex-col items-center text-center">
 
-                                    <p className="text-[15.5px] text-white">
-                                          {upperCaseFirstLetter(session.user.role)} Level Account
-                                    </p>
+                  <div className="py-3">
+                        <p className="text-[37px] text-white">
+                        Edit Profile
+                        </p>
 
-                              </div>
+                        <p className="text-[15.5px] text-white">
+                        {upperCaseFirstLetter(session.user.role)} Level Account
+                        </p>
+                  </div>
 
-                                    <div className="flex flex-col justify-center items-center py-1">
-                                          <p className="text-[25px] text-white py-3">
-                                                Email
-                                          </p>
-                                          <input
-                                          type="text"
-                                          placeholder={session.user.email}
-                                          className="border border-gray-400 rounded-lg p-2 text-red bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2"
-                                          defaultValue={session.user.email}
-                                          readOnly
-                                          />
-                                          <button 
-                                                type="button" 
-                                                className="cursor-pointer border-0 bg-[#E65021] p-3 text-white hover:bg-[#BF360C] dark:border-[#7E7AE6] w-fit px-2 py-1"
-                                                >
-                                                Locked
-                                          </button>
-                                    </div>
+                  <div className="flex flex-col justify-center items-center py-1">
+                        <p className="text-[25px] text-white py-3">
+                        Email
+                        </p>
 
-                                    <div className="flex flex-col justify-center items-center py-1">
-                                          <p className="text-[25px] text-white py-3">
-                                                Display Name
-                                          </p>
-                                          <input
-                                          type="text"
-                                          placeholder={session.user.username}
-                                          className="border border-gray-400 rounded-lg p-2 bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2"
-                                          defaultValue={session.user.username}
-                                          />
-                                          <button 
-                                                type="button" 
-                                                className="cursor-pointer border-0 bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6] w-fit px-2 py-1"
-                                                >
-                                                Change
-                                          </button>
-                                    </div>
+                        <input
+                        type="text"
+                        value={session.user.email}
+                        readOnly
+                        className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2"
+                        />
 
-                                    <div className="flex flex-col justify-center items-center py-1">
-                                          <p className="text-[25px] text-white py-3">
-                                                Default Theme
-                                          </p>
-                                          <select name="Theme" id="theme" className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2">
-                                                <option value="{session.user.theme}">{upperCaseFirstLetter(session.user.theme)}</option>
-                                                <option value={session.user.theme === "dark" ? "dark" : "light"}>
-                                                {session.user.theme === "dark" ? "Light" : "Dark"}
-                                                </option>
-                                                <option value="default">System Default</option>
-                                          </select>
+                        <button
+                        type="button"
+                        className="bg-[#E65021] p-3 text-white hover:bg-[#BF360C] w-fit px-2 py-1"
+                        >
+                        Locked
+                        </button>
+                  </div>
 
-                                          <button 
-                                                type="button" 
-                                                className="cursor-pointer border-0 bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6] w-fit px-2 py-1"
-                                                >
-                                                Change
-                                          </button>
-                                    </div>
+                  <div className="flex flex-col justify-center items-center py-1">
+                        <p className="text-[25px] text-white py-3">
+                        Display Name
+                        </p>
 
-                                    <div className="flex flex-col justify-center items-center py-1">
-                                          <p className="text-[15.5px] text-[#E65021] py-3">
-                                                Changes Will Be Applied Next Time You Log In
-                                          </p>
-                                    </div>
+                        <input
+                        type="text"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
+                        className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2"
+                        />
+                  </div>
 
-                        </div>
+                  <div className="flex flex-col justify-center items-center py-1">
+                        <p className="text-[25px] text-white py-3">
+                        Default Theme
+                        </p>
+
+                        <select
+                        value={theme}
+                        onChange={(e) => setTheme(e.target.value)}
+                        className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2"
+                        >
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                        <option value="default">System Default</option>
+                        </select>
+                  </div>
+
+                  <div className="flex flex-col items-center py-3">
+
+                        <button
+                        type="button"
+                        onClick={updateUserInformation}
+                        className="cursor-pointer bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-6 py-2 rounded-lg"
+                        >
+                        Save Changes
+                        </button>
+
+                        <p className="text-[15.5px] text-[#E65021] py-3">
+                        Applying Changes Will Require You To Log In Again
+                        </p>
 
                   </div>
+
             </div>
-      );
+
+            </div>
+      </div>
+);
 }

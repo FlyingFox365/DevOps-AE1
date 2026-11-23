@@ -4,33 +4,36 @@ export const dynamic = 'force-dynamic';
 
 export async function POST(request) {
 try {
-      const { searchParams } = new URL(request.url);
-      const email = searchParams.get('email');
-      if (!email) {
+      const { email, username, theme} = await request.json();
+
+      if (!username || !theme) {
             return Response.json(
-            { error: 'Email is required' },
+            { error: 'Username & Theme are required' },
             { status: 400 }
             );
       }
-      const [rows] = await pool.query(
-            'SELECT username, theme, role FROM users WHERE email = ? LIMIT 1',
-            [email]
+
+      const [result] = await pool.query(
+            'UPDATE users SET username = ?, theme = ? WHERE email = ?',
+            [username, theme, email]
       );
-      if (rows.length === 0) {
+
+      if (result.affectedRows === 0) {
             return Response.json(
-            { error: 'User not found' },
+            { error: 'User not found or no changes made' },
             { status: 404 }
             );
       }
+
       return Response.json({
-            username: rows[0].username,
-            theme: rows[0].theme,
-            role: rows[0].role
+            message: 'User information updated'
       });
+
 } catch (err) {
-      console.error('Failed to find username, theme, or role for user:', err);
+      console.error('Failed to update user:', err);
+
       return Response.json(
-            { error: 'Could not retrieve user information' },
+            { error: 'Could not update user information' },
             { status: 500 }
       );
 }
