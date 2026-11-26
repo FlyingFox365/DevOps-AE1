@@ -278,6 +278,11 @@ export default function MyRecipesPage() {
                 removeCounter++;
               }
               setRecipes(remainingRecipes);
+
+              if (remainingRecipes.length > 0) {
+              setCurrentSelectedRecipe(0);
+            }
+            
             }}
           >
             Delete
