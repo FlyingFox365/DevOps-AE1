@@ -27,6 +27,17 @@ export default function MyRecipesPage() {
   const [currentSelectedRecipe, setCurrentSelectedRecipe] = React.useState(0);
   const [currentlyEditingRecipe, setCurrentlyEditingRecipe] = React.useState("");
 
+  if (recipes.length === 0) {
+    return (
+      <div>
+        <h1 className="text-[40px] text-black ml-[80px]">My Recipes</h1>
+        <p className="text-black ml-[80px] mt-5">
+          You haven't created any recipes yet.
+        </p>
+      </div>
+    );
+  }
+
   let imageLayout = "w-[250px] h-[250px] object-cover -m-[50px] max-w-none";
 
   let stepsCounter = 0;
@@ -68,7 +79,7 @@ export default function MyRecipesPage() {
     } else {
       stepsList.push(
         <p key={stepsCounter + 1} className="w-[320px] text-black">
-          {stepsCounter + 1}. {" "}
+          {stepsCounter + 1}.{" "}
           {recipes[currentSelectedRecipe].steps[stepsCounter]}
         </p>,
       );
@@ -120,7 +131,7 @@ export default function MyRecipesPage() {
     } else {
       ingredientsList.push(
         <p key={ingredientsCounter + 1} className="w-[320px] text-black">
-          {ingredientsCounter + 1}. {" "}
+          {ingredientsCounter + 1}.{" "}
           {recipes[currentSelectedRecipe].ingredients[ingredientsCounter]}
         </p>,
       );
@@ -206,6 +217,18 @@ export default function MyRecipesPage() {
           <button
             type="button"
             className="text-[30px] text-black translate-x-[160px]"
+            onClick={() => {
+              let removeCounter = 0;
+              const remainingRecipes = [];
+
+              while (removeCounter < recipes.length) {
+                if (removeCounter !== currentSelectedRecipe) {
+                  remainingRecipes.push(recipes[removeCounter]);
+                }
+                removeCounter++;
+              }
+              setRecipes(remainingRecipes);
+            }}
           >
             Delete
           </button>
