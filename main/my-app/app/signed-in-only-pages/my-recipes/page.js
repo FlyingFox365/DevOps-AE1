@@ -22,10 +22,25 @@ export default function MyRecipesPage() {
         "Salt",
       ],
     },
+
+    {
+      name: "Pizza",
+      image: "/placeholder-items/pizza.png",
+      steps: [
+        "Make The Dough",
+        "Spread The Sauce",
+        "Sprinkle The Cheese",
+        "Add Your Toppings",
+        "Cook The Pizza",
+      ],
+      ingredients: ["Pizza Dough", "Tomato Sauce", "Cheese", "Toppings"],
+    },
   ]);
 
   const [currentSelectedRecipe, setCurrentSelectedRecipe] = React.useState(0);
-  const [currentlyEditingRecipe, setCurrentlyEditingRecipe] = React.useState("");
+  const [currentlyEditingRecipe, setCurrentlyEditingRecipe] =
+    React.useState("");
+  const [showRecipeDropdown, setShowRecipeDropdown] = React.useState(false);
 
   if (recipes.length === 0) {
     return (
@@ -139,6 +154,27 @@ export default function MyRecipesPage() {
     ingredientsCounter++;
   }
 
+  let recipeDropdownCounter = 0;
+  const recipeDropdownList = [];
+
+  while (recipeDropdownCounter < recipes.length) {
+    const recipeIndex = recipeDropdownCounter;
+    recipeDropdownList.push(
+      <button
+        type="button"
+        key={recipeIndex}
+        className="text-[20px] text-black text-left"
+        onClick={() => {
+          setCurrentSelectedRecipe(recipeIndex);
+          setShowRecipeDropdown(false);
+        }}
+      >
+        {recipes[recipeIndex].name}
+      </button>,
+    );
+    recipeDropdownCounter++;
+  }
+
   let recipeName;
   let recipeChoices;
 
@@ -196,9 +232,21 @@ export default function MyRecipesPage() {
     );
   } else {
     recipeName = (
-      <h2 className="text-[30px] text-black ml-[80px] mt-5">
-        {recipes[currentSelectedRecipe].name}
-      </h2>
+      <div className="text-[30px] text-black ml-[80px] mt-5">
+        <button
+          type="button"
+          className="text-[30px] text-black"
+          onClick={() => {
+            setShowRecipeDropdown(!showRecipeDropdown);
+          }}
+        >
+          {recipes[currentSelectedRecipe].name}
+        </button>
+
+        {showRecipeDropdown && (
+          <div className="flex flex-col">{recipeDropdownList}</div>
+        )}
+      </div>
     );
 
     recipeChoices = (
