@@ -3,45 +3,215 @@
 import React from "react";
 
 export default function MyRecipesPage() {
-  const steps = [
-    "Cook The Pasta",
-    "Add The Sauce",
-    "Add Seasoning",
-    "Stir Thoroughly",
-    "Enjoy!",
-  ];
-  const ingredients = [
-    "4 Onions",
-    "500g Pasta",
-    "3 Tomatoes",
-    "200ml Water",
-    "Salt",
-  ];
+  const [recipes, setRecipes] = React.useState([
+    {
+      name: "Pasta",
+      image: "/placeholder-items/pasta.png",
+      steps: [
+        "Cook The Pasta",
+        "Add The Sauce",
+        "Add Seasoning",
+        "Stir Thoroughly",
+        "Enjoy!",
+      ],
+      ingredients: [
+        "4 Onions",
+        "500g Pasta",
+        "3 Tomatoes",
+        "200ml Water",
+        "Salt",
+      ],
+    },
+  ]);
+
+  const [currentSelectedRecipe, setCurrentSelectedRecipe] = React.useState(0);
+  const [currentlyEditingRecipe, setCurrentlyEditingRecipe] = React.useState("");
 
   let imageLayout = "w-[250px] h-[250px] object-cover -m-[50px] max-w-none";
 
   let stepsCounter = 0;
   const stepsList = [];
 
-  while (stepsCounter < steps.length) {
-    stepsList.push(
-      <p key={stepsCounter + 1} className="w-[320px] text-black">
-        {stepsCounter + 1}. {steps[stepsCounter]}
-      </p>,
-    );
+  while (stepsCounter < recipes[currentSelectedRecipe].steps.length) {
+    const stepIndex = stepsCounter;
+    if (currentlyEditingRecipe !== "") {
+      stepsList.push(
+        <textarea
+          key={stepsCounter + 1}
+          className="w-[320px] resize-none text-black h-[30px]"
+          value={currentlyEditingRecipe.steps[stepIndex]}
+          onChange={(e) => {
+            let editedStepsCounter = 0;
+            const editedStepsList = [];
+
+            while (editedStepsCounter < currentlyEditingRecipe.steps.length) {
+              if (editedStepsCounter === stepIndex) {
+                editedStepsList.push(e.target.value);
+              } else {
+                editedStepsList.push(
+                  currentlyEditingRecipe.steps[editedStepsCounter],
+                );
+              }
+              editedStepsCounter++;
+            }
+
+            const changedRecipe = {
+              name: currentlyEditingRecipe.name,
+              image: currentlyEditingRecipe.image,
+              steps: editedStepsList,
+              ingredients: currentlyEditingRecipe.ingredients,
+            };
+            setCurrentlyEditingRecipe(changedRecipe);
+          }}
+        />,
+      );
+    } else {
+      stepsList.push(
+        <p key={stepsCounter + 1} className="w-[320px] text-black">
+          {stepsCounter + 1}. {" "}
+          {recipes[currentSelectedRecipe].steps[stepsCounter]}
+        </p>,
+      );
+    }
     stepsCounter++;
   }
 
   let ingredientsCounter = 0;
   const ingredientsList = [];
 
-  while (ingredientsCounter < ingredients.length) {
-    ingredientsList.push(
-      <p key={ingredientsCounter + 1} className="w-[320px] text-black">
-        {ingredientsCounter + 1}. {ingredients[ingredientsCounter]}
-      </p>,
-    );
+  while (
+    ingredientsCounter < recipes[currentSelectedRecipe].ingredients.length
+  ) {
+    const ingredientIndex = ingredientsCounter;
+    if (currentlyEditingRecipe !== "") {
+      ingredientsList.push(
+        <textarea
+          key={ingredientsCounter + 1}
+          className="w-[320px] h-[30px] text-black resize-none"
+          value={currentlyEditingRecipe.ingredients[ingredientIndex]}
+          onChange={(e) => {
+            let editedIngredientsCounter = 0;
+            const editedIngredientsList = [];
+
+            while (
+              editedIngredientsCounter <
+              currentlyEditingRecipe.ingredients.length
+            ) {
+              if (editedIngredientsCounter === ingredientIndex) {
+                editedIngredientsList.push(e.target.value);
+              } else {
+                editedIngredientsList.push(
+                  currentlyEditingRecipe.ingredients[editedIngredientsCounter],
+                );
+              }
+              editedIngredientsCounter++;
+            }
+
+            const changedRecipe = {
+              name: currentlyEditingRecipe.name,
+              image: currentlyEditingRecipe.image,
+              steps: currentlyEditingRecipe.steps,
+              ingredients: editedIngredientsList,
+            };
+            setCurrentlyEditingRecipe(changedRecipe);
+          }}
+        />,
+      );
+    } else {
+      ingredientsList.push(
+        <p key={ingredientsCounter + 1} className="w-[320px] text-black">
+          {ingredientsCounter + 1}. {" "}
+          {recipes[currentSelectedRecipe].ingredients[ingredientsCounter]}
+        </p>,
+      );
+    }
     ingredientsCounter++;
+  }
+
+  let recipeName;
+  let recipeChoices;
+
+  if (currentlyEditingRecipe !== "") {
+    recipeName = (
+      <textarea
+        className="w-[230px] h-[35px] resize-none ml-[80px] mt-5 text-[30px] text-black overflow-hidden"
+        value={currentlyEditingRecipe.name}
+        onChange={(e) => {
+          const changedRecipe = {
+            name: e.target.value,
+            image: currentlyEditingRecipe.image,
+            steps: currentlyEditingRecipe.steps,
+            ingredients: currentlyEditingRecipe.ingredients,
+          };
+          setCurrentlyEditingRecipe(changedRecipe);
+        }}
+      />
+    );
+
+    recipeChoices = (
+      <div className="flex mt-[40px] -translate-x-[100px] gap-[100px]">
+        <button
+          type="button"
+          className="text-[30px] text-black"
+          onClick={() => {
+            let editedRecipeCounter = 0;
+            const editedRecipesList = [];
+
+            while (editedRecipeCounter < recipes.length) {
+              if (editedRecipeCounter === currentSelectedRecipe) {
+                editedRecipesList.push(currentlyEditingRecipe);
+              } else {
+                editedRecipesList.push(recipes[editedRecipeCounter]);
+              }
+              editedRecipeCounter++;
+            }
+            setRecipes(editedRecipesList);
+            setCurrentlyEditingRecipe("");
+          }}
+        >
+          Save
+        </button>
+
+        <button
+          type="button"
+          className="text-[30px] text-black"
+          onClick={() => {
+            setCurrentlyEditingRecipe("");
+          }}
+        >
+          Cancel
+        </button>
+      </div>
+    );
+  } else {
+    recipeName = (
+      <h2 className="text-[30px] text-black ml-[80px] mt-5">
+        {recipes[currentSelectedRecipe].name}
+      </h2>
+    );
+
+    recipeChoices = (
+      <div>
+        <div className="flex mt-[20px]">
+          <button
+            type="button"
+            className="text-[30px] text-black -translate-x-[100px]"
+            onClick={() => {
+              setCurrentlyEditingRecipe(recipes[currentSelectedRecipe]);
+            }}
+          >
+            Update
+          </button>
+
+          <button
+            type="button"
+            className="text-[30px] text-black translate-x-[160px]"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -56,16 +226,15 @@ export default function MyRecipesPage() {
         <div>
           <div className="w-[250px] h-[250px] bg-gray-300 p-[50px] ml-20 mt-15">
             <img
-              src="/placeholder-items/pasta.png"
+              src={recipes[currentSelectedRecipe].image}
               alt="Recipe Image"
               className={imageLayout}
             />
           </div>
-
-          <h2 className="text-[30px] text-black ml-[80px] mt-5">Pasta</h2>
+          {recipeName}
         </div>
 
-        <div className="w-[600px] h-[450px] p-[50px] mt-5">
+        <div className="w-[600px] min-h-[450px] p-[50px] mt-5">
           <div className="flex items-start gap-[50px] -mt-[20px]">
             <div className="w-[200px]">
               <h2 className="text-[40px] text-black -translate-x-[100px]">
@@ -81,22 +250,7 @@ export default function MyRecipesPage() {
               {ingredientsList}
             </div>
           </div>
-
-          <div className="flex mt-[100px]">
-            <button
-              type="button"
-              className="text-[30px] text-black -translate-x-[100px]"
-            >
-              Update
-            </button>
-
-            <button
-              type="button"
-              className="text-[30px] text-black translate-x-[160px]"
-            >
-              Delete
-            </button>
-          </div>
+          {recipeChoices}
         </div>
       </div>
     </div>
