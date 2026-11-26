@@ -7,6 +7,7 @@ export default function MyRecipesPage() {
     {
       name: "Pasta",
       image: "/placeholder-items/pasta.png",
+      privacy: "Public",
       steps: [
         "Cook The Pasta",
         "Add The Sauce",
@@ -26,6 +27,7 @@ export default function MyRecipesPage() {
     {
       name: "Pizza",
       image: "/placeholder-items/pizza.png",
+      privacy: "Public",
       steps: [
         "Make The Dough",
         "Spread The Sauce",
@@ -290,7 +292,41 @@ export default function MyRecipesPage() {
       <div className="flex justify-between">
         <h1 className="text-[40px] text-black ml-[80px]">My Recipes</h1>
 
-        <h1 className="text-[40px] text-black mr-[80px]">Public</h1>
+        <button
+          type="button"
+          className="text-[40px] text-black mr-[80px]"
+          onClick={() => {
+            let privacyCounter = 0;
+            const changedPrivacyRecipesList = [];
+
+            while (privacyCounter < recipes.length) {
+              if (privacyCounter === currentSelectedRecipe) {
+                let changedPrivacy;
+
+                if (recipes[privacyCounter].privacy === "Public") {
+                  changedPrivacy = "Private";
+                } else {
+                  changedPrivacy = "Public";
+                }
+
+                const changedRecipe = {
+                  name: recipes[privacyCounter].name,
+                  image: recipes[privacyCounter].image,
+                  privacy: changedPrivacy,
+                  steps: recipes[privacyCounter].steps,
+                  ingredients: recipes[privacyCounter].ingredients,
+                };
+                changedPrivacyRecipesList.push(changedRecipe);
+              } else {
+                changedPrivacyRecipesList.push(recipes[privacyCounter]);
+              }
+              privacyCounter++;
+            }
+            setRecipes(changedPrivacyRecipesList);
+          }}
+        >
+          {recipes[currentSelectedRecipe].privacy}
+        </button>
       </div>
 
       <div className="flex items-start gap-[200px]">
