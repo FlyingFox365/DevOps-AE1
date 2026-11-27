@@ -6,28 +6,17 @@ const AccessibilityContext = createContext();
 
 export function AccessibilityProdivder({ children }) {
 const [fontScale, setFontScale] = useState(null);
-const [fontScale, setFontScale] = useState(null);
+const [reduceMotion, setReduceMotion] = useState(null);
 
-useEffect(() => {
-      const savedTheme = localStorage.getItem("dishit-theme") || "light";
-      setTheme(savedTheme);
-}, []);
 
-useEffect(() => {
-      if (theme === null) return;
-
-      document.documentElement.classList.toggle("dark", theme === "dark");
-      localStorage.setItem("dishit-theme", theme);
-}, [theme]);
-
-function toggleTheme() {
-      setTheme(current => current === "dark" ? "light" : "dark");
+function toggleReducedMotion() {
+      setTheme(current => current === "true" ? "false" : "true");
 }
 
 return (
-      <ThemeContext.Provider value={{ theme, toggleTheme }}>
+      <AccessibilityContext.Provider value={{ fontScale, reduceMotion, toggleReducedMotion }}>
             {children}
-      </ThemeContext.Provider>
+      </AccessibilityContext.Provider>
 );
 }
 
