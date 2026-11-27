@@ -6,6 +6,7 @@ import { signOut, useSession } from "next-auth/react";
 export default function ProfileMenu({ isOpen }) {
       const [profileColorChange, setProfileColorChange] = useState(false);
       const [recipeColorChange, setRecipeColorChange] = useState(false);
+      const [bookMarkColorChange, setBookmarkChange] = useState(false);
       const [settingsColorChange, setSettingsColorChange] = useState(false);
       const [logoutColorChange, setLogoutColorChange] = useState(false);
       const [loginColorChange, setLoginColorChange] = useState(false);
@@ -79,18 +80,18 @@ export default function ProfileMenu({ isOpen }) {
                                           {isLoggedIn && (
                                                 <button
                                                       className={`border-2 border-[#CCCCFF] dark:border-[#37305C] rounded-lg
-                                                      ${recipeColorChange ? "border-[#D9D9D9] dark:border-[#D9D9D9]" : "border-[#CCCCFF] dark:border-[#37305C]"}`}
+                                                      ${bookMarkColorChange ? "border-[#D9D9D9] dark:border-[#D9D9D9]" : "border-[#CCCCFF] dark:border-[#37305C]"}`}
                                                       onClick={() => {
-                                                            setRecipeColorChange(!recipeColorChange);
-                                                            setRecipeColorChange(true);
-                                                            setTimeout(() => setRecipeColorChange(false), 150);
-                                                            window.location.href = "/signed-in-only-pages/my-recipes";
+                                                            setBookmarkChange(!bookMarkColorChange);
+                                                            setBookmarkChange(true);
+                                                            setTimeout(() => setBookmarkChange(false), 150);
+                                                            window.location.href = "/signed-in-only-pages/my-fav-recipes";
                                                       }}>
                                                       <li>
                                                             <div className="flex flex-col items-center text-white">
                                                                   <Image
-                                                                  src="/ui-buttons/recipe-icon.png"
-                                                                  alt="My Recipes Icon"
+                                                                  src="/ui-buttons/bookmark-heart.png"
+                                                                  alt="Bookmark Heart Icon"
                                                                   width={30}
                                                                   height={30}
                                                                   />

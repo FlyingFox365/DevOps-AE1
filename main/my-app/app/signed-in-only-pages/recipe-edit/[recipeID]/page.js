@@ -1,8 +1,11 @@
 "use client";
 
 import React from "react";
+import { useParams } from "next/navigation";
 
-export default function MyRecipesPage() {
+export default function EditRecipe() {
+  const params = useParams();
+  const recipeID = params.recipeID;
   const [recipes, setRecipes] = React.useState([
     {
       name: "Pasta",

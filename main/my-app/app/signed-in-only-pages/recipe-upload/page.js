@@ -1,7 +1,7 @@
 "use client"
 import React from "react";
 
-export default function RecipeUpload(){    
+export default function RecipeUpload() {
 
     const[uploadedImage,setUploadedImage]=React.useState()
     const[steps, setSteps]=React.useState([""])
