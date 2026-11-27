@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function myRecipes() {
       return (
-            <div>
+            <div className="flex min-h-screen flex-col items-center justify-center bg-[#D9D9D9] dark:bg-[#121212] py-10">
                   <p>My Recipes</p>
 
                   <button>

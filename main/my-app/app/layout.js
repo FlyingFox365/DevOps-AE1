@@ -50,11 +50,13 @@ export default function RootLayout({ children }) {
         <Providers>
             <ThemeProvider>
                 <Header />
-              <div className="flex flex-1 flex-col w-full max-w-full border-x-20 border-[#CCCCFF] bg-[#D9D9D9] dark:border-[#37305C] dark:bg-[#121212] py-2 px-2 dark:text-white text-white">
-                <main className="flex-1">
-                  {children}
-                </main>
-              </div>
+                  <div className="flex flex-1 w-full bg-[#CCCCFF] dark:bg-[#37305C] px-10">
+                    <div className="flex-1 flex flex-col border-x-2 border-white bg-[#D9D9D9] dark:bg-[#121212] py-2 px-2 dark:text-white text-white">
+                        <main className="flex-1">
+                            {children}
+                        </main>
+                    </div>
+                </div>
               <Footer />
             </ThemeProvider>
         </Providers>

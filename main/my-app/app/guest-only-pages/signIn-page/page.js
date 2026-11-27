@@ -2,18 +2,29 @@
 import React from "react";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
+import { useTheme } from "@/app/components/theme-provider";
 
 export default function SignIn() {
     const [email, setEmail] = React.useState("");
     const [password, setPassword] = React.useState("");
     const [error, setError] = React.useState(false);
+    const { theme, toggleTheme } = useTheme();
+    const { data: session, status } = useSession();
 
     async function attemptLogin(email, password) {
-        await signIn("credentials", {
+        const result = await signIn("credentials", {
             email: email,
             password: password,
-            redirectTo: "/edit-profile",
+            redirect: false,
         });
+
+        if (result?.error) {
+            setError(true);
+            return;
+        }
+
+        window.location.href = "/edit-profile";
     }
 
     return (
@@ -25,23 +36,24 @@ export default function SignIn() {
                         Welcome back to DishIT
                     </div>
 
-                <form onSubmit={(e) => {
-                    e.preventDefault();
-                    setError(false);
-                    if (email.trim() === "" || password.trim() === "") {
-                        setError(true);
-                    }
-                    else {
-                        attemptLogin(email, password);
-                    }
-                }}>
+                    <form onSubmit={(e) => {
+                        e.preventDefault();
+                        setError(false);
+
+                        if (email.trim() === "" || password.trim() === "") {
+                            setError(true);
+                        }
+                        else {
+                            attemptLogin(email, password);
+                        }
+                    }}>
 
                     <div className="mb-5 text-left">
                         <label className="mb-[6px] block text-[20px]">
                             Your email
                         </label>
 
-                    <p className="mb-3 text-white]">Please enter your email address</p> 
+                    <p className="mb-3 text-white">Please enter your email address</p> 
 
                         <input
                             type="email"
