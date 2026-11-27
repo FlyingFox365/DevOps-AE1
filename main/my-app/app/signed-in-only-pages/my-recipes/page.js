@@ -43,6 +43,10 @@ export default function MyRecipesPage() {
   const [currentlyEditingRecipe, setCurrentlyEditingRecipe] =
     React.useState("");
   const [showRecipeDropdown, setShowRecipeDropdown] = React.useState(false);
+  const [editedRecipeError, setEditedRecipeError] = React.useState(false);
+  const [editedStepsError, setEditedStepsError] = React.useState(false);
+  const [editedIngredientsError, setEditedIngredientsError] =
+    React.useState(false);
 
   if (recipes.length === 0) {
     return (
@@ -81,6 +85,22 @@ export default function MyRecipesPage() {
                 );
               }
               editedStepsCounter++;
+            }
+
+            let checkEditedStepsCounter = 0;
+            let editedStepsErrorFound = false;
+
+            while (checkEditedStepsCounter < editedStepsList.length) {
+              if (editedStepsList[checkEditedStepsCounter].trim() === "") {
+                editedStepsErrorFound = true;
+              }
+              checkEditedStepsCounter++;
+            }
+
+            if (editedStepsErrorFound) {
+              setEditedStepsError(true);
+            } else {
+              setEditedStepsError(false);
             }
 
             const changedRecipe = {
@@ -135,6 +155,27 @@ export default function MyRecipesPage() {
               editedIngredientsCounter++;
             }
 
+            let checkEditedIngredientsCounter = 0;
+            let editedIngredientsErrorFound = false;
+
+            while (
+              checkEditedIngredientsCounter < editedIngredientsList.length
+            ) {
+              if (
+                editedIngredientsList[checkEditedIngredientsCounter].trim() ===
+                ""
+              ) {
+                editedIngredientsErrorFound = true;
+              }
+              checkEditedIngredientsCounter++;
+            }
+
+            if (editedIngredientsErrorFound) {
+              setEditedIngredientsError(true);
+            } else {
+              setEditedIngredientsError(false);
+            }
+
             const changedRecipe = {
               name: currentlyEditingRecipe.name,
               image: currentlyEditingRecipe.image,
@@ -182,19 +223,33 @@ export default function MyRecipesPage() {
 
   if (currentlyEditingRecipe !== "") {
     recipeName = (
-      <textarea
-        className="w-[230px] h-[35px] resize-none ml-[80px] mt-5 text-[30px] text-black overflow-hidden"
-        value={currentlyEditingRecipe.name}
-        onChange={(e) => {
-          const changedRecipe = {
-            name: e.target.value,
-            image: currentlyEditingRecipe.image,
-            steps: currentlyEditingRecipe.steps,
-            ingredients: currentlyEditingRecipe.ingredients,
-          };
-          setCurrentlyEditingRecipe(changedRecipe);
-        }}
-      />
+      <div>
+        <textarea
+          className="w-[230px] h-[35px] resize-none ml-[80px] mt-5 text-[30px] text-black overflow-hidden"
+          value={currentlyEditingRecipe.name}
+          onChange={(e) => {
+            if (e.target.value.trim() === "") {
+              setEditedRecipeError(true);
+            } else {
+              setEditedRecipeError(false);
+            }
+
+            const changedRecipe = {
+              name: e.target.value,
+              image: currentlyEditingRecipe.image,
+              steps: currentlyEditingRecipe.steps,
+              ingredients: currentlyEditingRecipe.ingredients,
+            };
+            setCurrentlyEditingRecipe(changedRecipe);
+          }}
+        />
+
+        {editedRecipeError && (
+          <p className="text-sm text-[#FF0000] translate-x-[80px]">
+            Please enter recipe name before saving
+          </p>
+        )}
+      </div>
     );
 
     recipeChoices = (
@@ -203,6 +258,45 @@ export default function MyRecipesPage() {
           type="button"
           className="text-[30px] text-black"
           onClick={() => {
+            setEditedRecipeError(false);
+            setEditedStepsError(false);
+            setEditedIngredientsError(false);
+
+            if (currentlyEditingRecipe.name.trim() === "") {
+              setEditedRecipeError(true);
+              return;
+            }
+
+            let editedStepsCounter = 0;
+
+            while (editedStepsCounter < currentlyEditingRecipe.steps.length) {
+              if (
+                currentlyEditingRecipe.steps[editedStepsCounter].trim() === ""
+              ) {
+                setEditedStepsError(true);
+                return;
+              }
+              editedStepsCounter++;
+            }
+
+            let editedIngredientsCounter = 0;
+
+            while (
+              editedIngredientsCounter <
+              currentlyEditingRecipe.ingredients.length
+            ) {
+              if (
+                currentlyEditingRecipe.ingredients[
+                  editedIngredientsCounter
+                ].trim() === ""
+              ) {
+                setEditedIngredientsError(true);
+                return;
+              }
+
+              editedIngredientsCounter++;
+            }
+
             let editedRecipeCounter = 0;
             const editedRecipesList = [];
 
@@ -225,6 +319,9 @@ export default function MyRecipesPage() {
           type="button"
           className="text-[30px] text-black"
           onClick={() => {
+            setEditedRecipeError(false);
+            setEditedStepsError(false);
+            setEditedIngredientsError(false);
             setCurrentlyEditingRecipe("");
           }}
         >
@@ -280,9 +377,8 @@ export default function MyRecipesPage() {
               setRecipes(remainingRecipes);
 
               if (remainingRecipes.length > 0) {
-              setCurrentSelectedRecipe(0);
-            }
-            
+                setCurrentSelectedRecipe(0);
+              }
             }}
           >
             Delete
@@ -348,18 +444,28 @@ export default function MyRecipesPage() {
 
         <div className="w-[600px] min-h-[450px] p-[50px] mt-5">
           <div className="flex items-start gap-[50px] -mt-[20px]">
-            <div className="w-[200px]">
+            <div className="w-[250px]">
               <h2 className="text-[40px] text-black -translate-x-[100px]">
                 Steps
               </h2>
 
               <div className="-translate-x-[100px]">{stepsList}</div>
+              {editedStepsError && (
+                <p className="text-sm text-[#FF0000] -translate-x-[100px]">
+                  Please don't leave any step fields blank
+                </p>
+              )}
             </div>
 
-            <div className="w-[200px]">
+            <div className="w-[250px]">
               <h2 className="text-[40px] text-black">Ingredients</h2>
 
               {ingredientsList}
+              {editedIngredientsError && (
+                <p className="text-sm text-[#FF0000]">
+                  Please don't leave any ingredient fields blank
+                </p>
+              )}
             </div>
           </div>
           {recipeChoices}
