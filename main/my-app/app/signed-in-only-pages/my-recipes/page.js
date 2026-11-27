@@ -136,7 +136,7 @@ return (
                         ) : (
                               recipes.map((recipe) => (
                                     <div key={`${recipe.recipeID}-${recipe.photoID}`} 
-                                    className="aspect-square w-60 h-60 rounded-xl bg-[#D9D9D9] dark:bg-[#121212] text-center border-2 border-white p-5 flex flex-col items-center justify-between">
+                                    className="aspect-square w-60 h-60 rounded-xl bg-[#D9D9D9] dark:bg-[#121212] text-center border-2 border-white p-5 flex flex-col items-center justify-between relative">
                                     {recipe.photoID && (
                                           <Image
                                                 src="/placeholder-items/pasta.png"
@@ -145,6 +145,20 @@ return (
                                                 height={80}
                                           />
                                     )}
+
+                                    <div className="flex-row absolute top-3 right-3">
+                                          <Image
+                                                src="/ui-buttons/like-red.png"
+                                                alt="like-heart"
+                                                width={20}
+                                                height={20}
+                                          />
+                                          <p className="text-black dark:text-white">
+                                                40
+                                          </p>
+                                    </div>
+
+                                    
 
                                     <p className="text-[15.5px] text-black dark:text-white">
                                           {recipe.recipeName}
@@ -177,6 +191,18 @@ return (
                         )}
 
                         </div>
+
+                        <div className="py-5">
+                        </div>
+                        <a href="/recipe-browse">
+                              <button
+                                    type="button"
+                                    className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-5 py-1"
+                                    onClick={() => router.push(`/recipe-browse`)}
+                              >
+                                    Browse Everyone's Recipes
+                              </button>
+                        </a>
 
                         <div className="py-5">
                         </div>
