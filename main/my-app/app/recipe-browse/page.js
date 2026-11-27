@@ -103,8 +103,9 @@ return (
                               onChange={(e) => setSortOrder(e.target.value.split(","))}
                               className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2"
                         >
-                              <option value={["title", "desc"]}>A-Z</option>
-                              <option value={["title", "asc"]}>Z-A</option>
+                              <option value={["title", "asc"]}>A-Z</option>
+                              <option value={["title", "desc"]}>Z-A</option>
+                              <option value={["title", "desc"]}>Most Liked</option>
                               <option value={["created_at", "desc"]}>Newest</option>
                               <option value={["created_at", "asc"]}>Oldest</option>
                         </select>
@@ -112,7 +113,7 @@ return (
                   </div>
 
 
-                  <div className="flex flex-row items-center justify-evenly w-full px-8 py-2">
+                  <div className="flex flex-row flex-wrap items-center justify-center gap-6 w-full px-8 py-4">
 
                         {recipePromiseWait ? (
                               <p>Loading recipes...</p>
