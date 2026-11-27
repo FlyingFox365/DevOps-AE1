@@ -106,6 +106,7 @@ export default function MyRecipesPage() {
             const changedRecipe = {
               name: currentlyEditingRecipe.name,
               image: currentlyEditingRecipe.image,
+              privacy: currentlyEditingRecipe.privacy,
               steps: editedStepsList,
               ingredients: currentlyEditingRecipe.ingredients,
             };
@@ -179,6 +180,7 @@ export default function MyRecipesPage() {
             const changedRecipe = {
               name: currentlyEditingRecipe.name,
               image: currentlyEditingRecipe.image,
+              privacy: currentlyEditingRecipe.privacy,
               steps: currentlyEditingRecipe.steps,
               ingredients: editedIngredientsList,
             };
@@ -237,6 +239,7 @@ export default function MyRecipesPage() {
             const changedRecipe = {
               name: e.target.value,
               image: currentlyEditingRecipe.image,
+              privacy: currentlyEditingRecipe.privacy,
               steps: currentlyEditingRecipe.steps,
               ingredients: currentlyEditingRecipe.ingredients,
             };
