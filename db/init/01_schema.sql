@@ -15,7 +15,8 @@ CREATE TABLE users (
   username         VARCHAR(50)  NOT NULL UNIQUE,
   email            VARCHAR(255) NOT NULL UNIQUE,
   password_hash    VARCHAR(255) NOT NULL,            -- store a bcrypt/argon2 hash, NEVER plain text
-  profile_picture  VARCHAR(500) NULL,                -- path/URL to the uploaded image
+  profile_picture_data MEDIUMBLOB NULL,              -- the image itself (up to 16 MB)
+  profile_picture_type VARCHAR(50) NULL,             -- e.g. image/jpeg
   theme            ENUM('light','dark') NOT NULL DEFAULT 'light',
   units            ENUM('metric','imperial') NOT NULL DEFAULT 'metric',
   created_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -69,7 +70,8 @@ CREATE TABLE recipe_ingredients (
 CREATE TABLE recipe_photos (
   id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   recipe_id     INT UNSIGNED NOT NULL,
-  photo_url     VARCHAR(500) NOT NULL,
+  photo_data    MEDIUMBLOB NOT NULL,                 -- the image itself (up to 16 MB)
+  photo_type    VARCHAR(50) NOT NULL DEFAULT 'image/jpeg',
   is_thumbnail  BOOLEAN NOT NULL DEFAULT FALSE,
   uploaded_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT fk_photos_recipe FOREIGN KEY (recipe_id) REFERENCES recipes(id) ON DELETE CASCADE,

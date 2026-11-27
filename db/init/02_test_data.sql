@@ -23,9 +23,7 @@ INSERT INTO recipe_ingredients (recipe_id, name, quantity, position) VALUES
   (1, 'Water',    '200ml', 4),
   (1, 'Salt',     NULL,    5);
 
-INSERT INTO recipe_photos (recipe_id, photo_url, is_thumbnail) VALUES
-  (1, '/uploads/pasta.jpg', TRUE),
-  (2, '/uploads/pizza.jpg', TRUE);
+-- recipe photos are loaded from 04_stock_images_blob.sql
 
 INSERT INTO likes (user_id, recipe_id)      VALUES (1, 1), (3, 1), (2, 2);
 INSERT INTO favourites (user_id, recipe_id) VALUES (1, 1), (3, 2);
@@ -125,15 +123,7 @@ INSERT INTO recipe_ingredients (recipe_id, name, quantity, position) VALUES
   (11, 'Red onion', '1/2', 3),
   (11, 'Tomato',  '1',     4);
 
-INSERT INTO recipe_photos (recipe_id, photo_url, is_thumbnail) VALUES
-  (4, '/uploads/potatoes.jpg', TRUE),
-  (5, '/uploads/banana_bread.jpg', TRUE),
-  (6, '/uploads/apple_pie.jpg', TRUE),
-  (7, '/uploads/chicken_curry.jpg', TRUE),
-  (7, '/uploads/chicken_curry_2.jpg', FALSE),
-  (8, '/uploads/stir_fry.jpg', TRUE),
-  (9, '/uploads/brownies.jpg', TRUE),
-  (11, '/uploads/guacamole.jpg', TRUE);
+-- recipe photos are loaded from 04_stock_images_blob.sql
 
 INSERT INTO likes (user_id, recipe_id) VALUES
   (4, 1), (5, 1),
