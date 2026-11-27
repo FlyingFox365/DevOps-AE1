@@ -46,7 +46,7 @@ export default function RootLayout({ children }) {
             }}
         />
       </head>
-      <body className="min-h-full max-h-full flex flex-col">
+      <body className="min-h-full flex flex-col">
         <Providers>
             <ThemeProvider>
                 <Header />
