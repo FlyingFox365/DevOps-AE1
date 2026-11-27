@@ -1,4 +1,10 @@
+"use client";
+
+import { use } from "react";
+import { useAccessibility } from "../components/accessibility-provider";
 export default function settings() {
+      const { fontScale, setFontScale } = useAccessibility();
+      const { reduceMotion, toggleReducedMotion } = useAccessibility();
       return (
             <div className="items-center justify-center flex-col bg-[#D9D9D9] dark:bg-[#121212] p-10">
             
@@ -28,12 +34,13 @@ export default function settings() {
                                                 </p>
 
                                                 <input
-                                                type="number"
-                                                min="1"
-                                                max="2.5"
-                                                step="0.5"
-                                                defaultValue="1"
-                                                className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2 w-20"
+                                                      type="number"
+                                                      min="0.5"
+                                                      max="2"
+                                                      step="0.25"
+                                                      className="..."
+                                                      value={fontScale}
+                                                      onChange={(e) => setFontScale(Number(e.target.value))}
                                                 />
 
                                           </div>
@@ -47,6 +54,8 @@ export default function settings() {
                                                 <input
                                                 type="checkbox"
                                                 className="w-5 h-5 cursor-pointer"
+                                                checked={reduceMotion}
+                                                onChange={toggleReducedMotion}
                                                 />
 
                                           </div>
