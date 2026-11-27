@@ -47,6 +47,10 @@ body {
 @custom-variant dark (&:where(.dark, .dark *));
 
 .animate-icon-bounce {
-    /* animation: icon-bounce 20s infinite; */
+    animation: icon-bounce 5s infinite;
+}
+
+html {
+    zoom: var(--webpage-zoom, 1);
 }
 
