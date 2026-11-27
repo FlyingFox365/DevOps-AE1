@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useSession } from "next-auth/react";
 import { useState, useEffect } from "react";
 import { signOut } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 export default function MyRecipes() {
 const { data: session, status } = useSession();
@@ -13,7 +14,9 @@ const [theme, setTheme] = useState("light");
 
 const [recipes, setRecipes] = useState([]);
 const [recipePromiseWait, setRecipePromiseWait] = useState(true);
-const [sortOrder, setSortOrder] = useState("A-Z");
+const [sortOrder, setSortOrder] = useState(["title", "ASC"]);
+
+const router = useRouter();
 
 useEffect(() => {
       if (session?.user) {
@@ -28,7 +31,7 @@ if (status !== "authenticated" || !session?.user?.email) return;
 async function getRecipes() {
       try {
             const response = await fetch(
-            `/api/getRecipeByEmail?email=${encodeURIComponent(session.user.email)}`
+            `/api/getRecipeByEmail?email=${encodeURIComponent(session.user.email)}&orderBy=${sortOrder[0]}&direction=${sortOrder[1]}`
             );
 
             const data = await response.json();
@@ -46,7 +49,7 @@ async function getRecipes() {
 }
 
       getRecipes();
-}, [session, status]);
+}, [session, status, sortOrder]);
 
 if (status === "loading") {
       return <p>Loading...</p>;
@@ -98,17 +101,21 @@ return (
 
                   <div className="flex flex-row items-center justify-between w-full px-8 py-2">
 
-                        <p className="text-[15.5px] text-white">
+                        <button
+                              type="button"
+                              className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-5 py-1 text-[15.5px]"
+                              onClick={() => router.push(`/signed-in-only-pages/recipe-upload`)}
+                        >
                               Upload Recipe
-                        </p>
+                        </button>
 
                         <p className="text-[37px] text-white">
                               My Recipes
                         </p>
 
                         <select
-                              value={sortOrder}
-                              onChange={(e) => setSortOrder(e.target.value)}
+                              value={`${sortOrder[0]},${sortOrder[1]}`}
+                              onChange={(e) => setSortOrder(e.target.value.split(","))}
                               className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2"
                         >
                               <option value={["title", "desc"]}>A-Z</option>
@@ -128,25 +135,50 @@ return (
                               <p>Upload a Recipe to Get Started!</p>
                         ) : (
                               recipes.map((recipe) => (
-                                    <div key={`${recipe.recipeID}-${recipe.photoID}`}>
-
+                                    <div key={`${recipe.recipeID}-${recipe.photoID}`} 
+                                    className="aspect-square w-60 h-60 rounded-xl bg-[#D9D9D9] dark:bg-[#121212] text-center border-2 border-white p-5 flex flex-col items-center justify-between">
                                     {recipe.photoID && (
                                           <Image
                                                 src="/placeholder-items/pasta.png"
                                                 alt="Recipe Image"
-                                                width={200}
-                                                height={150}
+                                                width={80}
+                                                height={80}
                                           />
                                     )}
 
-                                    <p className="text-[15.5px] text-white">
+                                    <p className="text-[15.5px] text-black dark:text-white">
                                           {recipe.recipeName}
                                     </p>
+
+                                    <div className="flex flex-col items-center">
+
+                                          <button
+                                                type="button"
+                                                className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-5 py-1"
+                                                onClick={() => router.push(`/signed-in-only-pages/recipe-view/${recipe.recipeID}`)}
+                                          >
+                                                View
+                                          </button>
+
+                                          <div className="py-0.5">
+                                          </div>
+
+                                          <button
+                                                type="button"
+                                                className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-5 py-1"
+                                                onClick={() => router.push(`/signed-in-only-pages/recipe-edit/${recipe.recipeID}`)}
+                                          >
+                                                Edit
+                                          </button>
+                                    </div>
 
                                     </div>
                               ))
                         )}
 
+                        </div>
+
+                        <div className="py-5">
                         </div>
                   </div>
       </div>

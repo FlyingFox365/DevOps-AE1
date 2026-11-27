@@ -1,7 +1,10 @@
 "use client"
 import React from "react";
+import { useParams } from "next/navigation";
 
-export default function RecipePage(){
+export default function RecipePage() {
+    const params = useParams();
+    const recipeID = params.recipeID;
 
     const steps = ["Cook The Pasta","Add The Sauce","Add Seasoning","Stir Thoroughly","Enjoy!"]
     const ingredients = ["4 Onions","500g Pasta","3 Tomatoes","200ml Water","Salt"]
