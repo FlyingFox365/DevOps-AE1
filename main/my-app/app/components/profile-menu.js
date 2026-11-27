@@ -75,6 +75,30 @@ export default function ProfileMenu({ isOpen }) {
                                                 </li>
                                                 </button>
                                           )}
+
+                                          {isLoggedIn && (
+                                                <button
+                                                      className={`border-2 border-[#CCCCFF] dark:border-[#37305C] rounded-lg
+                                                      ${recipeColorChange ? "border-[#D9D9D9] dark:border-[#D9D9D9]" : "border-[#CCCCFF] dark:border-[#37305C]"}`}
+                                                      onClick={() => {
+                                                            setRecipeColorChange(!recipeColorChange);
+                                                            setRecipeColorChange(true);
+                                                            setTimeout(() => setRecipeColorChange(false), 150);
+                                                            window.location.href = "/signed-in-only-pages/my-recipes";
+                                                      }}>
+                                                      <li>
+                                                            <div className="flex flex-col items-center text-white">
+                                                                  <Image
+                                                                  src="/ui-buttons/recipe-icon.png"
+                                                                  alt="My Recipes Icon"
+                                                                  width={30}
+                                                                  height={30}
+                                                                  />
+                                                                  Likes and Favs
+                                                            </div>
+                                                </li>
+                                                </button>
+                                          )}
                                           
                                           
                                           <button
