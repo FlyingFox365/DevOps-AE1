@@ -27,6 +27,10 @@ useEffect(() => {
 useEffect(() => {
       if (!loaded) return;
 
+      if (fontScale < 0.5) {
+            setFontScale(0.5)
+      }
+
       localStorage.setItem("dishit-font-scale", fontScale);
 
       document.documentElement.style.setProperty(
