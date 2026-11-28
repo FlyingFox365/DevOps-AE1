@@ -45,7 +45,7 @@ return (
                   <div className="flex flex-row items-center justify-between w-full px-8 py-2">
 
                         <div className="flex gap-[8px]">
-                            
+
                         <button
                             type="button"
                             className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2 hover:bg-[#D9D9D9] dark:hover:bg-[#6B68D8] cursor-pointer"                            
@@ -60,6 +60,19 @@ return (
                             onClick={() => router.push(`/signed-in-only-pages/my-recipes`)}
                         >
                             My Recipes
+                        </button>
+
+                        <button
+                            type="button"
+                            className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2 hover:bg-[#D9D9D9] dark:hover:bg-[#6B68D8] cursor-pointer"
+                            onClick={() => {
+                                if (recipes.length > 0) {
+                                    const randomRecipeIndex = Math.floor(Math.random() * recipes.length);
+                                    router.push(`/signed-in-only-pages/recipe-view/${recipes[randomRecipeIndex].recipeID}`);
+                                }
+                            }}
+                        >
+                            Random Recipe
                         </button>
 
                         </div>
