@@ -181,6 +181,10 @@ export default function RecipePage() {
 }
 
     return (
+        <div className="items-center justify-center flex-col bg-[#D9D9D9] dark:bg-[#121212] p-10">
+
+        <div className="rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full flex-col border-2 border-white">
+
         <div className="flex items-start gap-[200px]">
 
         <div className="w-[355px]">
@@ -191,9 +195,11 @@ export default function RecipePage() {
 
         </div>
 
-        <h1 className="text-[30px] text-black ml-[80px] mt-5">Pasta</h1>
+        <h1 className="text-[30px] text-white ml-[80px] mt-5">Pasta</h1>
 
-        <h1 className="text-[30px] text-black ml-[80px] mt-5">Comments</h1>
+        <h1 className="text-[30px] text-white ml-[80px] mt-5">Comments</h1>
+
+        <div className="rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] text-center h-full flex-col border-2 border-white">
 
         <form onSubmit={(e) => {
             e.preventDefault()
@@ -240,6 +246,9 @@ export default function RecipePage() {
         {commentError && (<p className="ml-[80px] text-sm text-[#FF0000]">Please don't leave the comment blank</p>)}
 
         </form>
+
+        </div>
+        
         
         <div className="ml-[70px] space-y-[25px] pb-[30px]">
         {commentsList}
@@ -253,7 +262,7 @@ export default function RecipePage() {
 
         <div className="w-[200px]">
 
-        <h1 className="text-[40px] text-black -translate-x-[100px]">Steps</h1>
+        <h1 className="text-[40px] text-white -translate-x-[100px]">Steps</h1>
 
         <div className="-translate-x-[100px]">
         
@@ -265,7 +274,7 @@ export default function RecipePage() {
         
         <div className="w-[200px]">
 
-        <h2 className="text-[40px] text-black">Ingredients</h2>
+        <h2 className="text-[40px] text-white">Ingredients</h2>
 
         <button
             type="button"
@@ -286,6 +295,8 @@ export default function RecipePage() {
             {ingredientsList}
         </div>
 
+        </div>
+        </div>
         </div>
         </div>
         </div>
