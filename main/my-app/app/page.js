@@ -10,6 +10,8 @@ export default function MyRecipes() {
 const [recipes, setRecipes] = useState([]);
 const [recipePromiseWait, setRecipePromiseWait] = useState(true);
 const [sortOrder, setSortOrder] = useState(["title", "ASC"]);
+const { data: session } = useSession();
+const isLoggedIn = !!session;
 
 const router = useRouter();
 
@@ -46,6 +48,8 @@ return (
 
                         <div className="flex gap-[8px]">
 
+                        {isLoggedIn && (
+
                         <button
                             type="button"
                             className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2 hover:bg-[#D9D9D9] dark:hover:bg-[#6B68D8] cursor-pointer"                            
@@ -53,7 +57,9 @@ return (
                         >
                             Upload Recipe
                         </button>
-
+                        )}
+                        
+                        {isLoggedIn && (
                         <button
                             type="button"
                             className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2 hover:bg-[#D9D9D9] dark:hover:bg-[#6B68D8] cursor-pointer"
@@ -61,6 +67,7 @@ return (
                         >
                             My Recipes
                         </button>
+                        )}
 
                         <button
                             type="button"
