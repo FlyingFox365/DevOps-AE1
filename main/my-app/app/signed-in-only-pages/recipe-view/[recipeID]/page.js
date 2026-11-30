@@ -1,12 +1,25 @@
 "use client"
 import React from "react";
 import { useParams } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { useState, useEffect } from "react";
 
 export default function RecipePage() {
+
+    const { data: session, status } = useSession();
+    
+    const [username, setUsername] = useState("");
+    const [theme, setTheme] = useState("light");
+    
+    const [recipeDetails, setRecipeDetails] = useState([]);
+    const [recipeIngredients, setRecipeIngredients] = useState([]);
+    const [recipeSteps, setRecipeSteps] = useState([]);
+    const [recipePromiseWait, setRecipePromiseWait] = useState(true);
+    const [sortOrder, setSortOrder] = useState(["title", "ASC"]);
+    
     const params = useParams();
     const recipeID = params.recipeID;
 
-    const steps = ["Cook The Pasta","Add The Sauce","Add Seasoning","Stir Thoroughly","Enjoy!"]
     const ingredients = ["4 Onions","500g Pasta","3 Tomatoes","200ml Water","Salt"]
     const [comment,setComment]=React.useState("")
     const [comments, setComments] = React.useState([])
@@ -16,29 +29,46 @@ export default function RecipePage() {
     const [editedCommentError, setEditedCommentError] = React.useState(false)
     const [like, setLike] = React.useState(false)
 
+    useEffect(() => {
+
+    async function getRecipes() {
+        try {
+                const response = await fetch(
+                `/api/getRecipeById?id=${encodeURIComponent(recipeID)}`
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                throw new Error(data.error);
+                }
+
+                setRecipeDetails(data.RecipeDetails[0]);
+                setRecipeIngredients(data.Ingredients);
+                setRecipeSteps(data.Steps);
+        } catch (error) {
+                console.error("Failed to retrieve recipes:", error);
+        } finally {
+                setRecipePromiseWait(false);
+        }
+    }
+
+        getRecipes();
+    }, [recipeID]);
+
     let imageLayout = "w-[250px] h-[250px] object-cover -m-[50px] max-w-none"
 
-    let stepsCounter = 0
-    const stepsList = []
+    const stepsList = recipeSteps.map((step, index) => (
+        <p key={index} className="w-[320px]">
+            {index + 1}. {step.instruction}
+        </p>
+    ));
 
-    while (stepsCounter < steps.length) {
-        stepsList.push(
-            <p key={stepsCounter + 1} className="w-[320px]"> 
-            {stepsCounter + 1}. {steps[stepsCounter]}</p>
-        )
-        stepsCounter++
-    }
-
-    let ingredientsCounter = 0
-    const ingredientsList = []
-
-    while (ingredientsCounter < ingredients.length) {
-        ingredientsList.push(
-            <p key={ingredientsCounter + 1} className="w-[320px]"> 
-            {ingredientsCounter + 1}. {ingredients[ingredientsCounter]}</p>
-        )
-        ingredientsCounter++
-    }
+    const ingredientList = recipeIngredients.map((ingredient, index) => (
+        <p key={index} className="w-[320px]">
+            [{ingredient.quantity}] {ingredient.name}
+        </p>
+    ));
 
     let commentsCounter = 0
     const commentsList = []
@@ -195,7 +225,7 @@ export default function RecipePage() {
 
         </div>
 
-        <h1 className="text-[30px] text-white ml-[80px] mt-5">Pasta</h1>
+        <h1 className="text-[30px] text-white ml-[80px] mt-5">{recipeDetails?.title}</h1>
 
         <h1 className="text-[30px] text-white ml-[80px] mt-5">Comments</h1>
 
@@ -249,51 +279,44 @@ export default function RecipePage() {
 
         </div>
         
-        
         <div className="ml-[70px] space-y-[25px] pb-[30px]">
         {commentsList}
         </div>
         
         </div>
 
-        <div className="w-[600px] h-[450px] p-[50px] mt-5">
+        <div className="w-full flex justify-center mt-5 p-5">
 
-        <div className="flex items-start gap-[50px] -mt-[20px]">
+    <div className="flex justify-center items-start gap-20">
 
-        <div className="w-[200px]">
+        <div className="w-[250px] flex flex-col items-start gap-2">
 
-        <h1 className="text-[40px] text-white -translate-x-[100px]">Steps</h1>
+            <h1 className="text-[40px] text-white">Steps</h1>
 
-        <div className="-translate-x-[100px]">
-        
-        {stepsList}
-        
-        </div>
+            {stepsList}
 
         </div>
-        
-        <div className="w-[200px]">
 
-        <h2 className="text-[40px] text-white">Ingredients</h2>
+        <div className="w-[250px] flex flex-col items-start gap-2">
 
-        <button
-            type="button"
-            className="translate-x-[250px] -translate-y-[90px]"
-            onClick={() => {
-                setLike(!like);
-            }}
-        >
+            <div className="w-full flex justify-between items-center">
 
-        <img
-            src={heartIcon}
-            alt="Like Button"
-            className="w-[70px] h-[70px]"
-        />
-        </button>
+                <h2 className="text-[40px] text-white">Ingredients</h2>
 
-        <div className="-translate-y-[80px]">
-            {ingredientsList}
-        </div>
+                <button
+                    type="button"
+                    onClick={() => setLike(!like)}
+                >
+                    <img
+                        src={heartIcon}
+                        alt="Like Button"
+                        className="w-[50px] h-[50px]"
+                    />
+                </button>
+
+            </div>
+
+            {ingredientList}
 
         </div>
         </div>
