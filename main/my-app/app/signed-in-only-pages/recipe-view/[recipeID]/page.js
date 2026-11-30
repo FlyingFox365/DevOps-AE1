@@ -215,19 +215,19 @@ export default function RecipePage() {
 
         <div className="rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full flex-col border-2 border-white">
 
-        <div className="flex items-start gap-[200px]">
+        <div className="flex items-start gap-[10]">
 
-        <div className="w-[355px]">
+        <div className="">
 
-        <div className="w-[250px] h-[250px] bg-gray-300 p-[50px] ml-20 mt-15">
+        <div className=" h-[250px] bg-gray-300 p-[50px]  mt-15">
 
         <img src="/placeholder-items/pasta.png" alt="Recipe Image" className={imageLayout}/>
 
         </div>
 
-        <h1 className="text-[30px] text-white ml-[80px] mt-5">{recipeDetails?.title}</h1>
+        <h1 className="text-[30px] text-white mt-5">{recipeDetails?.title}</h1>
 
-        <h1 className="text-[30px] text-white ml-[80px] mt-5">Comments</h1>
+        <h1 className="text-[30px] text-white mt-5">Comments</h1>
 
         <div className="rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] text-center h-full flex-col border-2 border-white">
 
@@ -289,7 +289,7 @@ export default function RecipePage() {
 
     <div className="flex justify-center items-start gap-20">
 
-        <div className="w-[250px] flex flex-col items-start gap-2">
+        <div className="flex flex-col items-start gap-2">
 
             <h1 className="text-[40px] text-white">Steps</h1>
 
@@ -297,7 +297,7 @@ export default function RecipePage() {
 
         </div>
 
-        <div className="w-[250px] flex flex-col items-start gap-2">
+        <div className="flex flex-col items-start gap-2">
 
             <div className="w-full flex justify-between items-center">
 
