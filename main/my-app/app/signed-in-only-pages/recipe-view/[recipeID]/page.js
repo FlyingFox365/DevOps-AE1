@@ -63,15 +63,16 @@ export default function RecipePage() {
     let imageLayout = "w-[250px] h-[250px] object-cover -m-[50px] max-w-none"
 
     const stepsList = recipeSteps.map((step, index) => (
-        <p key={index} className="w-[320px]">
+        <p key={index} className="">
             {index + 1}. {step.instruction}
         </p>
     ));
 
     const ingredientList = recipeIngredients.map((ingredient, index) => (
-        <p key={index} className="w-[320px]">
-            [{ingredient.quantity}] {ingredient.name}
-        </p>
+        <div key={index} className="flex items-start gap-20">
+            <p>{ingredient.name}</p>
+            <p className="relative right-10">{ingredient.quantity}</p>
+        </div>
     ));
 
     let commentsCounter = 0
@@ -231,13 +232,13 @@ export default function RecipePage() {
 
         <div className="">
 
+        <h1 className="text-[30px] text-white mt-5">{recipeDetails?.title}</h1>
+
         <div className=" h-[250px] bg-gray-300 p-[50px]  mt-15">
 
         <img src="/placeholder-items/pasta.png" alt="Recipe Image" className={imageLayout}/>
 
         </div>
-
-        <h1 className="text-[30px] text-white mt-5">{recipeDetails?.title}</h1>
 
         <h1 className="text-[30px] text-white mt-5">Comments</h1>
 
@@ -317,7 +318,7 @@ export default function RecipePage() {
 
                 {isLoggedIn && (
 
-                <div>
+                <div className="absolute top-50 right-30">
 
                     <button
                         type="button"
