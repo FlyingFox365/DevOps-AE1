@@ -28,6 +28,10 @@ export default function RecipePage() {
     const [commentError, setCommentError] = React.useState(false)
     const [editedCommentError, setEditedCommentError] = React.useState(false)
     const [like, setLike] = React.useState(false)
+    const [fav, setFav] = React.useState(false)
+
+    const isLoggedIn = !!session;
+
 
     useEffect(() => {
 
@@ -205,9 +209,17 @@ export default function RecipePage() {
     let heartIcon
 
     if (like === true) {
-        heartIcon = "/ui-buttons/red-heart-icon.svg"
+        heartIcon = "/ui-buttons/likeFavIcons/mainLikeFilled.png"
     } else {
-    heartIcon = "/ui-buttons/heart-icon.svg"
+    heartIcon = "/ui-buttons/likeFavIcons/mainLike.png"
+    }
+
+    let favIcon
+
+    if (fav === true) {
+        favIcon = "/ui-buttons/likeFavIcons/FavFilled.png"
+    } else {
+    favIcon = "/ui-buttons/likeFavIcons/Fav.png"
 }
 
     return (
@@ -289,7 +301,7 @@ export default function RecipePage() {
 
     <div className="flex justify-center items-start gap-20">
 
-        <div className="flex flex-col items-start gap-2">
+        <div className="flex flex-col items-start text-left gap-2">
 
             <h1 className="text-[40px] text-white">Steps</h1>
 
@@ -303,16 +315,35 @@ export default function RecipePage() {
 
                 <h2 className="text-[40px] text-white">Ingredients</h2>
 
-                <button
-                    type="button"
-                    onClick={() => setLike(!like)}
-                >
-                    <img
-                        src={heartIcon}
-                        alt="Like Button"
-                        className="w-[50px] h-[50px]"
-                    />
-                </button>
+                {isLoggedIn && (
+
+                <div>
+
+                    <button
+                        type="button"
+                        onClick={() => setLike(!like)}
+                    >
+                        <img
+                            src={heartIcon}
+                            alt="Like Button"
+                            className="w-[50px] h-[50px]"
+                        />
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => setFav(!fav)}
+                    >
+                        <img
+                            src={favIcon}
+                            alt="Favourite Button"
+                            className="w-[50px] h-[50px]"
+                        />
+                    </button>
+
+                </div>
+
+                )}
 
             </div>
 
