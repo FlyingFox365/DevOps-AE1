@@ -28,7 +28,7 @@ export default function RecipeUpload() {
     }
 
     else{
-        image ="/ui-buttons/upload.png"
+        image ="/ui-buttons/upload.svg"
         imageLayout = "w-[150px] h-[100px] ml-5"
     }
     
@@ -66,7 +66,7 @@ export default function RecipeUpload() {
 }}}>
 
 
-        <div className="flex items-start gap-[200px]">
+        <div className="flex items-start gap-[150px]">
         
         <div className="w-[300px] h-[300px] bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] ml-20 mt-15">
 
@@ -76,7 +76,7 @@ export default function RecipeUpload() {
         
         {!uploadedImage && (<p className="text-[30px] text-white ml-12">Upload Image</p>)}
 
-        {imageError && (<p className="text-sm text-white">Please upload a recipe image</p>)}
+        {imageError && (<p className="text-sm text-[#FF0000]">Please upload a recipe image</p>)}
 
         </label>
 
@@ -89,24 +89,24 @@ export default function RecipeUpload() {
         />    
 
         <div>
-        <div className="w-[300px] h-[10px] bg-[#CCCCFF] dark:bg-[#37305C] flex items-center p-[30px] -ml-12 mt-15">
+        <div className="w-[300px] h-[10px] bg-[#CCCCFF] dark:bg-[#37305C] flex items-center p-[30px] -ml-12 mt-10">
             
             <p className="text-[20px] text-white -ml-5">Recipe Name</p>
             
             <input 
                 type="text" 
-                className="w-[130px] h-[30px] bg-white ml-5"
+                className="w-[130px] h-[30px] bg-white text-black ml-5"
                 value={recipe}
                 onChange={(e) => setRecipe(e.target.value)}
             />
             </div>
 
-            {!recipe.trim() && recipeError && (<p className="mt-1 text-sm text-white">Please enter your recipe name</p>)}
+            {!recipe.trim() && recipeError && (<p className="mt-1 text-sm text-[#FF0000]">Please enter your recipe name</p>)}
             
             </div>
             </div>
 
-        <div className="w-[600px] h-[450px] bg-[#CCCCFF] dark:bg-[#37305C] text-white p-[50px] mt-15">
+        <div className="w-[600px] h-[450px] bg-[#CCCCFF] dark:bg-[#37305C] text-white p-[50px] mt-15 mb-10">
             <h1 className="text-[40px] text-white">Steps</h1>
 
             <p className="mb-3 text-sm text-white">Please provide all steps needed</p> 
@@ -116,7 +116,7 @@ export default function RecipeUpload() {
             <p>{currentSteps + 1}.</p>
 
         <textarea 
-            className="block w-[300px] h-[25px] bg-white resize-none mb-2"
+            className="w-[300px] h-[25px] bg-white text-black resize-none mb-2"
             value={steps[currentSteps]}
             onChange={(e) => {
             let currentNumOfSteps = 0
@@ -144,7 +144,7 @@ export default function RecipeUpload() {
         }}>
         </textarea>
 
-        {stepsError && <p className="text-sm text-white">Don't leave steps blank</p>}
+        {stepsError && <p className="text-sm text-[#FF0000]">Don't leave steps blank</p>}
 
         </div>
 
@@ -152,7 +152,7 @@ export default function RecipeUpload() {
 
         <button 
             type="button" 
-            className="block mt-[10px] w-[60px] h-[25px] cursor-pointer border-0 bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]"
+            className="mt-[10px] cursor-pointer border-0 bg-[#7E7AE6] px-3 py-1 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]"
             onClick={() => {
             if (currentSteps > 0) {
                 setCurrentSteps(currentSteps - 1)
@@ -164,7 +164,7 @@ export default function RecipeUpload() {
 
         <button
             type="button"
-            className="block mt-[10px] w-[70px] h-[25px] cursor-pointer border-0 bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]" 
+            className="mt-[10px] cursor-pointer border-0 bg-[#7E7AE6] px-3 py-1 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]" 
             onClick={() => {
             let currentNumOfSteps = 0
             const newStepsArray = []
@@ -183,7 +183,7 @@ export default function RecipeUpload() {
 
         <button 
             type="button" 
-            className="block mt-[10px] w-[45px] h-[25px] cursor-pointer border-0 bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]"
+            className="mt-[10px] cursor-pointer border-0 bg-[#7E7AE6] px-3 py-1 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]"
             onClick={() => {
             if (currentSteps < steps.length - 1) {
                 setCurrentSteps(currentSteps + 1)
@@ -204,7 +204,7 @@ export default function RecipeUpload() {
             <p>{currentIngredients + 1}.</p> 
 
         <textarea 
-            className="block w-[300px] h-[25px] bg-white resize-none mb-2"
+            className="w-[300px] h-[25px] bg-white text-black resize-none mb-2"
             value={ingredients[currentIngredients]}
             onChange={(e) => {
             let currentNumOfIngredients = 0
@@ -232,7 +232,7 @@ export default function RecipeUpload() {
         }}>
         </textarea>
 
-         {ingredientsError && (<p className="text-sm text-white">Don't leave ingredients blank</p>)}
+         {ingredientsError && (<p className="text-sm text-[#FF0000]">Don't leave ingredients blank</p>)}
 
         </div>
         
@@ -240,7 +240,7 @@ export default function RecipeUpload() {
 
         <button 
             type="button" 
-            className="block mt-[10px] w-[60px] h-[25px] cursor-pointer border-0 bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]"
+            className="mt-[10px] cursor-pointer border-0 bg-[#7E7AE6] px-3 py-1 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]"
             onClick={() => {
             if (currentIngredients > 0) {
                 setCurrentIngredients(currentIngredients - 1)
@@ -252,7 +252,7 @@ export default function RecipeUpload() {
 
         <button 
             type="button" 
-            className="block mt-[10px] w-[100px] h-[25px] cursor-pointer border-0 bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]"
+            className="mt-[10px] cursor-pointer border-0 bg-[#7E7AE6] px-3 py-1 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]"
             onClick={() => {
             let currentNumOfIngredients = 0
             const newIngredientsArray = []
@@ -271,7 +271,7 @@ export default function RecipeUpload() {
 
         <button 
             type="button" 
-            className="block mt-[10px] w-[45px] h-[25px] cursor-pointer border-0 text-center text-[12px] bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]"
+            className="mt-[10px] cursor-pointer border-0 bg-[#7E7AE6] px-3 py-1 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]"
             onClick={() => {
             if (currentIngredients < ingredients.length - 1) {
                 setCurrentIngredients(currentIngredients + 1)
@@ -283,7 +283,7 @@ export default function RecipeUpload() {
 
         <button 
             type="submit" 
-            className="ml-auto mt-[10px] w-[100px] h-[25px] cursor-pointer bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]">
+            className="ml-auto mt-[10px] cursor-pointer bg-[#7E7AE6] px-3 py-1 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]">
             Save recipe
         </button>
 
