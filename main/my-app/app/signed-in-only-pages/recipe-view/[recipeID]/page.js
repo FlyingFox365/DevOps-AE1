@@ -147,7 +147,7 @@ export default function RecipePage() {
 
             </div>
 
-            {editedCommentError && (<p className="text-sm text-[#FF0000]">Please enter a comment before saving</p>)}
+            {editedCommentError && (<p className="text-sm text-[#FF0000] -ml-[50px]">Please enter a comment before saving</p>)}
 
             </div>
 
@@ -165,7 +165,7 @@ export default function RecipePage() {
 
             <div>
 
-            <p className="w-[280px] mb-[10px]"> 
+            <p className="w-[280px] mb-[10px] text-left break-words"> 
             {comments[commentsCounter]}</p>
 
             <div className="flex gap-[20px]">
@@ -232,17 +232,17 @@ export default function RecipePage() {
 
         <div className="">
 
-        <h1 className="text-[30px] text-white mt-5">{recipeDetails?.title}</h1>
+        <h1 className="text-[30px] text-white mt-5 ml-[30px]">{recipeDetails?.title}</h1>
 
-        <div className=" h-[250px] bg-gray-300 p-[50px]  mt-15">
+        <div className="w-[250px] h-[250px] bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] ml-20">
 
         <img src="/placeholder-items/pasta.png" alt="Recipe Image" className={imageLayout}/>
 
         </div>
 
-        <h1 className="text-[30px] text-white mt-5">Comments</h1>
+        <h1 className="text-[30px] text-white mt-5 -ml-[80px]">Comments</h1>
 
-        <div className="rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] text-center h-full flex-col border-2 border-white">
+        <div className="w-[300px] ml-20 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] text-center h-full flex-col border-2 border-white">
 
         <form onSubmit={(e) => {
             e.preventDefault()
@@ -267,7 +267,7 @@ export default function RecipePage() {
         }}>
 
         <textarea
-            className="w-[230px] h-[30px] resize-none mt-[5px] ml-[80px]"
+            className="w-[230px] h-[30px] resize-none mt-[5px] -ml-[10px]"
             placeholder="Write a comment..."
             value={comment}
             onChange={(e) => {setComment(e.target.value)
@@ -281,24 +281,24 @@ export default function RecipePage() {
 
         <button
             type="submit"
-            className="-translate-y-[10px]"
+            className="ml-[10px] -translate-y-[10px]"
         >
             Send
         </button>
 
-        {commentError && (<p className="ml-[80px] text-sm text-[#FF0000]">Please don't leave the comment blank</p>)}
-
         </form>
 
         </div>
+
+        {commentError && (<p className="ml-[50px] text-sm text-[#FF0000]">Please don't leave the comment blank</p>)}
         
-        <div className="ml-[70px] space-y-[25px] pb-[30px]">
+        <div className="ml-[70px] space-y-[25px] pb-[30px] mt-[15px]">
         {commentsList}
         </div>
         
         </div>
 
-        <div className="w-full flex justify-center mt-5 p-5">
+        <div className="w-full flex justify-center mt-10 p-5">
 
     <div className="flex justify-center items-start gap-20">
 
