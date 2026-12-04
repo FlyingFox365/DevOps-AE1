@@ -54,7 +54,7 @@ export default function EditRecipe() {
   if (recipes.length === 0) {
     return (
       <div>
-        <h1 className="text-[40px] text-black dark:text-white ml-[80px]">My Recipes</h1>
+        <h1 className="text-[40px] text-black dark:text-white ml-[80px]">Edit Recipe</h1>
         <p className="text-black dark:text-white ml-[80px] mt-5">
           You haven't created any recipes yet.
         </p>
@@ -356,10 +356,10 @@ export default function EditRecipe() {
 
     recipeChoices = (
       <div>
-        <div className="flex mt-[20px]">
+        <div className="flex mt-[20px] gap-[40px]">
           <button
             type="button"
-            className="text-[30px] text-black dark:text-white -translate-x-[100px]"
+            className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-3 py-1 -translate-x-[100px]"
             onClick={() => {
               setCurrentlyEditingRecipe(recipes[currentSelectedRecipe]);
             }}
@@ -369,7 +369,7 @@ export default function EditRecipe() {
 
           <button
             type="button"
-            className="text-[30px] text-black dark:text-white translate-x-[160px]"
+            className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-3 py-1 -translate-x-[80px]"
             onClick={() => {
               let removeCounter = 0;
               const remainingRecipes = [];
@@ -397,7 +397,7 @@ export default function EditRecipe() {
   return (
     <div className="bg-[#D9D9D9] dark:bg-[#121212] text-black dark:text-white">
       <div className="flex justify-between">
-        <h1 className="text-[40px] text-black dark:text-white ml-[80px]">My Recipes</h1>
+        <h1 className="text-[40px] text-black dark:text-white ml-[80px]">Edit Recipe</h1>
 
         <button
           type="button"
@@ -438,7 +438,7 @@ export default function EditRecipe() {
 
       <div className="flex items-start gap-[200px]">
         <div>
-          <div className="w-[250px] h-[250px] bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] ml-20 mt-15">
+          <div className="w-[250px] h-[250px] bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] ml-20 mt-5">
             <img
               src={recipes[currentSelectedRecipe].image}
               alt="Recipe Image"
@@ -448,7 +448,7 @@ export default function EditRecipe() {
           {recipeName}
         </div>
 
-        <div className="w-[600px] min-h-[450px] p-[50px] mt-5">
+        <div className="w-[600px] min-h-[450px] p-[50px]">
           <div className="flex items-start gap-[50px] -mt-[20px]">
             <div className="w-[250px]">
               <h2 className="text-[40px] text-black dark:text-white -translate-x-[100px]">
