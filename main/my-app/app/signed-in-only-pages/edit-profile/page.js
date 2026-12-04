@@ -88,17 +88,17 @@ return (
             <div className="flex flex-1 flex-col items-center text-center">
 
                   <div className="py-3">
-                        <p className="text-[37px] text-white">
+                        <p className="text-[37px] text-black dark:text-white">
                         Edit Profile
                         </p>
 
-                        <p className="text-[15.5px] text-white">
+                        <p className="text-[15.5px] text-black dark:text-white">
                         {upperCaseFirstLetter(session.user.role)} Level Account
                         </p>
                   </div>
 
                   <div className="flex flex-col justify-center items-center py-1">
-                        <p className="text-[25px] text-white py-3">
+                        <p className="text-[25px] text-black dark:text-white py-3">
                         Email
                         </p>
 
@@ -118,7 +118,7 @@ return (
                   </div>
 
                   <div className="flex flex-col justify-center items-center py-1">
-                        <p className="text-[25px] text-white py-3">
+                        <p className="text-[25px] text-black dark:text-white py-3">
                         Display Name
                         </p>
 
@@ -131,7 +131,7 @@ return (
                   </div>
 
                   <div className="flex flex-col justify-center items-center py-1">
-                        <p className="text-[25px] text-white py-3">
+                        <p className="text-[25px] text-black dark:text-white py-3">
                         Default Theme
                         </p>
 

@@ -77,7 +77,7 @@ return (
 
                         </div>
 
-                        <p className="text-[37px] text-white">
+                        <p className="text-[37px] text-black dark:text-white">
                               Browse Recipes
                         </p>
 
