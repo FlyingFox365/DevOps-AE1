@@ -13,7 +13,7 @@ export default function settings() {
                         <div className="flex flex-1 flex-col items-center text-center">
             
                               <div className="py-3">
-                                    <p className="text-[37px] text-white">
+                                    <p className="text-[37px] text-black dark:text-white">
                                     Settings
                                     </p>
             
@@ -21,7 +21,7 @@ export default function settings() {
             
                               <div className="flex flex-col justify-center items-center py-1 px-6">
 
-                                    <p className="text-[25px] text-white py-3 font-bold">
+                                    <p className="text-[25px] text-black dark:text-white py-3 font-bold">
                                           Accessibility
                                     </p>
 
@@ -29,7 +29,7 @@ export default function settings() {
 
                                           <div className="flex flex-col items-center justify-center">
 
-                                                <p className="text-[15px] text-white py-3">
+                                                <p className="text-[15px] text-black dark:text-white py-3">
                                                 UI Scale
                                                 </p>
 
@@ -38,16 +38,17 @@ export default function settings() {
                                                       min="0.5"
                                                       max="2"
                                                       step="0.25"
-                                                      className="..."
+                                                      className="text-black dark:text-white"
                                                       value={fontScale}
                                                       onChange={(e) => setFontScale(Number(e.target.value))}
+                                                      
                                                 />
 
                                           </div>
 
                                           <div className="flex flex-col items-center justify-center">
 
-                                                <p className="text-[15px] text-white py-3">
+                                                <p className="text-[15px] text-black dark:text-white py-3">
                                                 Reduce Motion
                                                 </p>
 
@@ -65,7 +66,7 @@ export default function settings() {
                                     </div>
             
                               <div className="flex flex-col justify-center items-center py-1">
-                                    <p className="text-[25px] text-white py-3 font-bold">
+                                    <p className="text-[25px] text-black dark:text-white py-3 font-bold">
                                     Cookies
                                     </p>
             

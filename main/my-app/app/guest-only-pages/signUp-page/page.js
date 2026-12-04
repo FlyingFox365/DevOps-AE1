@@ -15,7 +15,7 @@ export default function SignUp() {
 
                 <div className="w-[550px] rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] text-center">
                     
-                    <div className="mb-12 text-[37px] text-white">
+                    <div className="mb-12 text-[37px] text-black dark:text-white">
                         Welcome to DishIT
                     </div>
 
@@ -35,11 +35,11 @@ export default function SignUp() {
                 }}>
 
                     <div className="mb-5 text-left">
-                        <label className="mb-[6px] block text-[30px]">
+                        <label className="mb-[6px] block text-[30px] text-black dark:text-white">
                             Email Address
                         </label>
 
-                        <p className="mb-3 text-white">Please provide an email address for your account</p> 
+                        <p className="mb-3 text-black dark:text-white">Please provide an email address for your account</p> 
 
                         <input
                             type="email"
@@ -50,11 +50,11 @@ export default function SignUp() {
                     </div>
 
                     <div className="mb-5 text-left">
-                        <label className="mb-[6px] block text-[30px]">
+                        <label className="mb-[6px] block text-[30px] text-black dark:text-white">
                             Username
                         </label>
 
-                        <p className="mb-3 text-white">Please provide a username for your account</p> 
+                        <p className="mb-3 text-black dark:text-white">Please provide a username for your account</p> 
 
                         <input
                             type="text"
@@ -66,11 +66,11 @@ export default function SignUp() {
                     </div>
 
                     <div className="mb-5 text-left">
-                        <label className="mb-[6px] block text-[30px]">
+                        <label className="mb-[6px] block text-[30px] text-black dark:text-white">
                             Password
                         </label>
 
-                        <p className="mb-3 text-white">Please provide a password for your account</p> 
+                        <p className="mb-3 text-black dark:text-white">Please provide a password for your account</p> 
 
                         <input
                             type="password"

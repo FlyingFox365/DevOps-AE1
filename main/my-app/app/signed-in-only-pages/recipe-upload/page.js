@@ -29,7 +29,7 @@ export default function RecipeUpload() {
 
     else{
         image ="/ui-buttons/upload.svg"
-        imageLayout = "w-[150px] h-[100px] ml-5"
+        imageLayout = "w-[150px] h-[100px] ml-5 invert dark:invert-0"
     }
     
     return (
@@ -74,7 +74,7 @@ export default function RecipeUpload() {
         
         <img src={image} alt="Recipe Image" className={imageLayout}/>
         
-        {!uploadedImage && (<p className="text-[30px] text-white ml-12">Upload Image</p>)}
+        {!uploadedImage && (<p className="text-[30px] text-black dark:text-white ml-12">Upload Image</p>)}
 
         {imageError && (<p className="text-sm text-[#FF0000]">Please upload a recipe image</p>)}
 
@@ -82,7 +82,7 @@ export default function RecipeUpload() {
 
         <input 
             type="file"
-            className="mt-14 -ml-13"
+            className="mt-14 -ml-13 text-black dark:text-white file:text-black dark:file:text-white"
             accept="image/*"
             id="recipeImage" 
             onChange={selectImage}
@@ -91,7 +91,7 @@ export default function RecipeUpload() {
         <div>
         <div className="w-[300px] h-[10px] bg-[#CCCCFF] dark:bg-[#37305C] flex items-center p-[30px] -ml-12 mt-10">
             
-            <p className="text-[20px] text-white -ml-5">Recipe Name</p>
+            <p className="text-[20px] text-black dark:text-white -ml-5">Recipe Name</p>
             
             <input 
                 type="text" 
@@ -107,13 +107,13 @@ export default function RecipeUpload() {
             </div>
 
         <div className="w-[600px] h-[450px] bg-[#CCCCFF] dark:bg-[#37305C] text-white p-[50px] mt-15 mb-10">
-            <h1 className="text-[40px] text-white">Steps</h1>
+            <h1 className="text-[40px] text-black dark:text-white">Steps</h1>
 
-            <p className="mb-3 text-sm text-white">Please provide all steps needed</p> 
+            <p className="mb-3 text-sm text-black dark:text-white">Please provide all steps needed</p> 
 
             <div className="flex items-start gap-[5px]">
 
-            <p>{currentSteps + 1}.</p>
+            <p className="text-black dark:text-white">{currentSteps + 1}.</p>
 
         <textarea 
             className="w-[300px] h-[25px] bg-white text-black resize-none mb-2"
@@ -195,13 +195,13 @@ export default function RecipeUpload() {
 
         </div>
                     
-            <h2 className="mt-[40px] text-[40px] text-white">Ingredients</h2>
+            <h2 className="mt-[40px] text-[40px] text-black dark:text-white">Ingredients</h2>
 
-            <p className="mb-3 text-sm text-white">Please provide all ingredients needed</p>
+            <p className="mb-3 text-sm text-black dark:text-white">Please provide all ingredients needed</p>
 
             <div className="flex items-start gap-[5px]">
             
-            <p>{currentIngredients + 1}.</p> 
+            <p className="text-black dark:text-white">{currentIngredients + 1}.</p> 
 
         <textarea 
             className="w-[300px] h-[25px] bg-white text-black resize-none mb-2"

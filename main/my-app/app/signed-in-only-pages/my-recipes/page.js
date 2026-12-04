@@ -109,7 +109,7 @@ return (
                               Upload Recipe
                         </button>
 
-                        <p className="text-[37px] text-white">
+                        <p className="text-[37px] text-black dark:text-white">
                               My Recipes
                         </p>
 

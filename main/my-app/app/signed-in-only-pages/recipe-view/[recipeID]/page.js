@@ -63,15 +63,15 @@ export default function RecipePage() {
     let imageLayout = "w-[250px] h-[250px] object-cover -m-[50px] max-w-none"
 
     const stepsList = recipeSteps.map((step, index) => (
-        <p key={index} className="">
+        <p key={index} className="text-black dark:text-white">
             {index + 1}. {step.instruction}
         </p>
     ));
 
     const ingredientList = recipeIngredients.map((ingredient, index) => (
         <div key={index} className="flex items-start gap-20">
-            <p>{ingredient.name}</p>
-            <p className="relative right-10">{ingredient.quantity}</p>
+            <p className="text-black dark:text-white">{ingredient.name}</p>
+            <p className="relative right-10 text-black dark:text-white">{ingredient.quantity}</p>
         </div>
     ));
 
@@ -232,7 +232,7 @@ export default function RecipePage() {
 
         <div className="">
 
-        <h1 className="text-[30px] text-white mt-5 ml-[30px]">{recipeDetails?.title}</h1>
+        <h1 className="text-[30px] text-black dark:text-white mt-5 ml-[30px]">{recipeDetails?.title}</h1>
 
         <div className="w-[250px] h-[250px] bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] ml-20">
 
@@ -240,7 +240,7 @@ export default function RecipePage() {
 
         </div>
 
-        <h1 className="text-[30px] text-white mt-5 -ml-[80px]">Comments</h1>
+        <h1 className="text-[30px] text-black dark:text-white mt-5 -ml-[80px]">Comments</h1>
 
         <div className="w-[300px] ml-20 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] text-center h-full flex-col border-2 border-white">
 
@@ -304,7 +304,7 @@ export default function RecipePage() {
 
         <div className="flex flex-col items-start text-left gap-2">
 
-            <h1 className="text-[40px] text-white">Steps</h1>
+            <h1 className="text-[40px] text-black dark:text-white">Steps</h1>
 
             {stepsList}
 
@@ -314,7 +314,7 @@ export default function RecipePage() {
 
             <div className="w-full flex justify-between items-center">
 
-                <h2 className="text-[40px] text-white">Ingredients</h2>
+                <h2 className="text-[40px] text-black dark:text-white">Ingredients</h2>
 
                 {isLoggedIn && (
 

@@ -12,11 +12,11 @@ export default function Reset() {
 
                 <div className="w-[550px] rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] text-center">
                     
-                    <div className="mb-12 text-[37px] text-white">
+                    <div className="mb-12 text-[37px] text-black dark:text-white">
                         Forgot Password
                     </div>
 
-                    <p className="mb-5 text-white"> Enter your email or username, and we'll send you a password reset link.</p>
+                    <p className="mb-5 text-black dark:text-white"> Enter your email or username, and we'll send you a password reset link.</p>
 
                 <form onSubmit={(e) => {
                     e.preventDefault();
@@ -27,11 +27,11 @@ export default function Reset() {
                 }}>
 
                     <div className="mb-5 text-left">
-                        <label className="mb-[6px] block text-[30px]">
+                        <label className="mb-[6px] block text-[30px] text-black dark:text-white">
                             Email Address
                         </label>
 
-                    <p className="mb-3 text-sm text-white"> Please provide the email address linked to your account.</p> 
+                    <p className="mb-3 text-sm text-black dark:text-white"> Please provide the email address linked to your account.</p> 
                     
                     <input type="email" 
                     value={email} 
@@ -39,13 +39,13 @@ export default function Reset() {
                     onChange={(e) => setEmail(e.target.value)} 
                     />
 
-                    <p className="mt-[20px] mb-[10px] text-center">─────────────── Or ───────────────</p>
+                    <p className="mt-[20px] mb-[10px] text-center text-black dark:text-white">─────────────── Or ───────────────</p>
 
-                    <label className="mb-[6px] block text-[30px]">
+                    <label className="mb-[6px] block text-[30px] text-black dark:text-white">
                         Username
                     </label>
 
-                    <p className="mb-3 text-sm text-white"> Please provide the username linked to your account </p> 
+                    <p className="mb-3 text-sm text-black dark:text-white"> Please provide the username linked to your account </p> 
                     
                     <input 
                         type="text"

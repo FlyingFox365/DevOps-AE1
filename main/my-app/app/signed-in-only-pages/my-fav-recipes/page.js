@@ -101,7 +101,7 @@ return (
 
                   <div className="flex flex-row items-center justify-between w-full px-8 py-2">
 
-                        <p className="text-[37px] text-white">
+                        <p className="text-[37px] text-black dark:text-white">
                               My Favourites
                         </p>
 
@@ -189,7 +189,7 @@ return (
 
                         <div className="flex flex-row items-center justify-between w-full px-8 py-2">
 
-                        <p className="text-[37px] text-white">
+                        <p className="text-[37px] text-black dark:text-white">
                               My Likes
                         </p>
 

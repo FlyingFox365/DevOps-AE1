@@ -32,7 +32,7 @@ export default function SignIn() {
 
                 <div className="w-[550px] rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] text-center">
                     
-                    <div className="mb-12 text-[37px] text-white">
+                    <div className="mb-12 text-[37px] text-black dark:text-white">
                         Welcome back to DishIT
                     </div>
 
@@ -49,11 +49,11 @@ export default function SignIn() {
                     }}>
 
                     <div className="mb-5 text-left">
-                        <label className="mb-[6px] block text-[30px]">
+                        <label className="mb-[6px] block text-[30px] text-black dark:text-white">
                             Your email
                         </label>
 
-                    <p className="mb-3 text-white">Please enter your email address</p> 
+                    <p className="mb-3 text-black dark:text-white">Please enter your email address</p> 
 
                         <input
                             type="email"
@@ -64,11 +64,11 @@ export default function SignIn() {
                     </div>
 
                     <div className="mb-5 text-left">
-                        <label className="mb-[6px] block text-[30px]">
+                        <label className="mb-[6px] block text-[30px] text-black dark:text-white">
                             Your password
                         </label>
 
-                        <p className="mb-3 text-white">Please enter your password</p> 
+                        <p className="mb-3 text-black dark:text-white">Please enter your password</p> 
 
                         <input
                             type="password"
