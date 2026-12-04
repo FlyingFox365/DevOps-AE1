@@ -20,7 +20,6 @@ export default function RecipePage() {
     const params = useParams();
     const recipeID = params.recipeID;
 
-    const ingredients = ["4 Onions","500g Pasta","3 Tomatoes","200ml Water","Salt"]
     const [comment,setComment]=React.useState("")
     const [comments, setComments] = React.useState([])
     const [currentSelectedComment, setCurrentSelectedComment] = React.useState("")
@@ -60,7 +59,7 @@ export default function RecipePage() {
         getRecipes();
     }, [recipeID]);
 
-    let imageLayout = "w-[250px] h-[250px] object-cover -m-[50px] max-w-none"
+    let imageLayout = "w-[250px] h-[250px] object-cover max-w-none -ml-[50px]"
 
     const stepsList = recipeSteps.map((step, index) => (
         <p key={index} className="text-black dark:text-white">
@@ -232,13 +231,13 @@ export default function RecipePage() {
 
         <div className="">
 
-        <h1 className="text-[30px] text-black dark:text-white mt-5 ml-[30px]">{recipeDetails?.title}</h1>
-
         <div className="w-[250px] h-[250px] bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] ml-20">
 
         <img src="/placeholder-items/pasta.png" alt="Recipe Image" className={imageLayout}/>
 
         </div>
+
+        <h1 className="text-[30px] text-black dark:text-white mt-15 -ml-[80px]">{recipeDetails?.title}</h1>
 
         <h1 className="text-[30px] text-black dark:text-white mt-5 -ml-[80px]">Comments</h1>
 
@@ -290,7 +289,7 @@ export default function RecipePage() {
 
         </div>
 
-        {commentError && (<p className="ml-[50px] text-sm text-[#FF0000]">Please don't leave the comment blank</p>)}
+        {commentError && (<p className="ml-[20px] text-sm text-[#FF0000]">Please don't leave the comment blank</p>)}
         
         <div className="ml-[70px] space-y-[25px] pb-[30px] mt-[15px]">
         {commentsList}
