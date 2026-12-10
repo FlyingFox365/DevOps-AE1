@@ -95,28 +95,28 @@ async function updateUserInformation() {
 }
 
 return (
-      <div className="items-center justify-center flex-col bg-[#D9D9D9] dark:bg-[#121212] p-10">
+      <div className="items-center justify-center flex-col bg-[#D9D9D9] dark:bg-[#121212] md:p-10">
 
             <div className="rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full flex-col border-2 border-white">
 
-                  <div className="flex flex-row items-center justify-between w-full px-8 py-2">
+                  <div className="flex flex-row items-center justify-between w-full md:px-8 py-2">
 
                         <button
                               type="button"
-                              className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-5 py-1 text-[15.5px]"
+                              className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-3 md:px-5 py-1 text-[12px] md:text-[15.5px] ml-2 md:ml-0"
                               onClick={() => router.push(`/signed-in-only-pages/recipe-upload`)}
                         >
                               Upload Recipe
                         </button>
 
-                        <p className="text-[37px] text-black dark:text-white">
+                        <p className="text-[15px] md:text-[37px] text-black dark:text-white">
                               My Recipes
                         </p>
 
                         <select
                               value={`${sortOrder[0]},${sortOrder[1]}`}
                               onChange={(e) => setSortOrder(e.target.value.split(","))}
-                              className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2"
+                              className="text-[12px] md:text-base bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2 mr-2 md:mr-0"
                         >
                               <option value={["title", "asc"]}>A-Z</option>
                               <option value={["title", "desc"]}>Z-A</option>
@@ -127,7 +127,7 @@ return (
                   </div>
 
 
-                  <div className="flex flex-row flex-wrap items-center justify-center gap-6 w-full px-8 py-4">
+                  <div className="flex flex-row flex-wrap items-center justify-center gap-6 w-full md:px-8 py-4">
 
                         {recipePromiseWait ? (
                               <p>Loading recipes...</p>
