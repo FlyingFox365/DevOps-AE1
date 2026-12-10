@@ -62,12 +62,12 @@ async function updateUserInformation() {
 }
 
 return (
-      <div className="items-center justify-center flex-col bg-[#D9D9D9] dark:bg-[#121212] p-10">
+      <div className="flex flex-col w-full items-center justify-center bg-[#D9D9D9] dark:bg-[#121212] p-1 md:p-10">
 
-            <div className="rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full flex border-2 border-white">
-
-            <div className="relative w-1/3 aspect-square flex flex-col items-center justify-center">
-
+            <div className="rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full flex flex-col md:flex-row border-2 border-white">
+            
+            <div className="relative w-full md:w-1/3 flex flex-col items-center justify-center">
+                  
                   <Image
                         src="/ui-buttons/profile-icon.png"
                         alt="Manage Profile Icon"
@@ -78,7 +78,7 @@ return (
 
                   <button
                         type="button"
-                        className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] absolute bottom-5 px-10 py-3"
+                        className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] absolute -bottom-4 md:bottom-5 px-4 py-1 md:px-10 md:py-3"
                   >
                         Change
                   </button>
@@ -106,7 +106,7 @@ return (
                         type="text"
                         value={session.user.email}
                         readOnly
-                        className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2"
+                        className="w-[95%] bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2"
                         />
 
                         <button
@@ -126,7 +126,7 @@ return (
                         type="text"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
-                        className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2"
+                        className="w-[95%] bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2"
                         />
                   </div>
 

@@ -52,7 +52,7 @@ export default function RootLayout({ children }) {
             <ThemeProvider>
               <AccessibilityProvider>
                   <Header />
-                    <div className="flex flex-1 w-full bg-[#CCCCFF] dark:bg-[#37305C] px-10">
+                    <div className="flex flex-1 w-full bg-[#CCCCFF] dark:bg-[#37305C] px-2 md:px-10">
                       <div className="flex-1 flex flex-col border-x-2 border-white bg-[#D9D9D9] dark:bg-[#121212] py-2 px-2 dark:text-white text-white">
                           <main className="flex-1">
                               {children}
