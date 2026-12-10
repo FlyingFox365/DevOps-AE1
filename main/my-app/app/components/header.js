@@ -1,6 +1,6 @@
 "use client";
 
-import { auth } from "@/auth";
+
 import Image from "next/image";
 import Searchbar from "./search-bar";
 import ProfileMenu from "./profile-menu";
