@@ -6,7 +6,7 @@ console.log("Secret loaded:", !!process.env.AUTH_SECRET);
 
 async function getLoginDetails() {
 try {
-      const response = await fetch('http://localhost:3000/api/email');
+      const response = await fetch(${process.env.NEXTAUTH_URL}/api/email);
       const data = await response.json();
       if (!response.ok) {
             throw new Error(data.error || 'Could not load emails');
@@ -20,9 +20,7 @@ try {
 
 async function getPassword(email) {
 try {
-      const response = await fetch(
-            `http://localhost:3000/api/password?email=${encodeURIComponent(email)}`
-      );
+      const response = await fetch(${process.env.NEXTAUTH_URL}/api/password?email=${encodeURIComponent(email)});
       const data = await response.json();
       if (!response.ok) {
             throw new Error(data.error || 'Could not load password');
@@ -36,10 +34,7 @@ try {
 
 async function getUsernameThemeRole(email) {
 try {
-      const response = await fetch(
-            `http://localhost:3000/api/usernameThemeRole?email=${encodeURIComponent(email)}`
-      );
-      const data = await response.json();
+      const response = await fetch(${process.env.NEXTAUTH_URL}/api/usernameThemeRole?email=${encodeURIComponent(email)});
       if (!response.ok) {
             throw new Error(data.error || 'Could not load user information');
       }
