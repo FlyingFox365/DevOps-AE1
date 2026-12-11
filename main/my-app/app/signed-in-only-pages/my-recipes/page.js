@@ -99,7 +99,7 @@ return (
 
             <div className="rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full flex-col border-2 border-white">
 
-                  <div className="flex flex-row items-center justify-between w-full md:px-8 py-2">
+                  <div className="flex flex-wrap items-center justify-between w-full md:flex-nowrap md:px-8 py-2">
 
                         <button
                               type="button"
@@ -109,7 +109,7 @@ return (
                               Upload Recipe
                         </button>
 
-                        <p className="text-[15px] md:text-[37px] text-black dark:text-white">
+                        <p className="w-full text-[37px] text-center text-black dark:text-white mt-2 md:mt-0 md:w-auto md:order-none order-3">
                               My Recipes
                         </p>
 
