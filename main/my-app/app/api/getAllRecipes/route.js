@@ -9,15 +9,16 @@ export async function GET(request) {
         const allowedSorts = [
             "title ASC",
             "title DESC",
-            "num_likes",
+            "num_likes ASC",
+            "num_likes DESC",
             "created_at ASC",
             "created_at DESC"
 
         ]
 
-        let orderBy = searchParams.get('order')  || "num_likes";
+        let orderBy = searchParams.get('order')  || "num_likes DESC";
         if (!allowedSorts.includes(orderBy)) {
-            orderBy = 'num_likes';
+            orderBy = 'num_likes DESC';
         }
 
         const sql = `
@@ -31,8 +32,15 @@ export async function GET(request) {
         FROM recipes
         INNER JOIN recipe_photos
             ON recipes.id=recipe_photos.recipe_id
+            AND is_thumbnail = 1
         RIGHT JOIN likes
             ON recipes.id=likes.recipe_id
+        GROUP BY
+            recipes.id,
+            recipe_photos.photo_url,
+            recipes.title,
+            recipes.created_at,
+            recipes.updated_at
         ORDER BY ${orderBy}`
 
         const [rows] = await pool.query(sql);
