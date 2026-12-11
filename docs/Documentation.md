@@ -5,11 +5,11 @@
 - Benjamin Haigh-Shipp \
 [Ben's Github](https://github.com/Fimy32)
 - Hamzah Hussain \
-[Hamzah's Github](PUT GITHUB LINK HERE)
+[Hamzah's Github](https://github.com/Hamzah572742)
 - Tristal Hall \
-[Tristan's Github](PUT GITHUB LINK HERE)
+[Tristan's Github](https://github.com/flyingfox365)
 - Andreas Nilsen \
-[Andreas' Github](PUT GITHUB LINK HERE)
+[Andreas' Github](https://github.com/AndreasOverasNilsen)
 
 ## Repository Link:
 
@@ -33,7 +33,7 @@
 
 # Introduction
 
-COM619 required a development team to design, create and develop a recipe manager web application. The module focuses on DevOps, specifically emphasising the workflow
+COM619 required a development team to design, create and develop a recipe manager web application. The module focuses on DevOps, specifically emphasising the workflow and methodologies used by the team to create a collaborative project that satisfies the brief. 
 
 # Discussion of the application
 
@@ -93,9 +93,13 @@ DISCUSS WORKFLOW - AGILE METHODOLOGY AND SPRINTS
 
 DISCUSS HOW THE PLAN WAS MOSTLY FOLLOWED THIS WEEK
 
+### Sprint 1
+
 ## Weeks 5-10
 
 (Discuss what changed, and the different approach to divide up tasks to complete application more efficiently)
+
+### Sprint 2
 
 ## Deployment and continuous integration
 
