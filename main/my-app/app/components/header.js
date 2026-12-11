@@ -54,7 +54,7 @@ return (
                   </a>
             </div>
 
-            <div className="col-span-2 flex justify-center md:col-span-1">
+            <div className="col-span-2 flex justify-center relative z-0 md:col-span-1">
                   <Searchbar />
             </div>
 
