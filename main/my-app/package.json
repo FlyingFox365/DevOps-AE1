@@ -10,7 +10,8 @@
     "test": "jest",
 "test:coverage": "jest --coverage",
 "cy:open": "cypress open",
-"cy:run": "cypress run"
+"cy:run": "cypress run",
+"dev:log": "node logging/dev-with-logs.mjs"
 
   },
   "dependencies": {
