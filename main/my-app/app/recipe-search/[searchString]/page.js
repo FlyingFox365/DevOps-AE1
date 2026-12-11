@@ -18,7 +18,9 @@ const [recipePromiseWait, setRecipePromiseWait] = useState(true);
 const [sortOrder, setSortOrder] = useState(["title", "ASC"]);
 const params = useParams();
 const searchString = params.searchString;
-
+const visibleRecipes = recipes.filter((recipe) =>
+    recipe.recipeName.toLowerCase().includes(searchString?.toLowerCase() || "")
+);
 const router = useRouter();
 
 useEffect(() => {
@@ -120,14 +122,12 @@ return (
 
                         {recipePromiseWait ? (
                             <p>Loading recipes...</p>
-                        ) : recipes.length === 0 ? (
+                        ) : visibleRecipes.length === 0 ? (
                             <p>No Recipes Found!</p>
                         ) : (
-                
-                            recipes.filter((recipe) =>
-                                recipe.recipeName.toLowerCase().includes(searchString?.toLowerCase() || "")
-                            ).map((recipe) => (
-                                                        
+
+                            visibleRecipes.map((recipe) => (
+
                                     <div key={`${recipe.recipeID}-${recipe.photoID}`} 
                                     className="aspect-square w-60 h-60 rounded-xl bg-[#D9D9D9] dark:bg-[#121212] text-center border-2 border-white p-5 flex flex-col items-center justify-between relative">
                                     {recipe.photoID && (

@@ -24,7 +24,7 @@ export default function SignIn() {
             return;
         }
 
-        window.location.href = "/edit-profile";
+        window.location.href = "/signed-in-only-pages/edit-profile";
     }
 
     return (

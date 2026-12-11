@@ -2,7 +2,7 @@
 
 import { use } from "react";
 import { useAccessibility } from "../components/accessibility-provider";
-export default function settings() {
+export default function Settings() {
       const { fontScale, setFontScale } = useAccessibility();
       const { reduceMotion, toggleReducedMotion } = useAccessibility();
       return (

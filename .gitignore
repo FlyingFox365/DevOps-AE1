@@ -1,6 +1,10 @@
 .env
 .env.local
 web/.env.local
+*.mwb
 node_modules/
 .next/
 web/uploads/
+docs/monitoring/*.log
+
+docs/monitoring/logs/
