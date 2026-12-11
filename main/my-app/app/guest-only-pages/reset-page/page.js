@@ -39,7 +39,9 @@ export default function Reset() {
                     onChange={(e) => setEmail(e.target.value)} 
                     />
 
-                    <p className="mt-[20px] mb-[10px] text-center text-black dark:text-white">─────────────── Or ───────────────</p>
+                    <p className="mt-[20px] mb-[10px] text-center text-black dark:text-white hidden md:block">─────────────── Or ───────────────</p>
+
+                    <p className="mt-[20px] mb-[10px] text-center text-black dark:text-white md:hidden">──────── Or ────────</p>
 
                     <label className="mb-[6px] block text-[30px] text-black dark:text-white">
                         Username
