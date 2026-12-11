@@ -31,6 +31,8 @@
 
 ### Database
 
+- [MySQL](https://www.mysql.com/)
+
 # Introduction
 
 COM619 required a development team to design, create and develop a recipe manager web application. The module focuses on DevOps, specifically emphasising the workflow and methodologies used by the team to create a collaborative project that satisfies the brief. 
@@ -74,10 +76,12 @@ CODE SNIPPET HERE OR WHAT ANDREAS IS CURRENTLY WORKING ON
 
 ## Planning
 
-Once the project commenced, the development team was assembled, and the brief was handed out. This gave the team a guide on what web project we were to create, including a step by step break down of required features. Using this the team researched and agreed upon a general color scheme and UI layout. This went through a handful of iterations as the front end development evolved, but the color scheme and components - including elements such as the header, footer and Logo placements - remains unchanged. The final wireframes for each page of the site can be viewed in Figure X below.
+Once the project commenced, the development team was assembled, and the brief was handed out. This gave the team a guide on what web project we were to create, including a step by step break down of required features. Using this the team researched and agreed upon a general color scheme and UI layout. This went through a handful of iterations as the front end development evolved, but the color scheme and components - including elements such as the header, footer and Logo placements - remains unchanged. Despite this, there was one major change in the dark mode. It was determined the white on black pallete was too basic, and a new one was devised by a front end developer midway through the project. This newer design incoperated more or a purple and blue pallete, complementing the light mode a lot more. Some initial wireframes for each page can be viewed below in FigureX, while the final mockups can be observed in FigureX.
 
-FIGMA PICTURE HERE
-_Figure X: The mockup plan cross referenced throughout the project to design the front end. This was completed on software called Figma_ 
+![alt text](image.png)
+_Figure X: The initial mockup plan cross referenced throughout the project to design the front end. This was completed on software called Figma_ 
+
+FINAL WIREFRAMES HERE WITH CAPTION
 
 To ensure the work could be completed within the project timeline, the team arranged an initial sprint after the first session. This time was used to conceptualise the project itself, as well as divide up tasks between team members.
 
@@ -91,7 +95,14 @@ DISCUSS WORKFLOW - AGILE METHODOLOGY AND SPRINTS
 
 ## Weeks 1-5
 
-DISCUSS HOW THE PLAN WAS MOSTLY FOLLOWED THIS WEEK
+NOTE NEED CODE SNIPPETS HERE FROM FIRST FEW WEEKS, LABEL THEM AS FIGURES RESPECTIVELY
+
+For the first half of the weeks, most the developers followed the plan and finished tasks efficiently. This meant that the Kamban was often being updated, with developers self-assigning extra tasks when they completed the previous ones. On the other hand, development on the back end of the site was stagnant. This is because the developer had to wait for full front end and database integration. Subconcequently, this caused issues in later week which will be discussed in the "Weeks 5-10" section.
+
+...
+
+
+
 
 ### Sprint 1
 
@@ -105,7 +116,9 @@ DISCUSS HOW THE PLAN WAS MOSTLY FOLLOWED THIS WEEK
 
 DISCUSS CONTINUOUS INTEGRATION, BRANCHES AND DIFFERENT TEAM MEMBERS
 
-On Week 7 of the project, the site was successfully deployed. This shifted the workflow for the front and back end developers, as it increased the rate they could efficiently 
+On Week 7 of the project, the site was successfully deployed. This shifted the workflow for the front and back end developers, as it increased the rate they could efficiently test their code. Rather than having to run and update their own local application, they could now just load a URL into the browser allowing for seemless continuous integration.
+
+Another way the team practised continuous integration was through utilising the source control to create personal branches of the project. This meant developers could create and implement their own features (as outlined on Trello) at their own pace independant of what someone else was working on. Additionally, it enabled easy merging of features, with zero merge conflicts encountered until the final week!
 
 ### Testing
 
@@ -119,6 +132,10 @@ STRESS TESTING - 10 BROWSERS ACCESSING THE SITE IT STILL RAN FINE
 
 
 ## What could be changed or improved if the same product was attempted again?
+
+One of the improvements the development team agrees upon is a more extensive Kamban, with an emphasis on assigning more tasks to the developers immediatley that cover a larger array of weeks. This would mean the backend developer had tasks to complete in earlier weeks, and would stop the last minute scramble of attempting to divide the unfinished workload equally between developers.
+
+Another effective change would be increasing the frequency of sprints, but reducing their capactiy. This would improve the responsivness in the agile methodology, as it means developers progress can be tracked more accurately.
 
 # References
 
