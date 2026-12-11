@@ -53,8 +53,8 @@ export default function EditRecipe() {
 
   if (recipes.length === 0) {
     return (
-      <div>
-        <h1 className="text-[40px] text-black dark:text-white ml-[80px]">Edit Recipe</h1>
+      <div className="-ml-15 md:ml-0">
+        <h1 className="text-[28px] md:text-[40px] text-black dark:text-white ml-[80px]">Edit Recipe</h1>
         <p className="text-black dark:text-white ml-[80px] mt-5">
           You haven't created any recipes yet.
         </p>
@@ -230,7 +230,7 @@ export default function EditRecipe() {
     recipeName = (
       <div>
         <textarea
-          className="w-[230px] h-[35px] resize-none ml-[80px] mt-5 text-[30px] bg-white text-black overflow-hidden"
+          className="w-[230px] h-[35px] resize-none md:ml-[80px] mt-5 text-[30px] bg-white text-black overflow-hidden"
           value={currentlyEditingRecipe.name}
           onChange={(e) => {
             if (e.target.value.trim() === "") {
@@ -251,7 +251,7 @@ export default function EditRecipe() {
         />
 
         {editedRecipeError && (
-          <p className="text-sm text-[#FF0000] translate-x-[80px]">
+          <p className="text-sm text-[#FF0000] md:translate-x-[80px]">
             Please enter recipe name before saving
           </p>
         )}
@@ -259,7 +259,7 @@ export default function EditRecipe() {
     );
 
     recipeChoices = (
-      <div className="flex mt-[40px] -translate-x-[100px] gap-[100px]">
+      <div className="flex mt-[40px] md:-translate-x-[100px] gap-[100px]">
         <button
           type="button"
           className="text-[30px] text-black dark:text-white"
@@ -337,7 +337,7 @@ export default function EditRecipe() {
     );
   } else {
     recipeName = (
-      <div className="text-[30px] text-black dark:text-white ml-[80px] mt-5">
+      <div className="text-[30px] text-black dark:text-white md:ml-[80px] mt-5">
         <button
           type="button"
           className="text-[30px] text-black dark:text-white"
@@ -359,7 +359,7 @@ export default function EditRecipe() {
         <div className="flex mt-[20px] gap-[40px]">
           <button
             type="button"
-            className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-3 py-1 -translate-x-[100px]"
+            className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-3 py-1 md:-translate-x-[100px]"
             onClick={() => {
               setCurrentlyEditingRecipe(recipes[currentSelectedRecipe]);
             }}
@@ -369,7 +369,7 @@ export default function EditRecipe() {
 
           <button
             type="button"
-            className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-3 py-1 -translate-x-[80px]"
+            className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-3 py-1 md:-translate-x-[80px]"
             onClick={() => {
               let removeCounter = 0;
               const remainingRecipes = [];
@@ -395,13 +395,13 @@ export default function EditRecipe() {
   }
 
   return (
-    <div className="bg-[#D9D9D9] dark:bg-[#121212] text-black dark:text-white">
-      <div className="flex justify-between">
-        <h1 className="text-[40px] text-black dark:text-white ml-[80px]">Edit Recipe</h1>
+    <div className="bg-[#D9D9D9] dark:bg-[#121212] text-black dark:text-white overflow-x-hidden">
+      <div className="flex justify-between items-center px-5 md:px-0">
+        <h1 className="text-[28px] md:text-[40px] text-black dark:text-white md:ml-[80px]">Edit Recipe</h1>
 
         <button
           type="button"
-          className="text-[40px] text-black dark:text-white mr-[80px]"
+          className="text-[28px] md:text-[40px] text-black dark:text-white md:mr-[80px]"
           onClick={() => {
             let privacyCounter = 0;
             const changedPrivacyRecipesList = [];
@@ -436,9 +436,9 @@ export default function EditRecipe() {
         </button>
       </div>
 
-      <div className="flex items-start gap-[200px]">
+      <div className="flex flex-col md:flex-row items-center md:items-start md:gap-[200px]">
         <div>
-          <div className="w-[250px] h-[250px] bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] ml-20 mt-5">
+          <div className="w-[250px] h-[250px] bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] md:ml-20 mt-5">
             <img
               src={recipes[currentSelectedRecipe].image}
               alt="Recipe Image"
@@ -448,23 +448,23 @@ export default function EditRecipe() {
           {recipeName}
         </div>
 
-        <div className="w-[600px] min-h-[450px] p-[50px]">
-          <div className="flex items-start gap-[50px] -mt-[20px]">
+        <div className="w-full md:w-[600px] min-h-[450px] p-5 md:p-[50px]">
+          <div className="flex flex-col md:flex-row items-start gap-5 md:gap-[50px] mt-5 md:-mt-[20px]">
             <div className="w-[250px]">
-              <h2 className="text-[40px] text-black dark:text-white -translate-x-[100px]">
+              <h2 className="text-[28px] md:text-[40px] text-black dark:text-white md:-translate-x-[100px]">
                 Steps
               </h2>
 
-              <div className="-translate-x-[100px]">{stepsList}</div>
+              <div className="md:-translate-x-[100px]">{stepsList}</div>
               {editedStepsError && (
-                <p className="text-sm text-[#FF0000] -translate-x-[100px]">
+                <p className="text-sm text-[#FF0000] md:-translate-x-[100px]">
                   Please don't leave any step fields blank
                 </p>
               )}
             </div>
 
             <div className="w-[250px]">
-              <h2 className="text-[40px] text-black dark:text-white">Ingredients</h2>
+              <h2 className="text-[28px] md:text-[40px] text-black dark:text-white">Ingredients</h2>
 
               {ingredientsList}
               {editedIngredientsError && (
