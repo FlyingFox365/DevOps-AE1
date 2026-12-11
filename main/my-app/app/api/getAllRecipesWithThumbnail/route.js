@@ -16,7 +16,7 @@ export async function GET(request) {
 
         let orderBy = searchParams.get('order') || "title";
         let direction = searchParams.get('direction') || "ASC"
-        if (!allowedSorts.includes(orderBy)) {
+        if (!allowedSorts.includes(orderBy && direction)) {
             orderBy = 'title';
             direction = 'ASC'
         }
