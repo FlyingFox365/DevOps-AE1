@@ -1,10 +1,25 @@
 "use client"
 import React from "react";
+import { useParams } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { useState, useEffect } from "react";
 
-export default function RecipePage(){
+export default function RecipePage() {
 
-    const steps = ["Cook The Pasta","Add The Sauce","Add Seasoning","Stir Thoroughly","Enjoy!"]
-    const ingredients = ["4 Onions","500g Pasta","3 Tomatoes","200ml Water","Salt"]
+    const { data: session, status } = useSession();
+    
+    const [username, setUsername] = useState("");
+    const [theme, setTheme] = useState("light");
+    
+    const [recipeDetails, setRecipeDetails] = useState([]);
+    const [recipeIngredients, setRecipeIngredients] = useState([]);
+    const [recipeSteps, setRecipeSteps] = useState([]);
+    const [recipePromiseWait, setRecipePromiseWait] = useState(true);
+    const [sortOrder, setSortOrder] = useState(["title", "ASC"]);
+    
+    const params = useParams();
+    const recipeID = params.recipeID;
+
     const [comment,setComment]=React.useState("")
     const [comments, setComments] = React.useState([])
     const [currentSelectedComment, setCurrentSelectedComment] = React.useState("")
@@ -12,30 +27,52 @@ export default function RecipePage(){
     const [commentError, setCommentError] = React.useState(false)
     const [editedCommentError, setEditedCommentError] = React.useState(false)
     const [like, setLike] = React.useState(false)
+    const [fav, setFav] = React.useState(false)
 
-    let imageLayout = "w-[250px] h-[250px] object-cover -m-[50px] max-w-none"
+    const isLoggedIn = !!session;
 
-    let stepsCounter = 0
-    const stepsList = []
 
-    while (stepsCounter < steps.length) {
-        stepsList.push(
-            <p key={stepsCounter + 1} className="w-[320px]"> 
-            {stepsCounter + 1}. {steps[stepsCounter]}</p>
-        )
-        stepsCounter++
+    useEffect(() => {
+
+    async function getRecipes() {
+        try {
+                const response = await fetch(
+                `/api/getRecipeById?id=${encodeURIComponent(recipeID)}`
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                throw new Error(data.error);
+                }
+
+                setRecipeDetails(data.RecipeDetails[0]);
+                setRecipeIngredients(data.Ingredients);
+                setRecipeSteps(data.Steps);
+        } catch (error) {
+                console.error("Failed to retrieve recipes:", error);
+        } finally {
+                setRecipePromiseWait(false);
+        }
     }
 
-    let ingredientsCounter = 0
-    const ingredientsList = []
+        getRecipes();
+    }, [recipeID]);
 
-    while (ingredientsCounter < ingredients.length) {
-        ingredientsList.push(
-            <p key={ingredientsCounter + 1} className="w-[320px]"> 
-            {ingredientsCounter + 1}. {ingredients[ingredientsCounter]}</p>
-        )
-        ingredientsCounter++
-    }
+    let imageLayout = "w-[250px] h-[250px] object-cover max-w-none -ml-[50px]"
+
+    const stepsList = recipeSteps.map((step, index) => (
+        <p key={index} className="text-black dark:text-white">
+            {index + 1}. {step.instruction}
+        </p>
+    ));
+
+    const ingredientList = recipeIngredients.map((ingredient, index) => (
+        <div key={index} className="flex items-start gap-20">
+            <p className="text-black dark:text-white">{ingredient.name}</p>
+            <p className="relative right-10 text-black dark:text-white">{ingredient.quantity}</p>
+        </div>
+    ));
 
     let commentsCounter = 0
     const commentsList = []
@@ -109,7 +146,7 @@ export default function RecipePage(){
 
             </div>
 
-            {editedCommentError && (<p className="text-sm text-[#FF0000]">Please enter a comment before saving</p>)}
+            {editedCommentError && (<p className="text-sm text-[#FF0000] -ml-[50px]">Please enter a comment before saving</p>)}
 
             </div>
 
@@ -127,7 +164,7 @@ export default function RecipePage(){
 
             <div>
 
-            <p className="w-[280px] mb-[10px]"> 
+            <p className="w-[280px] mb-[10px] text-left break-words"> 
             {comments[commentsCounter]}</p>
 
             <div className="flex gap-[20px]">
@@ -172,25 +209,39 @@ export default function RecipePage(){
     let heartIcon
 
     if (like === true) {
-        heartIcon = "/ui-buttons/red-heart-icon.svg"
+        heartIcon = "/ui-buttons/likeFavIcons/mainLikeFilled.png"
     } else {
-    heartIcon = "/ui-buttons/heart-icon.svg"
+    heartIcon = "/ui-buttons/likeFavIcons/mainLike.png"
+    }
+
+    let favIcon
+
+    if (fav === true) {
+        favIcon = "/ui-buttons/likeFavIcons/FavFilled.png"
+    } else {
+    favIcon = "/ui-buttons/likeFavIcons/Fav.png"
 }
 
     return (
-        <div className="flex items-start gap-[200px]">
+        <div className="items-center justify-center flex-col bg-[#D9D9D9] dark:bg-[#121212] p-10">
 
-        <div className="w-[355px]">
+        <div className="rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full flex-col border-2 border-white">
 
-        <div className="w-[250px] h-[250px] bg-gray-300 p-[50px] ml-20 mt-15">
+        <div className="flex items-start gap-[10]">
+
+        <div className="">
+
+        <div className="w-[250px] h-[250px] bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] ml-20">
 
         <img src="/placeholder-items/pasta.png" alt="Recipe Image" className={imageLayout}/>
 
         </div>
 
-        <h1 className="text-[30px] text-black ml-[80px] mt-5">Pasta</h1>
+        <h1 className="text-[30px] text-black dark:text-white mt-15 -ml-[80px]">{recipeDetails?.title}</h1>
 
-        <h1 className="text-[30px] text-black ml-[80px] mt-5">Comments</h1>
+        <h1 className="text-[30px] text-black dark:text-white mt-5 -ml-[80px]">Comments</h1>
+
+        <div className="w-[300px] ml-20 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] text-center h-full flex-col border-2 border-white">
 
         <form onSubmit={(e) => {
             e.preventDefault()
@@ -215,7 +266,7 @@ export default function RecipePage(){
         }}>
 
         <textarea
-            className="w-[230px] h-[30px] resize-none mt-[5px] ml-[80px]"
+            className="w-[230px] h-[30px] resize-none mt-[5px] -ml-[10px]"
             placeholder="Write a comment..."
             value={comment}
             onChange={(e) => {setComment(e.target.value)
@@ -229,60 +280,77 @@ export default function RecipePage(){
 
         <button
             type="submit"
-            className="-translate-y-[10px]"
+            className="ml-[10px] -translate-y-[10px]"
         >
             Send
         </button>
 
-        {commentError && (<p className="ml-[80px] text-sm text-[#FF0000]">Please don't leave the comment blank</p>)}
-
         </form>
+
+        </div>
+
+        {commentError && (<p className="ml-[20px] text-sm text-[#FF0000]">Please don't leave the comment blank</p>)}
         
-        <div className="ml-[70px] space-y-[25px] pb-[30px]">
+        <div className="ml-[70px] space-y-[25px] pb-[30px] mt-[15px]">
         {commentsList}
         </div>
         
         </div>
 
-        <div className="w-[600px] h-[450px] p-[50px] mt-5">
+        <div className="w-full flex justify-center mt-10 p-5">
 
-        <div className="flex items-start gap-[50px] -mt-[20px]">
+    <div className="flex justify-center items-start gap-20">
 
-        <div className="w-[200px]">
+        <div className="flex flex-col items-start text-left gap-2">
 
-        <h1 className="text-[40px] text-black -translate-x-[100px]">Steps</h1>
+            <h1 className="text-[40px] text-black dark:text-white">Steps</h1>
 
-        <div className="-translate-x-[100px]">
-        
-        {stepsList}
-        
-        </div>
+            {stepsList}
 
         </div>
-        
-        <div className="w-[200px]">
 
-        <h2 className="text-[40px] text-black">Ingredients</h2>
+        <div className="flex flex-col items-start gap-2">
 
-        <button
-            type="button"
-            className="translate-x-[250px] -translate-y-[90px]"
-            onClick={() => {
-                setLike(!like);
-            }}
-        >
+            <div className="w-full flex justify-between items-center">
 
-        <img
-            src={heartIcon}
-            alt="Like Button"
-            className="w-[70px] h-[70px]"
-        />
-        </button>
+                <h2 className="text-[40px] text-black dark:text-white">Ingredients</h2>
 
-        <div className="-translate-y-[80px]">
-            {ingredientsList}
+                {isLoggedIn && (
+
+                <div className="absolute top-50 right-30">
+
+                    <button
+                        type="button"
+                        onClick={() => setLike(!like)}
+                    >
+                        <img
+                            src={heartIcon}
+                            alt="Like Button"
+                            className="w-[50px] h-[50px]"
+                        />
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => setFav(!fav)}
+                    >
+                        <img
+                            src={favIcon}
+                            alt="Favourite Button"
+                            className="w-[50px] h-[50px]"
+                        />
+                    </button>
+
+                </div>
+
+                )}
+
+            </div>
+
+            {ingredientList}
+
         </div>
-
+        </div>
         </div>
         </div>
         </div>
