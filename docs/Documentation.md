@@ -2,22 +2,32 @@
 
 ## Team Members:
 
-- Benjamin Haigh-Shipp
-- Hamzah Hussain
-- Tristal Hall
-- Andreas Nilsen
+- Benjamin Haigh-Shipp \
+[Ben's Github](https://github.com/Fimy32)
+- Hamzah Hussain \
+[Hamzah's Github](PUT GITHUB LINK HERE)
+- Tristal Hall \
+[Tristan's Github](PUT GITHUB LINK HERE)
+- Andreas Nilsen \
+[Andreas' Github](PUT GITHUB LINK HERE)
 
 ## Repository Link:
 
-[Tristan&#39;s Github](https://github.com/FlyingFox365/DevOps-AE1)
+[Tristan&#39;s Github Repository](https://github.com/FlyingFox365/DevOps-AE1)
 
 ## Technologies Used (Tech Stack)
 
 ### Front End
 
+-  [Tailwindcss](https://tailwindcss.com/)
+
 ### Back End
 
+- [Nextjs](https://nextjs.org/)
+
 ### Testing
+
+- [Cyprus]()
 
 ### Database
 
@@ -29,15 +39,32 @@ COM619 required a development team to design, create and develop a recipe manage
 
 ## Features
 
-MENTION ANYTHING EXTRA THAT WOULDN'T BE DISCUSSED IN THE REPORT OTHERWISE
+### Mobile Resposivness, Accomendating Window Sizes & Accessibility
+[TODO FIX THE TYPOS]
+
+Software is used by everyone, anyone can own a phone or a computer and browse the internet, so it is important modern software caters towards all kinds of people. This project has attempted to do that through several means. First mobile....TALK ABOUT MOBILE RESPONSIVNESS
+
+SCREENSHOT HERE
+_Figure X: a screenshot of the site on a mobile device_
+
+Another way this project focuses on...TALK ABOUT IT SNAPPING TO WINDOW SIZES. The site also has two alternating themes (Light and Dark mode) that the user can flip regardless of the page they are on to further fit their needs.
+
+Finally general accessibility - highlighting how the site helps users with disabilities. For users who struggle with sight, all images have appropriate alt text. Concequently, screen readers can use this alt text to inform blind users what is being displayed. In addition, there is a setting to increase the UI scale, helping users who may have difficulty reading smaller fonts.
+
+MENTION ANYTHING EXTRA THAT WOULDN'T BE DISCUSSED IN THE REPORT OTHERWISE THAT YOU WOULD LIKE TO HIGHLIGHT
 
 ## Absent Features
 
-One of the key features that was in the initial plan was logging through 3rd party platforms, such as Google. There's three key points of justification as to why this was cut. Firstly, it wasn't in the initial assignment brief. At the end of the day, a Software Engineer's job is to provide the software they promised to the client. Therefore it is vital that the developers focused on the initial pitch rather than an extra feature. Secondly, the site is entirely usuable without it; logging in with Google is a quality of life feature independant from the other systems of the site cutting it does not decrease site usuability at all [RESEARCH TO SHOW HOW MORE PEOPLE LOG IN NORMALLY ANYWAY]
+One of the key features that was in the initial plan was logging through 3rd party platforms, such as Google. There's three key points of justification as to why this was cut. Firstly, it wasn't in the initial assignment brief. At the end of the day, a Software Engineer's job is to provide the software they promised to the client. Therefore it is vital that the developers focused on the initial pitch rather than an extra feature. Secondly, the site is entirely usuable without it; logging in with Google is a quality of life feature independant from the other systems of the site cutting it does not decrease site usuability at all. Finally, after research the team discovered that [CITATION TO SHOW HOW MORE PEOPLE LOG IN NORMALLY ANYWAY]
 
 ## Security
 
 ### SQL Injection
+
+One of the most common web attacks [CITATION NEEDED] is SQL injection. To prevent this, the development team created an API to communicate with their database. This API used several routes (named in plain text as to not give away any information about the database) to ensure a user could not run queries through the browser.
+
+FIGMA PICTURE HERE
+_Figure X: The directory of the custom API. The various routes can be observed._ 
 
 ### Passwords, Hashing and Encrypting private data
 
@@ -88,3 +115,7 @@ STRESS TESTING - 10 BROWSERS ACCESSING THE SITE IT STILL RAN FINE
 
 
 ## What could be changed or improved if the same product was attempted again?
+
+# References
+
+HARVARD REFERENCE ANY RESEARCH USED
