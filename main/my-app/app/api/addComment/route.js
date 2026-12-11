@@ -110,7 +110,7 @@ export async function POST(request) {
             {status: 500}
         )
     } finally {
-        if (connection && transactionStarted) {
+        if (connection) {
             connection.release();
         }
     }
