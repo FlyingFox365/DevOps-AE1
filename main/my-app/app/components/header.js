@@ -1,6 +1,6 @@
 "use client";
 
-
+import Link from "next/link";
 import Image from "next/image";
 import Searchbar from "./search-bar";
 import ProfileMenu from "./profile-menu";
@@ -27,7 +27,7 @@ return (
             <div className="relative z-10 grid grid-cols-3 items-center w-full px-4 py-4">
 
             <div className="flex justify-start">
-                  <a
+                  <Link
                         href="/"
                         className="flex items-center gap-2 font-jua text-white text-4xl animate-icon-bounce"
                   >
@@ -51,7 +51,7 @@ return (
                               />
                               <span>DishIT!</span>
                         </button>
-                  </a>
+                  </Link>
             </div>
 
             <div className="flex justify-center">

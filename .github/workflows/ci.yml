@@ -69,11 +69,15 @@ jobs:
           done
       - run: npm ci
       - run: npm run build
+      - name: Prepare standalone server
+        run: |
+          cp -r public .next/standalone/public
+          cp -r .next/static .next/standalone/.next/static
       - name: Cypress
         uses: cypress-io/github-action@v6
         with:
           working-directory: main/my-app
-          start: npm run start
+          start: node .next/standalone/server.js
           wait-on: 'http://localhost:3000/api/health'
           wait-on-timeout: 120
       - uses: actions/upload-artifact@v4

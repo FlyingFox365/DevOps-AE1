@@ -14,9 +14,11 @@ describe('Browse and search', () => {
 
   it('search finds matching recipes (case-insensitive)', () => {
     cy.visit('/');
-    cy.get('input[placeholder="Find Your Next Meal"]').type('pasta');
-    cy.get('button').filter(':has(img[src*="search"])').first().click({ force: true });
-    cy.url().should('include', '/recipe-search/pasta');
+    cy.contains('Pasta');
+    cy.wait(1500); // let React hydrate so the search handlers are attached
+    cy.get('input[placeholder="Find Your Next Meal"]').type('pasta').should('have.value', 'pasta');
+    cy.get('img[alt="Magnifying Glass Button"]').click({ force: true });
+    cy.url({ timeout: 15000 }).should('include', '/recipe-search/pasta');
     cy.contains('Search Recipes Containing "pasta"');
     cy.contains('Pasta');
   });

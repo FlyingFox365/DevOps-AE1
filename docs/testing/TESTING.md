@@ -8,15 +8,15 @@ Items marked **TODO** are things still to be filled in once the test run has bee
 
 ## 1. Test types
 
-| Type               | Tool                        | What it checks                                                                                                         | Location                                                 |
-| ------------------ | --------------------------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Unit (API)         | Jest, database mocked       | Every API route: success, missing input (400), not found (404), server error (500), and that SQL uses bound parameters | `main/my-app/__tests__/api/`                           |
-| Unit (UI)          | Jest, React Testing Library | Sign-in, sign-up validation, password reset and the search bar                                                         | `main/my-app/__tests__/components/`                    |
-| Static / integrity | Jest                        | Every link, redirect and `fetch('/api/...')` in the source points at a page or route that exists                     | `main/my-app/__tests__/routes/route-integrity.test.js` |
-| Integration        | Cypress (`cy.request`)    | The real server and the real MySQL database, with the seed data                                                        | `main/my-app/cypress/e2e/api.cy.js`                    |
-| Acceptance         | Cypress (browser)           | User journeys: browsing, searching, logging in, viewing a recipe, settings, profile                                    | `main/my-app/cypress/e2e/*.cy.js`                      |
-| Linting            | ESLint                      | Code quality rules, run in CI                                                                                          | `npm run lint`                                         |
-| Coverage           | Jest `--coverage`         | Which lines of the code the unit tests run                                                                             | `main/my-app/coverage/` (generated)                    |
+| Type               | Tool                        | What it checks                                                                                                         | Location                                             |
+| ------------------ | --------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Unit (API)         | Jest, database mocked       | Every API route: success, missing input (400), not found (404), server error (500), and that SQL uses bound parameters | `main/my-app/tests/api/`                           |
+| Unit (UI)          | Jest, React Testing Library | Sign-in, sign-up validation, password reset and the search bar                                                         | `main/my-app/tests/components/`                    |
+| Static / integrity | Jest                        | Every link, redirect and `fetch('/api/...')` in the source points at a page or route that exists                     | `main/my-app/tests/routes/route-integrity.test.js` |
+| Integration        | Cypress (`cy.request`)    | The real server and the real MySQL database, with the seed data                                                        | `main/my-app/cypress/e2e/api.cy.js`                |
+| Acceptance         | Cypress (browser)           | User journeys: browsing, searching, logging in, viewing a recipe, settings, profile                                    | `main/my-app/cypress/e2e/*.cy.js`                  |
+| Linting            | ESLint                      | Code quality rules, run in CI                                                                                          | `npm run lint`                                     |
+| Coverage           | Jest `--coverage`         | Which lines of the code the unit tests run                                                                             | `main/my-app/coverage/` (generated)                |
 
 Why these types: unit tests are fast and need no database, so they run on every commit. The integration and acceptance tests prove the pieces work together against a real database, which the mocked unit tests cannot. The route-integrity test catches broken links after folders are renamed or moved.
 
@@ -72,7 +72,7 @@ npm run lint
 
 CI status: **TODO** (add the date and a screenshot of the green run).
 
-![GitHub Actions run](ci-green-run.jpg)
+![GitHub Actions run](ci-green-run.png)
 
 ## 4. Results
 
@@ -80,7 +80,7 @@ CI status: **TODO** (add the date and a screenshot of the green run).
 
 - 14 test suites, 56 tests, all passing.
 
-![Verbose test list](tests-verbose.jg)
+![Verbose test list](tests-verbose.png)
 
 ### Coverage (run 11 December 2026)
 
@@ -99,9 +99,7 @@ What the numbers mean:
 
 ### Cypress integration and acceptance tests
 
-Status: **TODO** (run `npm run cy:run` and record the result and date here).
-
-![Cypress run](cypress-run.png)
+![1796964607141](image/TESTING/1796964607141.png)
 
 ## 5. Bugs and security problems found
 

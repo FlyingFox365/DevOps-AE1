@@ -12,15 +12,19 @@ describe('Recipe view', () => {
     cy.contains('Done!');
   });
 
-  it('refuses an empty comment', () => {
+    it('refuses an empty comment', () => {
     cy.visit('/signed-in-only-pages/recipe-view/1');
+    cy.contains('Cook the pasta');
+    cy.wait(1500); // let React hydrate so the form handler is attached
     cy.contains('button', 'Send').click();
     cy.contains("Please don't leave the comment blank");
   });
 
   it('adds a comment (stored in page state only)', () => {
     cy.visit('/signed-in-only-pages/recipe-view/1');
-    cy.get('textarea[placeholder="Write a comment..."]').type('Looks great');
+    cy.contains('Cook the pasta');
+    cy.wait(1500); // let React hydrate
+    cy.get('textarea[placeholder="Write a comment..."]').type('Looks great').should('have.value', 'Looks great');
     cy.contains('button', 'Send').click();
     cy.contains('Looks great');
   });
