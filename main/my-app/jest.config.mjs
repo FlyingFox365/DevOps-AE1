@@ -6,7 +6,7 @@ const createJestConfig = nextJest({ dir: './' });
 export default createJestConfig({
   testEnvironment: 'jest-environment-jsdom',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
-  testMatch: ['<rootDir>/__tests__/**/*.test.js'],
+  testMatch: ['<rootDir>/tests/**/*.test.js'],
   moduleNameMapper: { '^@/(.*)$': '<rootDir>/$1' }, // same "@/" alias as jsconfig.json
   collectCoverageFrom: [
     'app/api/**/*.js',

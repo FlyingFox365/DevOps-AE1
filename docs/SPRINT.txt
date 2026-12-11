@@ -1,0 +1,31 @@
+SPRINT 
+AE1 - DevOps
+
+23 november 
+50% - Frontend
+Half of the Pages
+Darkmode
+Clean it up
+Bug fixes
+---------------------------------------------
+50% - Backend
+Half of the backend for the pages
+Start logging
+Start testing
+
+30 November 
+Both front and back up done 100%
+
+Logging
+Testing
+
+7 DESMEBER 
+99 % completed
+
+Clean up
+Minor changes
+video recording of working project
+
+
+DUE 10 Desember 
+HAND IN

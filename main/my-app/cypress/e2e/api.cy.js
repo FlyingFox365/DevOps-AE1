@@ -7,8 +7,9 @@ describe('API integration', () => {
     });
   });
 
-  it('lists seeded user emails', () => {
-    cy.request('/api/email').its('body.emails').should('include', 'user1@example.com');
+  it('no longer exposes emails or passwords', () => {
+  cy.request({ url: '/api/email', failOnStatusCode: false }).its('status').should('eq', 404);
+  cy.request({ url: '/api/password?email=user1@example.com', failOnStatusCode: false }).its('status').should('eq', 404);
   });
 
   it('returns username, theme and role for user1', () => {
