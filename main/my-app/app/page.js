@@ -44,9 +44,9 @@ return (
         
             <div className="rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full flex-col border-2 border-white">
 
-                  <div className="flex flex-row items-center justify-between w-full md:px-8 py-2">
+                  <div className="flex flex-wrap items-center justify-between w-full md:flex-nowrap md:px-8 py-2">
 
-                        <div className="flex gap-[8px]">
+                        <div className="flex flex-col items-start gap-[12px] ml-2 min-h-[80px] md:ml-0 md:min-h-0 md:flex-row md:gap-[8px]">
 
                         {isLoggedIn && (
 
@@ -69,9 +69,10 @@ return (
                         </button>
                         )}
 
+                        {!isLoggedIn && (
                         <button
                             type="button"
-                            className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-[12px] md:text-base text-black dark:text-white border border-gray-400 rounded-lg p-1 md:p-2 hover:bg-[#D9D9D9] dark:hover:bg-[#6B68D8] cursor-pointer"
+                            className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-[12px] md:text-base text-black dark:text-white border border-gray-400 rounded-lg p-2 hover:bg-[#D9D9D9] dark:hover:bg-[#6B68D8] cursor-pointer"
                             onClick={() => {
                                 if (recipes.length > 0) {
                                     const randomRecipeIndex = Math.floor(Math.random() * recipes.length);
@@ -80,18 +81,19 @@ return (
                             }}
                         >
                             Random Recipe
-                        </button>
+                        </button>                        
+                        )}
 
                         </div>
 
-                        <p className="text-[15px] md:text-[37px] text-black dark:text-white">
+                        <p className="w-full text-[37px] text-black dark:text-white mt-2 md:mt-0 md:w-auto md:order-none order-3">
                               Browse Recipes
                         </p>
 
                         <select
                               value={`${sortOrder[0]},${sortOrder[1]}`}
                               onChange={(e) => setSortOrder(e.target.value.split(","))}
-                              className="text-[12px] md:text-base bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2"
+                              className="text-[12px] md:text-base bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2 mr-2 md:mr-0 -translate-y-6 md:translate-y-0"
                         >
                               <option value={["title", "asc"]}>A-Z</option>
                               <option value={["title", "desc"]}>Z-A</option>
