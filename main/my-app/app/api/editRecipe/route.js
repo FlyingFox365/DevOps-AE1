@@ -4,7 +4,8 @@ export const dynamic = 'force-dynamic';
 
 export async function POST(request) {
 
-    let connection; 
+    let connection;
+    let transactionStarted = false
 
     try {
         connection = await pool.getConnection();
@@ -42,6 +43,7 @@ export async function POST(request) {
         }
 
         await connection.beginTransaction();
+        transactionStarted = true
 
         const now = new Date();
 
@@ -120,7 +122,7 @@ export async function POST(request) {
             recipeId: recipeId
         });
     } catch(err) {
-        if (connection) {
+        if (connection && transactionStarted) {
             await connection.rollback();
         }
         console.error(err);
