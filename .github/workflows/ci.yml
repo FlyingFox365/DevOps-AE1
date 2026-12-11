@@ -73,16 +73,29 @@ jobs:
         run: |
           cp -r public .next/standalone/public
           cp -r .next/static .next/standalone/.next/static
-      - name: Cypress
-        uses: cypress-io/github-action@v6
+      - name: Start app and wait for it
         env:
           HOSTNAME: 0.0.0.0
           PORT: 3000
+        run: |
+          nohup node .next/standalone/server.js > server.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:3000/api/health > /dev/null; then
+              echo "App is up after $i tries"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "App did not start within 2 minutes. Server log:"
+          cat server.log
+          exit 1
+      - name: Cypress
+        uses: cypress-io/github-action@v6
         with:
           working-directory: main/my-app
-          start: node .next/standalone/server.js
-          wait-on: 'http://127.0.0.1:3000/api/health'
-          wait-on-timeout: 120
+      - name: Show server log on failure
+        if: failure()
+        run: cat server.log || true
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
