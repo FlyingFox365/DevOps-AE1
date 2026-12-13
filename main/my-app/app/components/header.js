@@ -73,7 +73,7 @@ return (
                         <Image
                         src={theme === "dark"
                         ? "/ui-buttons/dark-to-light2.png"
-                        : "/ui-buttons/light-to-dark2.png"}
+                        : "/ui-buttons/light-to-dark2.svg"}
                         alt="Light/Dark Mode Filter Button"
                         width={50}
                         height={50}

@@ -23,7 +23,7 @@ export default function Searchbar() {
                         onClick={() => router.push(`/recipe-search/${encodeURIComponent(searchString)}`)}
                         className="">
                         <Image
-                              src="/ui-buttons/search-button-icon.png"
+                              src="/ui-buttons/search-button-icon.svg"
                               alt="Magnifying Glass Button"
                               width={35}
                               height={35}
