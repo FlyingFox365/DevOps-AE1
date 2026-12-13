@@ -92,21 +92,21 @@ async function updateUserInformation() {
 }
 
 return (
-    <div className="items-center justify-center flex-col bg-[#D9D9D9] dark:bg-[#121212] p-10">
+    <div className="items-center justify-center flex-col bg-[#D9D9D9] dark:bg-[#121212] md:p-10">
 
             <div className="rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full flex-col border-2 border-white">
 
-                <div className="flex flex-row items-center justify-between w-full px-8 py-2">
+                <div className="relative flex flex-col items-start md:flex-row md:items-center justify-between w-full md:px-8 py-2">
 
 
-                        <p className="text-[37px] text-white">
+                        <p className="text-[24px] md:text-[37px] text-white translate-y-10 md:translate-y-0 break-all md:break-normal mb-6 md:mb-0">
                             Search Recipes Containing "{searchString}"
                         </p>
 
                         <select
                             value={`${sortOrder[0]},${sortOrder[1]}`}
                             onChange={(e) => setSortOrder(e.target.value.split(","))}
-                            className="bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2"
+                            className="text-[12px] bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2 absolute top-2 right-2 md:static"
                         >
                             <option value={["title", "asc"]}>A-Z</option>
                             <option value={["title", "desc"]}>Z-A</option>
