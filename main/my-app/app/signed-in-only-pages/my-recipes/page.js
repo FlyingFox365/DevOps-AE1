@@ -194,11 +194,11 @@ return (
 
                         <div className="py-5">
                         </div>
-                        <a href="/recipe-browse">
+                        <a href="/">
                               <button
                                     type="button"
                                     className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-5 py-1"
-                                    onClick={() => router.push(`/recipe-browse`)}
+                                    onClick={() => router.push(`/`)}
                               >
                                     Browse Everyone's Recipes
                               </button>
