@@ -154,7 +154,7 @@ export default function RecipePage() {
         )
     } else {
         commentsList.push(
-        <div key={commentsCounter + 1} className="flex items-start gap-[5px]">
+        <div key={commentsCounter + 1} className="flex items-start gap-[5px] w-[260px] md:w-[300px] md:ml-3 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] border-2 border-white p-3">
 
             <img
                 src="/placeholder-items/profile.svg"
