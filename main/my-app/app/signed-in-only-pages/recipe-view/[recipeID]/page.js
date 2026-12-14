@@ -217,9 +217,9 @@ export default function RecipePage() {
     let favIcon
 
     if (fav === true) {
-        favIcon = "/ui-buttons/likeFavIcons/favFilled.png"
+        favIcon = "/ui-buttons/likeFavIcons/FavFilled.png"
     } else {
-    favIcon = "/ui-buttons/likeFavIcons/fav.png"
+    favIcon = "/ui-buttons/likeFavIcons/Fav.png"
 }
 
     return (

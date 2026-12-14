@@ -34,7 +34,6 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
       className={`${jua.variable} h-full antialiased`}
     >
-
       <head>
           <script
             dangerouslySetInnerHTML={{
