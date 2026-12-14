@@ -41,13 +41,16 @@ export async function GET(request) {
 
         let orderBy = searchParams.get('order')  || "num_likes DESC";
         if (!allowedSorts.includes(orderBy)) {
-            orderBy = 'num_likes DESC';
+            orderBy = 'title';
+        }
+        if (!allowedSorts.includes(direction)) {
+            direction = 'ASC'
         }
 
         const sql = `
         SELECT 
             recipes.id,
-            recipe_photos.photo_url,
+            recipe_photos.id,
             recipes.title AS title,
             recipes.created_at AS created_at,
             recipes.updated_at,
@@ -61,7 +64,7 @@ export async function GET(request) {
         WHERE recipes.user_id = ${userId}
         GROUP BY
             recipes.id,
-            recipe_photos.photo_url,
+            recipe_photos.id,
             recipes.title,
             recipes.created_at,
             recipes.updated_at
