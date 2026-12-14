@@ -88,7 +88,7 @@ To ensure the work could be completed within the project timeline, the team arra
 TRELLO PICTURE HERE
 _Figure X: The initial Trello (A Kamban Software) showing which tasks were assigned to who_  
 
-As seen above in Figure X, Trello was a useful tool for assigning tasks. Since an agile methodology was adapted, Trello was referenced weekly in a the developers online meetings, to review which tasks had been completed, and which tasks could be completed by the following week. This lent itself to a very adaptable workflow as the developers could slow down or speed up completing Trello tasks relative to their difficulty. However, to ensure the project would be completed on time there were two major sprints that took place Roughly 33% and 66% of the way through the project. These had - at the time - managable goals for the team to meet. Despite this, the goalposts were not met. This will be reviewed below in more detail.
+As seen above in Figure X, Trello was a useful tool for assigning tasks. Since an agile methodology was adapted, Trello was referenced weekly in the developers scrum meeting, to review which tasks had been completed, and which tasks could be completed by the following week. This lent itself to a very adaptable workflow as the developers could slow down or speed up completing Trello tasks relative to their difficulty. However, to ensure the project would be completed on time there were three major sprints that took place Roughly 33% and 66% of the way through the project. These had - at the time - managable goals for the team to meet. Despite this, the goalposts were not met. This will be reviewed below in more detail.
 
 
 ## Weeks 1-5
@@ -104,11 +104,19 @@ For the first half of the weeks, most the developers followed the plan and finis
 
 ### Sprint 1
 
+Sprint 1 was a relatively short voice call between the team members; a simple task was outlined. The goal was to reach 50% completion on the website (including both the front end and back end) by the following week
+
 ## Weeks 5-10
 
 (Discuss what changed, and the different approach to divide up tasks to complete application more efficiently)
 
 ### Sprint 2
+
+Continuing on from the first sprint, this sprint took place on Week7 of the project. In order to allow for time to complete the documentation, README and other non-coding related tasks the goals set for this sprint involved reaching 100% completion by the following week. However, this goapost was not met. In retrospect, this sprint should've outlined what that meant in more detail, and broke down the individual parts of the website further. This would have given an easier roadmap for the developers to follow, rather than scrambling to complete as many tasks as possible.
+
+### Sprint 3
+
+The third and final sprint occured on Week 9. Generally, this was geared towards more of a "cleanup" sprint oreintated towards identifying what still needed to be completed. This involved redistributing the tasks meaning some developers worked on parts of the tech stack they were not familiar with. For example, the Database developer worked on implementing testing. Overall, this helped to ensure all of the projects tasks would be completed on time.
 
 ## Deployment and continuous integration
 
