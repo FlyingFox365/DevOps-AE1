@@ -108,11 +108,11 @@ return (
                             onChange={(e) => setSortOrder(e.target.value.split(","))}
                             className="text-[12px] md:text-base bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2 absolute top-2 right-2 md:static"
                         >
-                            <option value={["title", "asc"]}>A-Z</option>
-                            <option value={["title", "desc"]}>Z-A</option>
-                            <option value={["num_likes", "desc"]}>Most Liked</option>
-                            <option value={["created_at", "desc"]}>Newest</option>
-                            <option value={["created_at", "asc"]}>Oldest</option>
+                            <option value={["title", "ASC"]}>A-Z</option>
+                            <option value={["title", "DESC"]}>Z-A</option>
+                            <option value={["num_likes", "DESC"]}>Most Liked</option>
+                            <option value={["created_at", "DESC"]}>Newest</option>
+                            <option value={["created_at", "ASC"]}>Oldest</option>
                         </select>
 
                 </div>
