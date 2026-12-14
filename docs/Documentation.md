@@ -116,7 +116,9 @@ DISCUSS CONTINUOUS INTEGRATION, BRANCHES AND DIFFERENT TEAM MEMBERS
 
 On Week 7 of the project, the site was successfully deployed. This shifted the workflow for the front and back end developers, as it increased the rate they could efficiently test their code. Rather than having to run and update their own local application, they could now just load a URL into the browser allowing for seemless continuous integration.
 
-Another way the team practised continuous integration was through utilising the source control to create personal branches of the project. This meant developers could create and implement their own features (as outlined on Trello) at their own pace independant of what someone else was working on. Additionally, it enabled easy merging of features, with zero merge conflicts encountered until the final week!
+![alt text](image-2.png)_Figure X: An example of branches created to practise continuous integration on GitHub
+
+Another way the team practised continuous integration was through utilising source control software to create personal branches of the project. This meant developers could create and implement their own features (as outlined on Trello) at their own pace independent of what someone else was working on. Additionally, it enabled easy merging of features, with zero merge conflicts encountered until the final week!
 
 ### Testing
 
