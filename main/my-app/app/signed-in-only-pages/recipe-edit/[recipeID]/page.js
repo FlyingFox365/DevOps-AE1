@@ -414,7 +414,7 @@ export default function EditRecipe() {
                         type="button"
                         onClick={() => setPrivateRecipe(!privateRecipe)}
                     >
-                        <p>{privateRecipe ? "Recipe Is Hidden" : "Recipe Is Public"}</p>
+                        <p>Recipe is {privateRecipe ? 'Private' : 'Public'}</p>
                     </button>
 
 
