@@ -6,6 +6,7 @@ export default function SignUp() {
     const [email, setEmail] = React.useState("");
     const [password, setPassword] = React.useState("");
     const [error, setError] = React.useState(false);
+    const [dbError, setDbError] = React.useState(false);
     const [username, setUsername] = React.useState("");
     const[invalidUsername, setInvalidUsername]=React.useState(false)
     const[invalidPassword, setInvalidPassword]=React.useState(false)
@@ -18,7 +19,7 @@ export default function SignUp() {
                         "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                        email: session.user.email,
+                        email: email,
                         username: username,
                         password: password
                 })
@@ -27,7 +28,7 @@ export default function SignUp() {
                 const data = await response.json();
     
                 if (!response.ok) {
-                    setError(data.error);
+                    setDbError(data.error);
                 throw new Error(data.error);
                 }
     
@@ -62,6 +63,22 @@ export default function SignUp() {
 
                     setInvalidPassword(password.trim() !== "" && (password.length < 8 
                         || !/(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).*/.test(password)) );
+
+                    setError(missingFields);
+                    setInvalidUsername(usernameInvalid);
+                    setInvalidPassword(passwordInvalid);
+
+                    if (
+                        email.trim() !== "" &&
+                        password.trim() !== "" &&
+                        username.trim() !== "" &&
+                        !usernameInvalid &&
+                        !passwordInvalid
+                    ) {
+                        addUser();
+                    }
+
+                    
 
                 }}>
 
@@ -110,7 +127,7 @@ export default function SignUp() {
                         />
                         {!password.trim() && error && <p className="text-sm text-[#FF0000]">Password is required</p>}
                         {invalidPassword && <p className="text-sm text-[#FF0000]">Minimum 8 characters needed, with one lowercase, uppercase and special character</p>}
-                        {error && <p className="text-sm text-[#FF0000]">{error}</p>}
+                        {dbError && <p className="text-sm text-[#FF0000]">{dbError}</p>}
 
                     </div>
 
