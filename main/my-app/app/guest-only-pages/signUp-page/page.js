@@ -64,7 +64,6 @@ export default function SignUp() {
                     setInvalidPassword(password.trim() !== "" && (password.length < 8 
                         || !/(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).*/.test(password)) );
 
-                    setError(missingFields);
                     setInvalidUsername(usernameInvalid);
                     setInvalidPassword(passwordInvalid);
 
