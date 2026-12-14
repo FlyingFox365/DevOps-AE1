@@ -17,7 +17,7 @@ export async function POST(request) {
 
             const [result] = await pool.query(
                   `INSERT INTO users
-                  (username, email, password_hash, profile_picture)
+                  (username, email, password_hash, profile_picture_data)
                   VALUES (?, ?, ?, ?)`,
                   [username, email, password, defaultImage]
             );
