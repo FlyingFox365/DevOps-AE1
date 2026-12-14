@@ -26,7 +26,7 @@ export async function GET(request) {
         const sql = `
         SELECT 
             recipes.id,
-            recipe_photos.photo_url,
+            recipe_photos.id,
             recipes.title AS title,
             recipes.created_at AS created_at,
             recipes.updated_at,
@@ -39,7 +39,7 @@ export async function GET(request) {
             ON recipes.id=likes.recipe_id
         GROUP BY
             recipes.id,
-            recipe_photos.photo_url,
+            recipe_photos.id,
             recipes.title,
             recipes.created_at,
             recipes.updated_at
@@ -68,7 +68,7 @@ export async function GET(request) {
         console.error("Failed to retrive recipes from database:", err)
         return Response.json(
             {
-                error: 'could not retrieve recipe information: ${}',
+                error: 'could not retrieve recipe information',
                 sqlError: String(err)
             },
             {status: 500} 
