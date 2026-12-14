@@ -10,6 +10,37 @@ export default function SignUp() {
     const[invalidUsername, setInvalidUsername]=React.useState(false)
     const[invalidPassword, setInvalidPassword]=React.useState(false)
 
+    async function addUser() {
+            try {
+                const response = await fetch("/api/addUser", {
+                method: "POST",
+                headers: {
+                        "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                        email: session.user.email,
+                        username: username,
+                        password: password
+                })
+                });
+    
+                const data = await response.json();
+    
+                if (!response.ok) {
+                    setError(data.error);
+                throw new Error(data.error);
+                }
+    
+                await signOut({
+                redirectTo: "/guest-only-pages/signIn-page"
+                });
+    
+            } catch (error) {
+                console.log(error)
+            }
+    }
+
+
     return (
         <div className="flex flex-1 flex-col items-center justify-center bg-[#D9D9D9] dark:bg-[#121212] py-10">
 
@@ -79,6 +110,7 @@ export default function SignUp() {
                         />
                         {!password.trim() && error && <p className="text-sm text-[#FF0000]">Password is required</p>}
                         {invalidPassword && <p className="text-sm text-[#FF0000]">Minimum 8 characters needed, with one lowercase, uppercase and special character</p>}
+                        {error && <p className="text-sm text-[#FF0000]">{error}</p>}
 
                     </div>
 
