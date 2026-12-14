@@ -2,6 +2,7 @@
 
 import { use } from "react";
 import { useAccessibility } from "../components/accessibility-provider";
+import { signOut } from "next-auth/react";
 export default function Settings() {
       const { fontScale, setFontScale } = useAccessibility();
       const { reduceMotion, toggleReducedMotion } = useAccessibility();
@@ -73,6 +74,7 @@ export default function Settings() {
                                     <button
                                           type="button"
                                           className="cursor-pointer bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-6 py-2 rounded-lg"
+                                          onClick={() => signOut({ callbackUrl: '/' })}
                                           >
                                           Clear Cookies
                                     </button>

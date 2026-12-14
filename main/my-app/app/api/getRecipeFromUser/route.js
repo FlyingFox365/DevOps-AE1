@@ -30,24 +30,27 @@ export async function GET(request) {
         const userId = userResults[0].id
 
         const allowedSorts = [
-            "title ASC",
-            "title DESC",
-            "num_likes ASC",
-            "num_likes DESC",
-            "created_at ASC",
-            "created_at DESC"
+            "title",
+            "num_likes",
+            "created_at",
+            "ASC",
+            "DESC"
 
         ]
 
-        let orderBy = searchParams.get('order')  || "num_likes DESC";
+        let orderBy = searchParams.get('order')  || "title";
+        let direction = searchParams.get('direction') || "ASC";
         if (!allowedSorts.includes(orderBy)) {
-            orderBy = 'num_likes DESC';
+            orderBy = 'title';
+        }
+        if (!allowedSorts.includes(direction)) {
+            direction = 'ASC'
         }
 
         const sql = `
         SELECT 
             recipes.id,
-            recipe_photos.photo_url,
+            recipe_photos.id,
             recipes.title AS title,
             recipes.created_at AS created_at,
             recipes.updated_at,
@@ -56,18 +59,18 @@ export async function GET(request) {
         INNER JOIN recipe_photos
             ON recipes.id=recipe_photos.recipe_id
             AND recipe_photos.is_thumbnail = 1
-        RIGHT JOIN likes
+        LEFT JOIN likes
             ON recipes.id=likes.recipe_id
-        WHERE recipes.user_id = ${userId}
+        WHERE recipes.user_id = ?
         GROUP BY
             recipes.id,
-            recipe_photos.photo_url,
+            recipe_photos.id,
             recipes.title,
             recipes.created_at,
             recipes.updated_at
-        ORDER BY ${orderBy}`
+        ORDER BY ${orderBy} ${direction}`
 
-        const [rows] = await pool.query(sql);
+        const [rows] = await pool.query(sql, [userId]);
 
         if (rows.length === 0) {
             return Response.json(
@@ -75,7 +78,9 @@ export async function GET(request) {
             { status: 404 }
             );
         }
-        return Response.json({rows})
+        return Response.json({
+            RecipeDetails: rows
+        })
         /*returns:
         recipe id
         photo (just url)

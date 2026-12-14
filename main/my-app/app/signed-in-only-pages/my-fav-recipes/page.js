@@ -12,8 +12,10 @@ const { data: session, status } = useSession();
 const [username, setUsername] = useState("");
 const [theme, setTheme] = useState("light");
 
-const [recipes, setRecipes] = useState([]);
-const [recipePromiseWait, setRecipePromiseWait] = useState(true);
+const [likedRecipes, setLikedRecipes] = useState([]);
+const [favouriteRecipes, setfavouriteRecipes] = useState([]);
+const [likedRecipePromiseWait, setLikedRecipePromiseWait] = useState(true);
+const [fovouriteRecipePromiseWait, setFavouriteRecipePromiseWait] = useState(true);
 const [sortOrder, setSortOrder] = useState(["title", "ASC"]);
 
 const router = useRouter();
@@ -28,27 +30,67 @@ useEffect(() => {
 useEffect(() => {
 if (status !== "authenticated" || !session?.user?.email) return;
 
-async function getRecipes() {
+// async function getRecipes() {
+//       try {
+//             const response = await fetch(
+//             `/api/getRecipeByEmail?email=${encodeURIComponent(session.user.email)}&orderBy=${sortOrder[0]}&direction=${sortOrder[1]}`
+//             );
+
+//             const data = await response.json();
+
+//             if (!response.ok) {
+//             throw new Error(data.error);
+//             }
+
+//             setRecipes(data.RecipeDetails);
+//       } catch (error) {
+//             console.error("Failed to retrieve recipes:", error);
+//       } finally {
+//             setRecipePromiseWait(false);
+//       }
+// }
+async function getLikedRecipes() {
       try {
-            const response = await fetch(
-            `/api/getRecipeByEmail?email=${encodeURIComponent(session.user.email)}&orderBy=${sortOrder[0]}&direction=${sortOrder[1]}`
-            );
+            const response = await fetch(`/api/getLikesByEmail?email=${
+                  encodeURIComponent(session.user.email)
+            }&order=${sortOrder[0]}&direction=${sortOrder[1]}`);
 
             const data = await response.json();
 
             if (!response.ok) {
-            throw new Error(data.error);
+                  throw new Error(data.error);
             }
 
-            setRecipes(data.RecipeDetails);
+            setLikedRecipes(data.rows)
       } catch (error) {
             console.error("Failed to retrieve recipes:", error);
       } finally {
-            setRecipePromiseWait(false);
+            setLikedRecipePromiseWait(false);
       }
 }
 
-      getRecipes();
+async function getFavouriteRecipes() {
+      try {
+            const response = await fetch(`/api/getFavouritesByEmail?email=${
+                  encodeURIComponent(session.user.email)
+            }&order=${sortOrder[0]}&direction=${sortOrder[1]}`);
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                  throw new Error(data.error);
+            }
+
+            setfavouriteRecipes(data.rows)
+      } catch (error) {
+            console.error("Failed to retrieve recipes:", error);
+      } finally {
+            setFavouriteRecipePromiseWait(false);
+      }
+}
+
+      getLikedRecipes();
+      getFavouriteRecipes();
 }, [session, status, sortOrder]);
 
 if (status === "loading") {
@@ -110,10 +152,10 @@ return (
                               onChange={(e) => setSortOrder(e.target.value.split(","))}
                               className="text-[12px] md:text-base bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2 mr-2 md:mr-0"
                         >
-                              <option value={["title", "asc"]}>A-Z</option>
-                              <option value={["title", "desc"]}>Z-A</option>
-                              <option value={["created_at", "desc"]}>Newest</option>
-                              <option value={["created_at", "asc"]}>Oldest</option>
+                              <option value={["title", "ASC"]}>A-Z</option>
+                              <option value={["title", "DESC"]}>Z-A</option>
+                              <option value={["created_at", "DESC"]}>Newest</option>
+                              <option value={["created_at", "ASC"]}>Oldest</option>
                         </select>
 
                   </div>
@@ -121,15 +163,17 @@ return (
 
                   <div className="flex flex-row flex-wrap items-center justify-center gap-6 w-full md:px-8 py-4">
 
-                        {recipePromiseWait ? (
+                        {fovouriteRecipePromiseWait ? (
                               <p>Loading recipes...</p>
-                        ) : recipes.length === 0 ? (
+                        ) : favouriteRecipes.length === 0 ? (
                               <p>Upload a Recipe to Get Started!</p>
                         ) : (
-                              recipes.map((recipe) => (
-                                    <div key={`${recipe.recipeID}-${recipe.photoID}`} 
+                              favouriteRecipes.map((recipe) => (
+                                    <div key={`${recipe.id}`} 
                                     className="aspect-square w-60 h-60 rounded-xl bg-[#D9D9D9] dark:bg-[#121212] text-center border-2 border-white p-5 flex flex-col items-center justify-between relative">
-                                    {recipe.photoID && (
+                                    {
+                                    // recipe.photoID && 
+                                    (
                                           <Image
                                                 src="/placeholder-items/pasta.png"
                                                 alt="Recipe Image"
@@ -146,14 +190,14 @@ return (
                                                 height={20}
                                           />
                                           <p className="text-black dark:text-white">
-                                                40
+                                                {recipe.num_likes}
                                           </p>
                                     </div>
 
                                     
 
                                     <p className="text-[15.5px] text-black dark:text-white">
-                                          {recipe.recipeName}
+                                          {recipe.title}
                                     </p>
 
                                     <div className="flex flex-col items-center">
@@ -161,7 +205,7 @@ return (
                                           <button
                                                 type="button"
                                                 className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-5 py-1"
-                                                onClick={() => router.push(`/signed-in-only-pages/recipe-view/${recipe.recipeID}`)}
+                                                onClick={() => router.push(`/signed-in-only-pages/recipe-view/${recipe.id}`)}
                                           >
                                                 View
                                           </button>
@@ -169,13 +213,13 @@ return (
                                           <div className="py-0.5">
                                           </div>
 
-                                          <button
+                                          {/* <button
                                                 type="button"
                                                 className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-5 py-1"
-                                                onClick={() => router.push(`/signed-in-only-pages/recipe-edit/${recipe.recipeID}`)}
+                                                onClick={() => router.push(`/signed-in-only-pages/recipe-edit/${recipe.id}`)}
                                           >
                                                 Edit
-                                          </button>
+                                          </button> */}
                                     </div>
 
                                     </div>
@@ -198,10 +242,10 @@ return (
                               onChange={(e) => setSortOrder(e.target.value.split(","))}
                               className="text-[12px] md:text-base bg-[#F2F2F2] dark:bg-[#7E7AE6] text-black dark:text-white border border-gray-400 rounded-lg p-2 mr-2 md:mr-0"
                         >
-                              <option value={["title", "asc"]}>A-Z</option>
-                              <option value={["title", "desc"]}>Z-A</option>
-                              <option value={["created_at", "desc"]}>Newest</option>
-                              <option value={["created_at", "asc"]}>Oldest</option>
+                              <option value={["title", "ASC"]}>A-Z</option>
+                              <option value={["title", "DESC"]}>Z-A</option>
+                              <option value={["created_at", "DESC"]}>Newest</option>
+                              <option value={["created_at", "ASC"]}>Oldest</option>
                         </select>
 
                   </div>
@@ -209,15 +253,17 @@ return (
 
                   <div className="flex flex-row flex-wrap items-center justify-center gap-6 w-full md:px-8 py-4">
 
-                        {recipePromiseWait ? (
+                        {likedRecipePromiseWait ? (
                               <p>Loading recipes...</p>
-                        ) : recipes.length === 0 ? (
+                        ) : likedRecipes.length === 0 ? (
                               <p>Upload a Recipe to Get Started!</p>
                         ) : (
-                              recipes.map((recipe) => (
-                                    <div key={`${recipe.recipeID}-${recipe.photoID}`} 
+                              likedRecipes.map((recipe) => (
+                                    <div key={`${recipe.id}`} 
                                     className="aspect-square w-60 h-60 rounded-xl bg-[#D9D9D9] dark:bg-[#121212] text-center border-2 border-white p-5 flex flex-col items-center justify-between relative">
-                                    {recipe.photoID && (
+                                    {
+                                    // recipe.photoID && 
+                                    (
                                           <Image
                                                 src="/placeholder-items/pasta.png"
                                                 alt="Recipe Image"
@@ -234,14 +280,14 @@ return (
                                                 height={20}
                                           />
                                           <p className="text-black dark:text-white">
-                                                40
+                                                {recipe.num_likes}
                                           </p>
                                     </div>
 
                                     
 
                                     <p className="text-[15.5px] text-black dark:text-white">
-                                          {recipe.recipeName}
+                                          {recipe.title}
                                     </p>
 
                                     <div className="flex flex-col items-center">
@@ -249,7 +295,7 @@ return (
                                           <button
                                                 type="button"
                                                 className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-5 py-1"
-                                                onClick={() => router.push(`/signed-in-only-pages/recipe-view/${recipe.recipeID}`)}
+                                                onClick={() => router.push(`/signed-in-only-pages/recipe-view/${recipe.id}`)}
                                           >
                                                 View
                                           </button>
@@ -257,13 +303,13 @@ return (
                                           <div className="py-0.5">
                                           </div>
 
-                                          <button
+                                          {/* <button
                                                 type="button"
                                                 className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-5 py-1"
-                                                onClick={() => router.push(`/signed-in-only-pages/recipe-edit/${recipe.recipeID}`)}
+                                                onClick={() => router.push(`/signed-in-only-pages/recipe-edit/${recipe.id}`)}
                                           >
                                                 Edit
-                                          </button>
+                                          </button> */}
                                     </div>
 
                                     </div>
