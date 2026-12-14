@@ -30,7 +30,7 @@ useEffect(() => {
 async function getRecipes() {
       try {
             const response = await fetch(
-            `/api/getAllRecipes?orderBy=${sortOrder[0]}&direction=${sortOrder[1]}`
+            `/api/getAllRecipesWithThumbnail?order=${sortOrder[0]}&direction=${sortOrder[1]}`
             );
 
             const data = await response.json();
@@ -105,7 +105,7 @@ return (
                         >
                               <option value={["title", "asc"]}>A-Z</option>
                               <option value={["title", "desc"]}>Z-A</option>
-                              <option value={["title", "desc"]}>Most Liked</option>
+                              <option value={["num_likes", "desc"]}>Most Liked</option>
                               <option value={["created_at", "desc"]}>Newest</option>
                               <option value={["created_at", "asc"]}>Oldest</option>
                         </select>
@@ -121,9 +121,9 @@ return (
                               <p>No Recipes Found!</p>
                         ) : (
                               recipes.map((recipe) => (
-                                    <div key={`${recipe.recipeID}-${recipe.photoID}`} 
+                                    <div key={`${recipe.id}`} 
                                     className="aspect-square w-60 h-60 rounded-xl bg-[#D9D9D9] dark:bg-[#121212] text-center border-2 border-white p-5 flex flex-col items-center justify-between relative">
-                                    {recipe.photoID && (
+                                    {(
                                           <Image
                                                 src="/placeholder-items/pasta.png"
                                                 alt="Recipe Image"
@@ -140,14 +140,14 @@ return (
                                                 height={20}
                                           />
                                           <p className="text-black dark:text-white">
-                                                40
+                                                {recipe.num_likes}
                                           </p>
                                     </div>
 
                                     
 
                                     <p className="text-[15.5px] text-black dark:text-white">
-                                          {recipe.recipeName}
+                                          {recipe.title}
                                     </p>
 
                                     <div className="flex flex-col items-center">
@@ -155,7 +155,7 @@ return (
                                           <button
                                                 type="button"
                                                 className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-5 py-1"
-                                                onClick={() => router.push(`/signed-in-only-pages/recipe-view/${recipe.recipeID}`)}
+                                                onClick={() => router.push(`/signed-in-only-pages/recipe-view/${recipe.id}`)}
                                           >
                                                 View
                                           </button>
