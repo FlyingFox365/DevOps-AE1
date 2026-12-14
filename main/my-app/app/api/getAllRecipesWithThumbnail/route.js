@@ -67,7 +67,10 @@ export async function GET(request) {
     } catch (err) {
         console.error("Failed to retrive recipes from database:", err)
         return Response.json(
-            {error: 'could not retrieve recipe information'},
+            {
+                error: 'could not retrieve recipe information: ${}',
+                sqlError: String(err)
+            },
             {status: 500} 
         )
     }
