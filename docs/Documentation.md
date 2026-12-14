@@ -35,7 +35,7 @@
 
 # Introduction
 
-COM619 required a development team to design, create and develop a recipe manager web application. The module focuses on DevOps, specifically emphasising the workflow and methodologies used by the team to create a collaborative project that satisfies the brief. 
+COM619 required a development team to design, create and deploy a recipe manager web application. The module focuses on DevOps, specifically emphasising the workflow and methodologies used by the team to create a collaborative project that satisfies the brief. 
 
 # Discussion of the application
 
@@ -88,10 +88,8 @@ To ensure the work could be completed within the project timeline, the team arra
 TRELLO PICTURE HERE
 _Figure X: The initial Trello (A Kamban Software) showing which tasks were assigned to who_  
 
-As seen above in Figure X, Trello was a useful tool...
+As seen above in Figure X, Trello was a useful tool for assigning tasks. Since an agile methodology was adapted, Trello was referenced weekly in a the developers online meetings, to review which tasks had been completed, and which tasks could be completed by the following week. This lent itself to a very adaptable workflow as the developers could slow down or speed up completing Trello tasks relative to their difficulty. However, to ensure the project would be completed on time there were two major sprints that took place Roughly 33% and 66% of the way through the project. These had - at the time - managable goals for the team to meet. Despite this, the goalposts were not met. This will be reviewed below in more detail.
 
-
-DISCUSS WORKFLOW - AGILE METHODOLOGY AND SPRINTS
 
 ## Weeks 1-5
 
@@ -126,7 +124,8 @@ Another way the team practised continuous integration was through utilising the 
 
 - [Monitoring and logging](monitoring/MONITORING.md)
 
-STRESS TESTING - 10 BROWSERS ACCESSING THE SITE IT STILL RAN FINE
+Another way the site was tested was through load testing. Since the software is deployed on a Free Render platform, the sites capacity is inheritley limited. Because of this, the site was tested with a smaller amount in mind, 25 users. ![Load Test Image](image-1.png)
+_Figure X: An example of a load test. This was done through a site called "Loadster". Despite the limitations of a free Render deploy, pages were still loading in less than 10 seconds, with no crashes or errors. This reflects how strongly the site is programmed_
 
 # Reflection
 
