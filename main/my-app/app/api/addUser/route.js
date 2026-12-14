@@ -36,9 +36,10 @@ export async function POST(request) {
                   );
             }
 
-            return Response.json(
-                  { error: 'Could not create user' },
-                  { status: 500 }
-            );
+            return Response.json({
+            error: 'Could not create user',
+            details: err.message,
+            code: err.code
+            }, { status: 500 });
       }
 }

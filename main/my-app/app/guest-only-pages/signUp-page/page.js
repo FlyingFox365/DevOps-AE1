@@ -69,8 +69,8 @@ export default function SignUp() {
                         email.trim() !== "" &&
                         password.trim() !== "" &&
                         username.trim() !== "" &&
-                        !usernameInvalid &&
-                        !passwordInvalid
+                        !invalidUsername &&
+                        !invalidPassword
                     ) {
                         addUser();
                     }

@@ -50,6 +50,18 @@ export default function EditRecipe() {
   const [editedStepsError, setEditedStepsError] = React.useState(false);
   const [editedIngredientsError, setEditedIngredientsError] =
     React.useState(false);
+  const [privateRecipe, setPrivateRecipe] = React.useState(false);
+  React.useState(false);
+
+
+    let publicorPrivate
+
+    if (privateRecipe === true) {
+        publicorPrivate = "Private";
+    } else {
+        publicorPrivate = "Public";
+    }
+
 
   if (recipes.length === 0) {
     return (
@@ -396,6 +408,17 @@ export default function EditRecipe() {
 
   return (
     <div className="bg-[#D9D9D9] dark:bg-[#121212] text-black dark:text-white overflow-x-hidden">
+
+      <div className="hidden md:flex md:absolute md:top-50 md:right-30">
+                    <button
+                        type="button"
+                        onClick={() => setPrivateRecipe(!privateRecipe)}
+                    >
+                        <p>Recipe is {privateRecipe ? 'Private' : 'Public'}</p>
+                    </button>
+
+
+      </div>
       <div className="flex justify-between items-center px-5 md:px-0">
         <h1 className="text-[28px] md:text-[40px] text-black dark:text-white md:ml-[80px]">Edit Recipe</h1>
 
