@@ -26,7 +26,7 @@ export async function GET(request) {
         const sql = `
         SELECT 
             recipes.id,
-            recipe_photos.id,
+            recipe_photos.id AS photo_id,
             recipes.title AS title,
             recipes.created_at AS created_at,
             recipes.updated_at,
@@ -39,7 +39,7 @@ export async function GET(request) {
             ON recipes.id=likes.recipe_id
         GROUP BY
             recipes.id,
-            recipe_photos.id,
+            photo_id,
             recipes.title,
             recipes.created_at,
             recipes.updated_at
