@@ -33,6 +33,26 @@ export default function RecipePage() {
 
 
     useEffect(() => {
+        if (session?.user) {
+            setUsername(session.user.username);
+            setTheme(session.user.theme);
+
+        }
+    }, [session]);
+
+    useEffect(() => {
+
+    async function checkLikeAndFavourite() {
+        try {
+            const response = await fetch(`/api/checkLike?email=${encodeURIComponent(session.user.email)}&recipeId=${recipeID}`);
+
+            const data = await response.json();
+
+            setLike(data.liked);
+        } catch(err) {
+            console.error(err)
+        }
+    }
 
     async function getRecipes() {
         try {
@@ -56,8 +76,47 @@ export default function RecipePage() {
         }
     }
 
-        getRecipes();
-    }, [recipeID]);
+    getRecipes();
+    if (status ==="authenticated" && session?.user?.email) {
+        checkLikeAndFavourite();
+    }
+    }, [recipeID, session, status]);
+
+    async function handleLike() {
+        if (!session?.user?.email) return;
+
+        try {
+            if (!like) {
+                const response =  await fetch(
+                    `/api/addLike?email=${encodeURIComponent(session.user.email)}&recipeId=${recipeID}`,
+                    {
+                        method: "POST"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to add like")
+                }
+
+                setLike(true);
+            } else {
+                const response =  await fetch(
+                    `/api/addLike?email=${encodeURIComponent(session.user.email)}&recipeId=${recipeID}`,
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to remove like")
+                }
+
+                setLike(false);
+            }
+        } catch (err) {
+            console.error(err)
+        }
+    }
 
     let imageLayout = "w-[250px] h-[250px] object-cover max-w-none -ml-[50px]"
 
@@ -240,7 +299,7 @@ export default function RecipePage() {
                     <button
                         type="button"
                         className="translate-x-2"
-                        onClick={() => setLike(!like)}
+                        onClick={handleLike}
                     >
                         <img
                             src={heartIcon}
@@ -352,7 +411,7 @@ export default function RecipePage() {
 
                     <button
                         type="button"
-                        onClick={() => setLike(!like)}
+                        onClick={handleLike}
                     >
                         <img
                             src={heartIcon}
