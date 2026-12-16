@@ -53,3 +53,50 @@ Logged-in users can view their liked and favourited recipes by clicking their pr
 ### Settings
 
 Both logged-in and logged-out users can access Settings by clicking the profile picture and selecting the Settings option from the dropdown menu. Users can adjust the UI scale to make the website easier to view based on their visual preferences. They can also clear their cookies, which logs them out if they are currently signed in.
+
+
+## Technologies
+
+### React
+
+Used to build the frontend of the website. Reason for this is because it allows me to control what is displayed on the website and create reusable components. This helps make development easier and keeps code organised.
+
+### Next.js
+
+Used as the framework for the website. Reason for this is because it provides the structure needed to build the application. It also allows pages and routes to be managed more easily.
+
+### Tailwind CSS
+
+Used to style the website. Reason for this is because it makes applying styles easier and helps make the website responsive. It also reduces the amount of CSS that needs to be written.
+
+### MySQL
+
+Used to store website data such as user accounts and recipes. Reason for this is because it allows data to be stored and retrieved when needed. It also helps organise data in a structured way.
+
+### mysql2
+
+Used to connect the application to the MySQL database. Reason for this is because it allows queries to be sent to the database and data to be retrieved. This allows the website to interact with stored data.
+
+### NextAuth.js
+
+Used to handle user authentication. Reason for this is because it manages the sign-in process and user sessions. This allows users to securely access their accounts.
+
+### Docker
+
+Used to run the MySQL database inside a container. Reason for this is because it provides a consistent environment for the database. This makes the database easier to set up and manage.
+
+### Render
+
+Used to deploy and host the website. Reason for this is because it allows the application to be published online. It also makes deploying updates easier.
+
+### Cypress
+
+Used to test the website through end-to-end testing. Reason for this is because it allows website functionality to be tested from a user's perspective. This helps identify issues before deployment.
+
+### ESLint
+
+Used to identify potential issues in the code. Reason for this is because it checks code against coding standards and highlights errors. This helps improve code quality.
+
+### Prettier
+
+Used to keep code formatting consistent. Reason for this is because it automatically formats code according to predefined rules. This makes the code easier to read and maintain.
