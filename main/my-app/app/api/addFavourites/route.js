@@ -5,6 +5,7 @@ export const dynamic = 'force-dynamic';
 export async function POST(request) {
 
     let connection;
+    let transactionStarted = false;
 
     try {
         connection = await pool.getConnection();
@@ -34,6 +35,7 @@ export async function POST(request) {
         }
 
         await connection.beginTransaction();
+        transactionStarted = true;
 
         const userId = userResults[0].id
 
@@ -56,7 +58,7 @@ export async function POST(request) {
             userId: userId
         });
     } catch(err) {
-        if (connection) {
+        if (connection && transactionStarted) {
             await connection.rollback();
         }
         console.error(err);

@@ -36,7 +36,7 @@ export async function POST(request) {
         }
 
         await connection.beginTransaction();
-         transactionStarted = true;
+        transactionStarted = true;
 
 
         const userId = userResults[0].id;
