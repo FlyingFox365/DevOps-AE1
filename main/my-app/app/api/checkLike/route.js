@@ -44,7 +44,7 @@ export async function GET(request) {
     } catch (err) {
         console.error(err);
         return Response.json(
-            {error: "Failed to remove like"},
+            {error: "Failed to retrieve like information from database"},
             {status: 500}
         )
     }
