@@ -100,3 +100,69 @@ Used to identify potential issues in the code. Reason for this is because it che
 ### Prettier
 
 Used to keep code formatting consistent. Reason for this is because it automatically formats code according to predefined rules. This makes the code easier to read and maintain.
+
+
+### Installation
+
+
+[Download Git](https://git-scm.com/downloads) - Download Git.
+
+[Download Docker Desktop](https://www.docker.com/products/docker-desktop/) - Download Docker Desktop.
+
+Clone the repository.
+
+```bash
+git clone https://github.com/FlyingFox365/DevOps-AE1.git
+```
+
+Navigate to the project directory.
+
+```bash
+cd DevOps-AE1
+```
+
+Create the root \ .env file.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Replace the `MYSQL_ROOT_PASSWORD` placeholder value with your own password.
+
+Build and start the MySQL database container using Docker.
+ 
+```bash
+docker compose up -d db
+```
+
+Navigate to the Next.js application directory.
+
+```bash
+cd main/my-app
+```
+
+Create the `.env.local` file.
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Open `.env.local` and replace the `Change_me` placeholder values for `DB_PASSWORD` and `AUTH_SECRET` with your own values. Keep the database connection settings the same as the Docker configuration.
+
+Install dependencies.
+
+```bash
+npm install
+```
+
+Start the Next.js development server.
+
+```bash
+npm run dev
+```
+
+Open the application in a web browser.
+
+```
+http://localhost:3000
+```
