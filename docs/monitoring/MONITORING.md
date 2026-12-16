@@ -1,116 +1,92 @@
 # Monitoring and logging
 
-Last updated: 11 December 2026
-
-Items marked **TODO** need a screenshot or a check on the live site.
+This page explains how we check that DishIT is running, and how we find out what went wrong when it isn't.
 
 ## 1. Health check
 
-`GET /api/health` runs `SELECT 1` against the database.
+The app has a health page at `/api/health`. It asks the database a very simple question. If the database answers, the page says everything is fine.
 
-- Healthy: status 200 and `{"status":"ok","db":"connected"}`
-- Database unreachable: status 503 and `{"status":"error","db":"unreachable"}`
+| Situation                 | Status code | Answer                                    |
+| ------------------------- | ----------- | ----------------------------------------- |
+| Database works            | 200         | `{"status":"ok","db":"connected"}`      |
+| Database can't be reached | 503         | `{"status":"error","db":"unreachable"}` |
 
 Live site: [https://devops-ae1.onrender.com/api/health](https://devops-ae1.onrender.com/api/health)
 
-![Health endpoint on the live site](health-endpoint.png)
+![Health page on the live site](monitoring_images/health-endpoint.png)
 
-Render can call this path regularly to decide whether the service is healthy. Setting: Render, service `DevOps-AE1`, Settings, Health Check Path = `/api/health`. Status: **TODO** (check that it is set and add a screenshot).
-
-![Render health check setting](render-health-check.png)
-
-## Linting
-
-ESLint (`npm run lint`) runs in CI. The first run on 11 December 2026 reported 23 errors and 15 warnings. Result after the fixes below: **0 errors, 20 warnings**.
-
-Fixed:
-
-- `settings-page/page.js`: the component was named `settings` (lowercase), so React did not treat it as a component and hooks in it were invalid. Renamed to `Settings`.
-- `header.js`: replaced a plain `<a href="/">` with Next's `<Link>`.
-- ESLint was scanning the generated `coverage/` folder. It is now ignored.
-
-Two rules were relaxed in `eslint.config.mjs`. This was a deliberate choice to get a passing baseline without rewriting every page before the deadline:
-
-| Rule                                | Setting             | Why                                                                                                                                                                         |
-| ----------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `react/no-unescaped-entities`     | off                 | 11 places have a plain `'` or `"` inside JSX text, for example "Don't have an account?". This is cosmetic and does not cause bugs.                                      |
-| `react-hooks/set-state-in-effect` | warning (was error) | 10 places call `setState` directly inside `useEffect`, mostly to copy the session or `localStorage` into state. The code works, but the pattern should be refactored. |
-
-### Remaining warnings (technical debt)
-
-| Count | Warning                                                                                           | What to do later                                                                                                                      |
-| ----- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 10    | `set-state-in-effect` (providers and pages)                                                     | Read `localStorage` and the session without an extra state update, for example with lazy initial state or `useSyncExternalStore`. |
-| 4     | `window.location.href` used for internal navigation in `profile-menu.js` and the sign-in page | Use `useRouter().push()` or `<Link>`.                                                                                             |
-| 6     | `<img>` used instead of `next/image` in the recipe pages                                      | Switch to `<Image />`.                                                                                                              |
+Render uses this page to check that the app is alive. We set it in Render under the service `DevOps-AE1`, then Settings, then Health Check Path, with the value `/api/health`.
 
 
-## 2. Application logs
+![Health check setting in Render](monitoring_images/render-health-check.png)
 
-The app writes to the console:
+## 2. Logs
 
-- API routes log failures with `console.error`, for example "Failed to find recipes" and "Login lookup failed".
-- Next.js logs every request: method, path, status code and timing.
-- Next.js logs development hints, for example image size warnings, marked `[browser]`.
+Logs are the messages the app prints while it runs. We use two kinds:
 
-### On the live site (Render)
+- Error messages. When something fails, the API routes print a line with `console.error`, for example "Failed to find recipes".
+- Request lines. Next.js prints one line for every request, with the method, the address, the status code and the time it took.
 
-Render collects the console output. Open the Render dashboard, then `DevOps-AE1`, then **Logs**.
+### On the live site
 
-![Render logs](render-logs.png)
+Render saves everything the app prints. To see it, open the Render dashboard, click `DevOps-AE1`, then click **Logs**.
 
-Render's **Metrics** tab shows CPU, memory and request counts, and **Events** shows every deploy.
 
-![Render metrics](render-metrics.png)
+![Logs in Render](monitoring_images/render-logs.png)
 
-### On a developer's computer
+The **Metrics** tab shows CPU, memory and the number of requests. The **Events** tab lists every deploy.
 
-From `main/my-app`, with the database running (`docker compose up -d db`):
+![Metrics in Render](render-events.png)
+
+### On your own computer
+
+Start the database first, then run this from `main/my-app`:
 
 ```
 npm run dev:log
 ```
 
-This starts the dev server, shows the output in the terminal and saves a copy to `docs/monitoring/logs/dev-<date-time>.log`. The folder is created automatically and a new file is made on every run. Stop with Ctrl+C. The script is `main/my-app/logging/dev-with-logs.mjs`.
+This starts the app like normal and also saves everything it prints to a file in `docs/monitoring/logs/`. A new file is made each time, named with the date and time. Stop it with Ctrl+C.
 
-The raw log files stay on each developer's computer and are not committed (they can contain emails and error details). A cleaned example is in [example-logs.txt](example-logs.txt).
+These log files stay on your computer and **are not** committed to **Git**, because they can contain email addresses. 
 
-## 3. Reading a log line
+## 3. How to read a log line
 
 ```
 GET /api/getAllRecipes?orderBy=title&direction=ASC 200 in 33ms (next.js: 14ms, application-code: 19ms)
 ```
 
-- `GET /api/getAllRecipes?...` is the request.
-- `200` is the status code (2xx ok, 4xx client problem, 5xx server problem).
-- `33ms` is the total time. `next.js` is framework time and `application-code` is our code and the database.
+- `GET /api/getAllRecipes?...` is the request that came in.
+- `200` is the result. Numbers starting with 2 mean OK, 4 means the request was wrong, 5 means the server had a problem.
+- `33ms` is how long it took. Of that, `next.js` is the framework and `application-code` is our code and the database.
 
-An error looks like a `console.error` line such as `Failed to find recipes` followed by the error details, and the request line shows status `500`.
+An error shows up as a `console.error` line, like `Failed to find recipes`, followed by the details. The request line next to it shows status `500`.
 
 ## 4. Who can see the logs
 
-| Who                                   | How                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------------- |
-| Developers (locally)                  | `npm run dev:log`, then read the file in `docs/monitoring/logs/`             |
-| Whoever looks after the live site     | Render dashboard: Logs, Metrics, Events. Needs an invite to the Render workspace |
-| Anyone                                | `/api/health` in a browser, no login needed                                    |
-| In-app admin users (`role = admin`) | No log view exists in the app. Logs are viewed in Render                         |
+| Who                                 | How                                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------------------- |
+| Developers on their own computer    | Run `npm run dev:log` and open the file in `docs/monitoring/logs/`                |
+| People who look after the live site | Render dashboard (Logs, Metrics, Events). They need an invite to our Render workspace |
+| Anyone                              | `/api/health` in a browser. No login needed                                         |
+| Admin users inside the app          | There is no log page in the app. Logs are only in Render                              |
 
-## 5. How to investigate a problem on the live site
+## 5. What to do when something breaks on the live site
 
-1. Open `/api/health`. If it returns 503, the database is the problem.
-2. Open Render, Logs, and look for `console.error` lines and `5xx` request lines around the time of the problem.
-3. Open Render, Events, and check whether a deploy happened just before.
-4. If a new deploy broke the site, roll back to the previous deploy in Render. This does not touch the database.
+1. Open `/api/health`. If it shows 503, the problem is the database.
+2. Open the logs in Render and look for error lines and `500` requests around the time it broke.
+3. Open Events in Render and check if a deploy happened just before the problem.
+4. If a new deploy broke the site, roll back to the one before it in Render. This does not change the database.
 
-## 6. Security notes
+## 6. Safety rules
 
-- Logs must not contain passwords, session tokens or full request bodies. The current routes log only error messages.
-- Screenshots of Render must not show the Environment page, because it contains secrets.
-- Do not reset the live database to fix a logging or deploy problem. It deletes live data.
+- Logs must never contain passwords, login tokens or full request bodies. Our routes only log error messages.
+- Don't put screenshots of Render's Environment page in the docs. It shows secret values.
+- Don't reset the live database to fix a deploy or logging problem. It deletes real data.
 
-## 7. Possible improvements
+## 7. Ideas for later
 
-- An external uptime monitor (for example UptimeRobot) that calls `/api/health` every few minutes and sends an email when it fails.
-- Structured logs (JSON with a timestamp and level) for easier searching.
-- An admin page in the app that shows recent moderation actions from the `moderation_log` table.
+- Use a free uptime checker (for example **UptimeRobot**) that calls `/api/health` every few minutes and sends an email if it fails.
+- Print logs as JSON with a time and a level, so they are easier to search.
+- Add a filter to the logs so explicit data gets taken out and the logs goes on git (?)
+- Add an admin page that shows recent actions from the `moderation_log` table.
