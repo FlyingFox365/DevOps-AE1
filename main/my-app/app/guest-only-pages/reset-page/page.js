@@ -10,7 +10,7 @@ export default function Reset() {
     return (
         <div className="flex min-h-screen flex-col items-center justify-center bg-[#D9D9D9] dark:bg-[#121212] py-10">
 
-                <div className="w-[550px] rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] text-center">
+                <div className="w-full max-w-[550px] rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] p-2 md:p-[50px] text-center">
                     
                     <div className="mb-12 text-[37px] text-black dark:text-white">
                         Forgot Password
@@ -39,7 +39,9 @@ export default function Reset() {
                     onChange={(e) => setEmail(e.target.value)} 
                     />
 
-                    <p className="mt-[20px] mb-[10px] text-center text-black dark:text-white">─────────────── Or ───────────────</p>
+                    <p className="mt-[20px] mb-[10px] text-center text-black dark:text-white hidden md:block">─────────────── Or ───────────────</p>
+
+                    <p className="mt-[20px] mb-[10px] text-center text-black dark:text-white md:hidden">──────── Or ────────</p>
 
                     <label className="mb-[6px] block text-[30px] text-black dark:text-white">
                         Username

@@ -24,7 +24,7 @@ return (
             after:content-[''] after:absolute after:bg-white
             after:bottom-0 after:left-[40px] after:right-[40px] after:h-[2px] after:z-0">
 
-            <div className="relative z-10 grid grid-cols-3 items-center w-full px-4 py-4">
+            <div className="relative z-10 grid grid-cols-2 md:grid-cols-3 items-center w-full px-4 py-4">
 
             <div className="flex justify-start">
                   <Link
@@ -54,11 +54,11 @@ return (
                   </Link>
             </div>
 
-            <div className="flex justify-center">
+            <div className="col-span-2 flex justify-center relative z-0 md:col-span-1">
                   <Searchbar />
             </div>
 
-            <div className="flex items-center justify-end gap-6 animate-icon-bounce">
+            <div className="col-start-2 row-start-1 flex items-center justify-end gap-6 animate-icon-bounce md:col-auto md:row-auto">
 
                   <button type="button"
                   className={`flex h-[50px] w-[50px] items-center justify-center p-0
@@ -73,7 +73,7 @@ return (
                         <Image
                         src={theme === "dark"
                         ? "/ui-buttons/dark-to-light2.png"
-                        : "/ui-buttons/light-to-dark2.png"}
+                        : "/ui-buttons/light-to-dark2.svg"}
                         alt="Light/Dark Mode Filter Button"
                         width={50}
                         height={50}
@@ -106,7 +106,7 @@ return (
                               </p>
                         )}
                         {!isLoggedIn && (
-                              <p className="text-white absolute -translate-x-1/5">
+                              <p className="text-white absolute -translate-x-1/5 -translate-y-3 md:translate-y-0">
                                     Guest Account
                               </p>
                         )}

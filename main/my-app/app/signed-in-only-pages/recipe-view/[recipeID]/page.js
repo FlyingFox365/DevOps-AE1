@@ -33,6 +33,26 @@ export default function RecipePage() {
 
 
     useEffect(() => {
+        if (session?.user) {
+            setUsername(session.user.username);
+            setTheme(session.user.theme);
+
+        }
+    }, [session]);
+
+    useEffect(() => {
+
+    async function checkLikeAndFavourite() {
+        try {
+            const response = await fetch(`/api/checkLike?email=${encodeURIComponent(session.user.email)}&recipeId=${recipeID}`);
+
+            const data = await response.json();
+
+            setLike(data.liked);
+        } catch(err) {
+            console.error(err)
+        }
+    }
 
     async function getRecipes() {
         try {
@@ -56,8 +76,47 @@ export default function RecipePage() {
         }
     }
 
-        getRecipes();
-    }, [recipeID]);
+    getRecipes();
+    if (status ==="authenticated" && session?.user?.email) {
+        checkLikeAndFavourite();
+    }
+    }, [recipeID, session, status]);
+
+    async function handleLike() {
+        if (!session?.user?.email) return;
+
+        try {
+            if (!like) {
+                const response =  await fetch(
+                    `/api/addLike?email=${encodeURIComponent(session.user.email)}&recipeId=${recipeID}`,
+                    {
+                        method: "POST"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to add like")
+                }
+
+                setLike(true);
+            } else {
+                const response =  await fetch(
+                    `/api/addLike?email=${encodeURIComponent(session.user.email)}&recipeId=${recipeID}`,
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to remove like")
+                }
+
+                setLike(false);
+            }
+        } catch (err) {
+            console.error(err)
+        }
+    }
 
     let imageLayout = "w-[250px] h-[250px] object-cover max-w-none -ml-[50px]"
 
@@ -92,7 +151,7 @@ export default function RecipePage() {
             <div>
 
             <textarea
-                className="w-[280px] h-[30px] resize-none"
+                className="w-[220px] md:w-[280px] h-[30px] resize-none"
                 value={currentlyEditing}
                 onChange={(e) => {setCurrentlyEditing(e.target.value)
 
@@ -154,7 +213,7 @@ export default function RecipePage() {
         )
     } else {
         commentsList.push(
-        <div key={commentsCounter + 1} className="flex items-start gap-[5px]">
+        <div key={commentsCounter + 1} className="flex items-start gap-[5px] w-[260px] md:w-[300px] md:ml-3 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] border-2 border-white p-3">
 
             <img
                 src="/placeholder-items/profile.svg"
@@ -164,7 +223,7 @@ export default function RecipePage() {
 
             <div>
 
-            <p className="w-[280px] mb-[10px] text-left break-words"> 
+            <p className="w-[240px] md:w-[280px] mb-[10px] text-left break-words"> 
             {comments[commentsCounter]}</p>
 
             <div className="flex gap-[20px]">
@@ -217,31 +276,62 @@ export default function RecipePage() {
     let favIcon
 
     if (fav === true) {
-        favIcon = "/ui-buttons/likeFavIcons/FavFilled.png"
+        favIcon = "/ui-buttons/likeFavIcons/favFilled.png"
     } else {
-    favIcon = "/ui-buttons/likeFavIcons/Fav.png"
+    favIcon = "/ui-buttons/likeFavIcons/fav.png"
 }
 
     return (
-        <div className="items-center justify-center flex-col bg-[#D9D9D9] dark:bg-[#121212] p-10">
+        <div className="flex flex-col items-center justify-center bg-[#D9D9D9] dark:bg-[#121212] md:p-10">
 
-        <div className="rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full flex-col border-2 border-white">
+        <div className="rounded-xl md:w-full bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full flex-col border-2 border-white">
 
-        <div className="flex items-start gap-[10]">
+        <div className="flex flex-col md:flex-row items-center md:items-start">
 
-        <div className="">
+        <div className="contents md:block">
 
-        <div className="w-[250px] h-[250px] bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] ml-20">
+        <div className="relative order-1 md:order-none w-[250px] h-[250px] bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] ml-0 md:ml-20">
 
+        {isLoggedIn && (
+
+                <div className="absolute top-0 -right-3 flex gap-2 md:hidden">
+
+                    <button
+                        type="button"
+                        className="translate-x-2"
+                        onClick={handleLike}
+                    >
+                        <img
+                            src={heartIcon}
+                            alt="Like Button"
+                            className="w-[50px] h-[50px]"
+                        />
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => setFav(!fav)}
+                    >
+                        <img
+                            src={favIcon}
+                            alt="Favourite Button"
+                            className="w-[50px] h-[50px]"
+                        />
+                    </button>
+
+                </div>
+
+                )}
+               
         <img src="/placeholder-items/pasta.png" alt="Recipe Image" className={imageLayout}/>
 
         </div>
 
-        <h1 className="text-[30px] text-black dark:text-white mt-15 -ml-[80px]">{recipeDetails?.title}</h1>
+        <h1 className="order-2 md:order-none text-[24px] md:text-[30px] text-black dark:text-white mt-12 md:mt-15 ml-0 md:-ml-[80px]">{recipeDetails?.title}</h1>
 
-        <h1 className="text-[30px] text-black dark:text-white mt-5 -ml-[80px]">Comments</h1>
+        <h1 className="order-4 md:order-none text-[24px] md:text-[30px] text-black dark:text-white mt-5 ml-0 md:-ml-[80px]">Comments</h1>
 
-        <div className="w-[300px] ml-20 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] text-center h-full flex-col border-2 border-white">
+        <div className="order-5 md:order-none w-[260px] md:w-[300px] ml-0 md:ml-20 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] text-center h-full flex-col border-2 border-white">
 
         <form onSubmit={(e) => {
             e.preventDefault()
@@ -266,7 +356,7 @@ export default function RecipePage() {
         }}>
 
         <textarea
-            className="w-[230px] h-[30px] resize-none mt-[5px] -ml-[10px]"
+            className="w-[230px] h-[30px] resize-none mt-[5px]"
             placeholder="Write a comment..."
             value={comment}
             onChange={(e) => {setComment(e.target.value)
@@ -280,7 +370,7 @@ export default function RecipePage() {
 
         <button
             type="submit"
-            className="ml-[10px] -translate-y-[10px]"
+            className="ml-[10px] md:-translate-y-[10px]"
         >
             Send
         </button>
@@ -289,39 +379,39 @@ export default function RecipePage() {
 
         </div>
 
-        {commentError && (<p className="ml-[20px] text-sm text-[#FF0000]">Please don't leave the comment blank</p>)}
+        {commentError && (<p className="order-6 md:order-none ml-0 md:ml-[20px] text-sm text-[#FF0000]">Please don't leave the comment blank</p>)}
         
-        <div className="ml-[70px] space-y-[25px] pb-[30px] mt-[15px]">
+        <div className="order-7 md:order-none ml-0 md:ml-[70px] space-y-[25px] pb-[30px] mt-[15px]">
         {commentsList}
         </div>
         
         </div>
 
-        <div className="w-full flex justify-center mt-10 p-5">
+        <div className="order-3 md:order-none w-full flex justify-center mt-10 p-5">
 
-    <div className="flex justify-center items-start gap-20">
+    <div className="flex flex-col md:flex-row justify-center items-center md:items-start gap-10 md:gap-20">
 
         <div className="flex flex-col items-start text-left gap-2">
 
-            <h1 className="text-[40px] text-black dark:text-white">Steps</h1>
+            <h1 className="text-[28px] md:text-[40px] text-black dark:text-white">Steps</h1>
 
             {stepsList}
 
         </div>
 
-        <div className="flex flex-col items-start gap-2">
+        <div className="flex flex-col items-start gap-2 -ml-8 md:ml-0">
 
             <div className="w-full flex justify-between items-center">
 
-                <h2 className="text-[40px] text-black dark:text-white">Ingredients</h2>
+                <h2 className="text-[28px] md:text-[40px] text-black dark:text-white">Ingredients</h2>
 
                 {isLoggedIn && (
 
-                <div className="absolute top-50 right-30">
+                <div className="hidden md:flex md:absolute md:top-50 md:right-30">
 
                     <button
                         type="button"
-                        onClick={() => setLike(!like)}
+                        onClick={handleLike}
                     >
                         <img
                             src={heartIcon}

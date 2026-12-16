@@ -9,6 +9,7 @@ try {
       const recipeId = searchParams.get('id');
       const [rows] = await pool.query(
       `SELECT
+            id,
             title,
             description,
             created_at

@@ -28,10 +28,9 @@ describe('Authentication', () => {
     });
   });
 
-  it('logging in through the form lands on the edit profile page', () => {
+  it('logging in through the form lands on the homepage', () => {
     cy.loginThroughForm();
-    cy.location('pathname', { timeout: 15000 }).should('eq', '/signed-in-only-pages/edit-profile');
-    cy.contains('Edit Profile');
+    cy.location('pathname', { timeout: 15000 }).should('eq', '/');
   });
 
   it('guests see "not logged in" on the edit-profile page', () => {

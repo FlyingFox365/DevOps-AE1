@@ -6,14 +6,46 @@ export default function SignUp() {
     const [email, setEmail] = React.useState("");
     const [password, setPassword] = React.useState("");
     const [error, setError] = React.useState(false);
+    const [dbError, setDbError] = React.useState(false);
     const [username, setUsername] = React.useState("");
     const[invalidUsername, setInvalidUsername]=React.useState(false)
     const[invalidPassword, setInvalidPassword]=React.useState(false)
 
+    async function addUser() {
+            try {
+                const response = await fetch("/api/addUser", {
+                method: "POST",
+                headers: {
+                        "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                        email: email,
+                        username: username,
+                        password: password
+                })
+                });
+    
+                const data = await response.json();
+    
+                if (!response.ok) {
+                    setDbError(data.error);
+                throw new Error(data.error);
+                }
+    
+                await signOut({
+                redirectTo: "/guest-only-pages/signIn-page"
+                });
+    
+            } catch (error) {
+                console.log(error)
+            }
+    }
+
+
     return (
         <div className="flex flex-1 flex-col items-center justify-center bg-[#D9D9D9] dark:bg-[#121212] py-10">
 
-                <div className="w-[550px] rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] text-center">
+                <div className="w-full max-w-[550px] rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] p-2 md:p-[50px] text-center">
                     
                     <div className="mb-12 text-[37px] text-black dark:text-white">
                         Welcome to DishIT
@@ -31,6 +63,19 @@ export default function SignUp() {
 
                     setInvalidPassword(password.trim() !== "" && (password.length < 8 
                         || !/(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).*/.test(password)) );
+
+
+                    if (
+                        email.trim() !== "" &&
+                        password.trim() !== "" &&
+                        username.trim() !== "" &&
+                        !invalidUsername &&
+                        !invalidPassword
+                    ) {
+                        addUser();
+                    }
+
+                    
 
                 }}>
 
@@ -79,6 +124,7 @@ export default function SignUp() {
                         />
                         {!password.trim() && error && <p className="text-sm text-[#FF0000]">Password is required</p>}
                         {invalidPassword && <p className="text-sm text-[#FF0000]">Minimum 8 characters needed, with one lowercase, uppercase and special character</p>}
+                        {dbError && <p className="text-sm text-[#FF0000]">{dbError}</p>}
 
                     </div>
 

@@ -24,13 +24,13 @@ export default function SignIn() {
             return;
         }
 
-        window.location.href = "/signed-in-only-pages/edit-profile";
+        window.location.href = "/";
     }
 
     return (
         <div className="flex min-h-screen flex-col items-center justify-center bg-[#D9D9D9] dark:bg-[#121212] py-10">
 
-                <div className="w-[550px] rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] text-center">
+                <div className="w-full max-w-[550px] rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] p-2 md:p-[50px] text-center">
                     
                     <div className="mb-12 text-[37px] text-black dark:text-white">
                         Welcome back to DishIT
@@ -57,7 +57,9 @@ export default function SignIn() {
 
                         <input
                             type="email"
-                            onChange={(e) => setEmail(e.target.value)}
+                            onChange={(e) => { setEmail(e.target.value);
+                            setError(false);
+                            }}
                             className="w-full rounded-md border border-[#ccc] bg-[#F2F2F2] p-[8px] text-black dark:text-white dark:bg-[#7E7AE6]"
                         />
                         {!email.trim() && error && <p className="text-[#FF0000]">Email address is required</p>} 
@@ -73,9 +75,14 @@ export default function SignIn() {
                         <input
                             type="password"
                             className="w-full rounded-md border border-[#ccc] bg-[#F2F2F2] dark:bg-[#7E7AE6] p-[8px] text-black dark:text-white"
-                            onChange={(e) => setPassword(e.target.value)}
+                            onChange={(e) => { setPassword(e.target.value);
+                            setError(false);
+                            }}
                         />
                         {!password.trim() && error && <p className=" text-[#FF0000]">Password is required</p>}
+
+                        {error && email.trim() && password.trim() && (<p className="text-[#FF0000]">Invalid email or password. Please check your details and try again.</p>)}
+                    
                     </div>
 
                     <button
