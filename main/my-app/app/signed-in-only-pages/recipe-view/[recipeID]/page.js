@@ -44,11 +44,17 @@ export default function RecipePage() {
 
     async function checkLikeAndFavourite() {
         try {
-            const response = await fetch(`/api/checkLike?email=${encodeURIComponent(session.user.email)}&recipeId=${recipeID}`);
+            const likeResponse = await fetch(`/api/checkLike?email=${encodeURIComponent(session.user.email)}&recipeId=${recipeID}`);
 
-            const data = await response.json();
+            const likeData = await likeResponse.json();
 
-            setLike(data.liked);
+            setLike(likeData.liked);
+
+            const favouriteResponse = await fetch(`/api/checkFavourite?email=${encodeURIComponent(session.user.email)}&recipeId=${recipeID}`);
+
+            const favouriteData = await favouriteResponse.json();
+
+            setFav(favouriteData.favourited);
         } catch(err) {
             console.error(err)
         }
@@ -112,6 +118,42 @@ export default function RecipePage() {
                 }
 
                 setLike(false);
+            }
+        } catch (err) {
+            console.error(err)
+        }
+    }
+
+    async function handleFavourite() {
+        if (!session?.user?.email) return;
+
+        try {
+            if (!fav) {
+                const response =  await fetch(
+                    `/api/addFavourites?email=${encodeURIComponent(session.user.email)}&recipeId=${recipeID}`,
+                    {
+                        method: "POST"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to add favourite")
+                }
+
+                setFav(true);
+            } else {
+                const response =  await fetch(
+                    `/api/addFavourites?email=${encodeURIComponent(session.user.email)}&recipeId=${recipeID}`,
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to remove favourite")
+                }
+
+                setFav(false);
             }
         } catch (err) {
             console.error(err)
@@ -310,7 +352,7 @@ export default function RecipePage() {
 
                     <button
                         type="button"
-                        onClick={() => setFav(!fav)}
+                        onClick={handleFavourite}
                     >
                         <img
                             src={favIcon}
@@ -422,7 +464,7 @@ export default function RecipePage() {
 
                     <button
                         type="button"
-                        onClick={() => setFav(!fav)}
+                        onClick={() => setFav(handleFavourite)}
                     >
                         <img
                             src={favIcon}
