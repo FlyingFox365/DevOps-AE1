@@ -1,10 +1,8 @@
 # Testing
 
-Last updated: 11 December 2026
+Last updated: 16 December 2026
 
-This document explains what is tested in DishIT, why, how to run each kind of test, the results so far, the bugs the tests found, and the known gaps.
-
-Items marked **TODO** are things still to be filled in once the test run has been done (a screenshot, a date, or a result).
+**This document explains what is tested in DishIT.**
 
 ## 1. Test types
 
@@ -16,9 +14,15 @@ Items marked **TODO** are things still to be filled in once the test run has bee
 | Integration        | Cypress (`cy.request`)    | The real server and the real MySQL database, with the seed data                                                        | `main/my-app/cypress/e2e/api.cy.js`                |
 | Acceptance         | Cypress (browser)           | User journeys: browsing, searching, logging in, viewing a recipe, settings, profile                                    | `main/my-app/cypress/e2e/*.cy.js`                  |
 | Linting            | ESLint                      | Code quality rules, run in CI                                                                                          | `npm run lint`                                     |
-| Coverage           | Jest `--coverage`         | Which lines of the code the unit tests run                                                                             | `main/my-app/coverage/` (generated)                |
+| Coverage           | Jest `--coverage`         | Which lines of the code the unit tests run                                                                             | `main/my-app/coverage/`                            |
 
-Why these types: unit tests are fast and need no database, so they run on every commit. The integration and acceptance tests prove the pieces work together against a real database, which the mocked unit tests cannot. The route-integrity test catches broken links after folders are renamed or moved.
+Why these types: 
+
+Unit tests are fast and need no database, so they run on every commit.
+
+The integration and acceptance tests prove the pieces work together against a real database, which the mocked unit tests cannot.
+
+The route-integrity test catches broken links after folders are renamed or moved.
 
 ## 2. How to run
 
@@ -70,9 +74,9 @@ npm run lint
 1. **lint-and-unit**: installs dependencies, runs ESLint, runs the unit tests with coverage and uploads the coverage report as an artifact.
 2. **e2e**: starts a MySQL 8 container, loads `db/init/*.sql`, builds and starts the app, then runs Cypress.
 
-CI status: **TODO** (add the date and a screenshot of the green run).
+CI screenshot of the green run.
 
-![GitHub Actions run](ci-green-run.png)
+![Testing-success](testing_images\TESTING\Testing-success.png)
 
 ## 4. Results
 
@@ -80,7 +84,7 @@ CI status: **TODO** (add the date and a screenshot of the green run).
 
 - 14 test suites, 56 tests, all passing.
 
-![Verbose test list](tests-verbose.png)
+![Verbose test list](testing_images\TESTING\tests-verbose.png)
 
 ### Coverage (run 11 December 2026)
 
@@ -88,7 +92,7 @@ CI status: **TODO** (add the date and a screenshot of the green run).
 | ---------- | -------- | --------- | ------ |
 | 16.95%     | 20.83%   | 14.2%     | 17.44% |
 
-![Coverage report](coverage-report.jpg)
+![Coverage report](testing_images\TESTING\coverage-report.jpg)
 
 What the numbers mean:
 
@@ -99,7 +103,7 @@ What the numbers mean:
 
 ### Cypress integration and acceptance tests
 
-![1796964607141](image/TESTING/1796964607141.png)
+![1796964607141](testing_images/TESTING/int&accept.png)
 
 ## 5. Bugs and security problems found
 
@@ -116,29 +120,18 @@ What the numbers mean:
 
 ## 6. Known gaps
 
-- Overall unit-test coverage is low (about 17%). The largest untested areas are listed in section 4.
-- The Cypress tests were written but have not yet been verified in CI (see section 3).
-- Several screens do not save anything yet (sign-up, password reset, recipe upload, recipe edit), so they can only be tested for validation behaviour.
-- Comments, likes and favourites on the recipe page live in the browser only, so they cannot be tested end to end.
+- The Unit-test coverage is low (about 17%)
 - No automated accessibility, performance or load tests.
-- The tests use the seed data in `db/init/02_test_data.sql` (for example `user1@example.com` / `pass123` and the Pasta recipe). If the seed data changes, the Cypress tests must be updated.
+- The tests use the seed data in `db/init/02_test_data.sql` (for example `user1@example.com`  and the Pasta recipe).
+  - If the seed data changes, the Cypress tests **must be** **updated**.
 
 ## 7. Manual test cases
 
-For behaviour that is not automated yet. Fill in the Result column when you run them.
-
-| ID | Steps                                                      | Expected                                                | Result |
-| -- | ---------------------------------------------------------- | ------------------------------------------------------- | ------ |
-| M1 | Open the home page and sort by A-Z, Z-A, Newest and Oldest | The list reorders each time                             | TODO   |
-| M2 | Log in with a wrong password                               | Error shown, stays on the sign-in page                  | TODO   |
-| M3 | Log in as `user1@example.com` / `pass123`              | Lands on the Edit Profile page                          | TODO   |
-| M4 | On Edit Profile, change the display name and save          | You are signed out; logging in again shows the new name | TODO   |
-| M5 | Use the dark-mode button, then reload                      | The theme is remembered                                 | TODO   |
-| M6 | Settings: change the UI scale and Reduce Motion            | The page updates and the setting is kept after reload   | TODO   |
-| M7 | Open a recipe and send an empty comment                    | "Please don't leave the comment blank" appears          | TODO   |
-| M8 | Search for a recipe name in lower case                     | Matching recipes are shown                              | TODO   |
+For behaviour that is not automated yet.
 
 ## 8. Test data
 
-- Database schema and seed data are in `db/init/`. The seed users are `user1@example.com` (pass123), `user2@example.com` (pass456) and an admin, `randomuser123@gmail.com` (pass789). These are test accounts with fake data only.
+- Database schema and seed data are in `db/init/`.
+   The seed users are `user1@example.com`, `user2@example.com`and an admin, `randomuser123@gmail.com`. 
+   These are test accounts with fake data only.
 - Real secrets (`AUTH_SECRET`, database passwords) are never committed. CI uses throwaway values.
