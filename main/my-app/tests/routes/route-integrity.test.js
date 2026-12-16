@@ -1,10 +1,5 @@
 /** @jest-environment node */
-//
-// Static checks that need no browser and no database:
-//  1. every internal link / router.push / redirect in the app points at a page that exists
-//  2. every fetch('/api/...') in the app points at an API route that exists
-// Catches broken links after folders are renamed or moved.
-//
+
 import fs from 'node:fs';
 import path from 'node:path';
 
