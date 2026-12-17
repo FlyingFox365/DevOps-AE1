@@ -33,7 +33,7 @@ export default function EditRecipe() {
       setPageError("");
 
       try {
-        const response =  await fetch(`/api/getRecipeById?${recipeID}`);
+        const response =  await fetch(`/api/getRecipeById?recipeId=${recipeID}`);
 
         const data = await response.json();
 
