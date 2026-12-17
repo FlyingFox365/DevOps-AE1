@@ -275,7 +275,7 @@ export default function RecipePage() {
 
                 <button
                     type="button"
-                    className="bg-[#E65021] p-3 text-white hover:bg-[#BF360C] w-fit px-2 py-1 absolute right-0 bottom-0"
+                    className="flex items-center gap-1 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
                     >
                     Delete
                 </button>
@@ -366,12 +366,17 @@ export default function RecipePage() {
                 return;
             }
 
+            if (comment.length > 30) {
+                setCommentError(true);
+                return;
+            }
+
             handleAddComment();
         }}>
 
         <textarea
             className="w-[230px] h-[30px] resize-none mt-[5px]"
-            placeholder="Write a comment..."
+            placeholder="Write a comment...(30 Character Maximum)"
             value={comment}
             onChange={(e) => {setComment(e.target.value)
 
