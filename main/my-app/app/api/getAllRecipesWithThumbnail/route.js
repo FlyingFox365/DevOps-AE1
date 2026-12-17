@@ -37,6 +37,7 @@ export async function GET(request) {
             AND is_thumbnail = 1
         LEFT JOIN likes
             ON recipes.id=likes.recipe_id
+        WHERE recipes.is_hidden = 0
         GROUP BY
             recipes.id,
             photo_id,
