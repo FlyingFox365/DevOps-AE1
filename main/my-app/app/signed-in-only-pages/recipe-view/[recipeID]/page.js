@@ -95,7 +95,7 @@ export default function RecipePage() {
                 throw new Error(data.error);
                 }
 
-                setDBComments(data.Comments);
+                setDBComments(data);
         } catch (error) {
                 console.error("Failed to retrieve comments:", error);
         } finally {
@@ -197,15 +197,11 @@ export default function RecipePage() {
         </div>
     ));
 
-    let commentsCounter = 0
-    const commentsList = []
-
-    while (commentsCounter < dBcomments.length) {
-        const commentIndex = commentsCounter
-        if (currentSelectedComment === commentsCounter){
-            commentsList.push(
-            <div key={commentsCounter} className="flex items-start gap-[5px]">
-
+    const commentsList = dBcomments.map((comment, index) => (
+        <div
+            key={comment.id || index}
+            className="flex items-start gap-[5px] w-[260px] md:w-[300px] md:ml-3 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] border-2 border-white p-3"
+        >
             <img
                 src="/placeholder-items/profile.svg"
                 alt="Guest Profile Icon"
@@ -213,121 +209,16 @@ export default function RecipePage() {
             />
 
             <div>
+                <p className="w-[240px] md:w-[280px] mb-[10px] text-left break-words">
+                    {comment.body}
+                </p>
 
-            <textarea
-                className="w-[220px] md:w-[280px] h-[30px] resize-none"
-                value={currentlyEditing}
-                onChange={(e) => {setCurrentlyEditing(e.target.value)
-
-                if (e.target.value.trim() !== "") {
-                    setEditedCommentError(false)
-                }
-            }}
-            />
-
-            <div className="flex gap-[20px]">
-
-            <button
-                type="button"
-                onClick={() => {
-                setEditedCommentError(false)
-
-                if (currentlyEditing.trim() === "") {
-                    setEditedCommentError(true)
-                    return
-                }
-                
-                let editedCommentCounter = 0
-                const editedCommentsList = []
-
-                while (editedCommentCounter < comments.length) {
-                    if (editedCommentCounter === currentSelectedComment) {
-                            editedCommentsList.push(currentlyEditing)
-                        } else {
-                            editedCommentsList.push(comments[editedCommentCounter])
-                        }
-                        editedCommentCounter++
-                    }
-
-                    setComments(editedCommentsList)
-                    setCurrentSelectedComment("")
-                }}
-            >
-                Save
-            </button>
-
-            <button
-                type="button"
-                onClick={() => {
-                setCurrentSelectedComment("")
-                setCurrentlyEditing("")
-                setEditedCommentError(false)
-            }}
-        >
-            Cancel
-        </button>
-
+                <p className="text-sm text-white text-left">
+                    {comment.username}
+                </p>
             </div>
-
-            {editedCommentError && (<p className="text-sm text-[#FF0000] -ml-[50px]">Please enter a comment before saving</p>)}
-
-            </div>
-
-            </div>
-        )
-    } else {
-        commentsList.push(
-        <div key={commentsCounter + 1} className="flex items-start gap-[5px] w-[260px] md:w-[300px] md:ml-3 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] border-2 border-white p-3">
-
-            <img
-                src="/placeholder-items/profile.svg"
-                alt="Guest Profile Icon"
-                className="w-[30px] h-[30px]"
-            />
-
-            <div>
-
-            <p className="w-[240px] md:w-[280px] mb-[10px] text-left break-words"> 
-            {comments[commentsCounter]}</p>
-
-            <div className="flex gap-[20px]">
-
-            <button
-                type="button"
-                onClick={() => {
-                setCurrentSelectedComment(commentIndex)
-                setCurrentlyEditing(comments[commentIndex])
-            }}
-            >
-                Edit
-            </button>
-
-            <button
-                type="button"
-                className="translate-x-[10px]"
-                onClick={() => {
-                let removeCounter = 0
-                const remainingComments = []
-
-                while (removeCounter < comments.length) {
-                    if (removeCounter !== commentIndex) {
-                        remainingComments.push(comments[removeCounter])
-                    }
-                    removeCounter++
-                }
-                setComments(remainingComments)
-            }}
-        >
-            Remove
-        </button>
         </div>
-        </div>
-
-        </div>
-        )
-    }
-        commentsCounter++
-    }
+    ));
 
     let heartIcon
 
