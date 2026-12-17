@@ -406,23 +406,40 @@ export default function EditRecipe() {
     );
   }
 
+  async function updatePrivacy() {
+      try {
+            const response = await fetch(
+              `/api/updateRecipePrivacy?recipeId=${recipes[currentSelectedRecipe].id}`,
+              {
+                  method: "POST",
+                  headers: {
+                      "Content-Type": "application/json"
+                  },
+                  body: JSON.stringify({
+                      is_public: recipes[currentSelectedRecipe].privacy === "Public" ? 1 : 0,
+                      is_hidden: recipes[currentSelectedRecipe].privacy === "Private" ? 1 : 0
+                  })
+              }
+          );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+            throw new Error(data.error);
+            }
+      } catch (error) {
+            console.log(error)
+      }
+}
+
   return (
     <div className="bg-[#D9D9D9] dark:bg-[#121212] text-black dark:text-white overflow-x-hidden">
 
-      <div className="hidden md:flex md:absolute md:top-50 md:right-30">
-                    <button
-                        type="button"
-                        onClick={() => setPrivateRecipe(!privateRecipe)}
-                    >
-                        <p>Recipe is {privateRecipe ? 'Private' : 'Public'}</p>
-                    </button>
-
-
-      </div>
+      
       <div className="flex justify-between items-center px-5 md:px-0">
         <h1 className="text-[28px] md:text-[40px] text-black dark:text-white md:ml-[80px]">Edit Recipe</h1>
 
-        <button
+        {<button
           type="button"
           className="text-[28px] md:text-[40px] text-black dark:text-white md:mr-[80px]"
           onClick={() => {
@@ -452,11 +469,12 @@ export default function EditRecipe() {
               }
               privacyCounter++;
             }
+            updatePrivacy();
             setRecipes(changedPrivacyRecipesList);
           }}
         >
-          {recipes[currentSelectedRecipe].privacy}
-        </button>
+          Recipe is {recipes[currentSelectedRecipe].privacy}
+        </button> }
       </div>
 
       <div className="flex flex-col md:flex-row items-center md:items-start md:gap-[200px]">
