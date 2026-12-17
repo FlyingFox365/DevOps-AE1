@@ -2,14 +2,11 @@
 
 ## Team Members:
 
-- Benjamin Haigh-Shipp \
-[Ben's Github](https://github.com/Fimy32)
-- Hamzah Hussain \
-[Hamzah's Github](https://github.com/Hamzah572742)
-- Tristal Hall \
-[Tristan's Github](https://github.com/flyingfox365)
-- Andreas Nilsen \
-[Andreas' Github](https://github.com/AndreasOverasNilsen)
+- Benjamin Haigh-Shipp [Ben&#39;s Github](https://github.com/Fimy32)
+- Hamzah Hussain [Hamzah&#39;s Github](https://github.com/Hamzah572742)
+- Tristal Hall [Tristan&#39;s Github](https://github.com/flyingfox365)
+- Andreas Nilsen 
+  [Andreas&#39; Github](https://github.com/AndreasOverasNilsen)
 
 ## Repository Link:
 
@@ -19,7 +16,7 @@
 
 ### Front End
 
--  [Tailwindcss](https://tailwindcss.com/)
+- [Tailwindcss](https://tailwindcss.com/)
 
 ### Back End
 
@@ -35,7 +32,7 @@
 
 # Introduction
 
-COM619 required a development team to design, create and deploy a recipe manager web application. The module focuses on DevOps, specifically emphasising the workflow and methodologies used by the team to create a collaborative project that satisfies the brief. 
+COM619 required a development team to design, create and deploy a recipe manager web application. The module focuses on DevOps, specifically emphasising the workflow and methodologies used by the team to create a collaborative project that satisfies the brief.
 
 # Discussion of the application
 
@@ -46,16 +43,20 @@ COM619 required a development team to design, create and deploy a recipe manager
 - Due to NextJS routing, a user can navigate webpages through the custom GUI. For example, clicking the DishIT! Logo, regardless of site state, returns the user to the homepage
 
 ### Mobile Resposivness, Accomendating Window Sizes & Accessibility
+
 [TODO FIX THE TYPOS]
 
-Software is used by everyone, anyone can own a phone or a computer and browse the internet, so it is important modern software caters towards all kinds of people. This project has attempted to do that through several means. First mobile....TALK ABOUT MOBILE RESPONSIVNESS
+Software is used by everyone, anyone can own a phone or a computer and browse the internet, so it is important modern software caters towards all kinds of people. This project has attempted to do that through several means. 
 
-SCREENSHOT HERE
+First, mobile responsiveness was considered, making sure that users, no matter what device they use, are able to view the site consistently across different devices.
+
+
+![1797543341945](image/Documentation/1797543341945.png)
 _Figure X: a screenshot of the site on a mobile device_
 
-Another way this project focuses on...TALK ABOUT IT SNAPPING TO WINDOW SIZES. The site also has two alternating themes (Light and Dark mode) that the user can flip regardless of the page they are on to further fit their needs.
+Another way this project focuses on catering to users needs is by adapting to different window sizes, enabling the website to adjust to the user's screen space, helping to ensure a consistent experience and provide greater accessibility. The site also has two alternating themes (Light and Dark mode) that the user can flip regardless of the page they are on to further fit their needs.
 
-Finally general accessibility - highlighting how the site helps users with disabilities. For users who struggle with sight, all images have appropriate alt text. Concequently, screen readers can use this alt text to inform blind users what is being displayed. In addition, there is a setting to increase the UI scale, helping users who may have difficulty reading smaller fonts.
+Finally, general accessibility was also considered, highlighting how the site helps users with disabilities. For users who struggle with sight, all images have appropriate alt text. Consequently, screen readers can use this alt text to inform blind users what is being displayed. In addition, there is a setting to increase the UI scale, helping users who may have difficulty reading smaller text.
 
 MENTION ANYTHING EXTRA THAT WOULDN'T BE DISCUSSED IN THE REPORT OTHERWISE THAT YOU WOULD LIKE TO HIGHLIGHT
 
@@ -71,25 +72,8 @@ One of the key features that was in the initial plan was logging through 3rd par
 
 One of the most common web attacks [CITATION NEEDED] is SQL injection. To prevent this, the development team created an API to communicate with their database. This API used several routes (named in plain text as to not give away any information about the database) to ensure a user could not run queries through the browser. In these route files, parameterised queries were utilised. This tool helps validate query inputs, to prevent a user injecting SQL statements raw.
 
-
-```const [recipeResults] = await connection.query(`
-            UPDATE recipes
-            SET title = ?,
-                description = ?,
-                is_public = ?,
-                is_hidden = ?,
-                updated_at = ?
-            WHERE id = ?
-        `, [
-            title,
-            description,
-            is_public,
-            is_hidden,
-            now,
-            recipeId
-        ]);
-        ```
-_Code Snippet X: In the editRecipe route, a parameterised query (As represented by the '?' characters) helps prevent SQL injection_ 
+``const [recipeResults] = await connection.query(`             UPDATE recipes             SET title = ?,                 description = ?,                 is_public = ?,                 is_hidden = ?,                 updated_at = ?             WHERE id = ?         `, [             title,             description,             is_public,             is_hidden,             now,             recipeId         ]);         ``
+_Code Snippet X: In the editRecipe route, a parameterised query (As represented by the '?' characters) helps prevent SQL injection_
 
 ### Passwords, Hashing and Encrypting private data
 
@@ -103,17 +87,16 @@ Once the project commenced, the development team was assembled, and the brief wa
 
 ![alt text](initialFigmaConcept.png)
 
-_Figure X: The initial mockup plan cross referenced throughout the project to design the front end. This was completed on software called Figma_ 
+_Figure X: The initial mockup plan cross referenced throughout the project to design the front end. This was completed on software called Figma_
 
 FINAL WIREFRAMES HERE WITH CAPTION
 
 To ensure the work could be completed within the project timeline, the team arranged an initial sprint after the first session. This time was used to conceptualise the project itself, as well as divide up tasks between team members.
 
 TRELLO PICTURE HERE
-_Figure X: The initial Trello (A Kamban Software) showing which tasks were assigned to who_  
+_Figure X: The initial Trello (A Kamban Software) showing which tasks were assigned to who_
 
 As seen above in Figure X, Trello was a useful tool for assigning tasks. Since an agile methodology was adapted, Trello was referenced weekly in the developers scrum meeting, to review which tasks had been completed, and which tasks could be completed by the following week. This lent itself to a very adaptable workflow as the developers could slow down or speed up completing Trello tasks relative to their difficulty. However, to ensure the project would be completed on time there were three major sprints that took place Roughly 33% and 66% of the way through the project. These had - at the time - managable goals for the team to meet. Despite this, the goalposts were not met. This will be reviewed below in more detail.
-
 
 ## Weeks 1-5
 
@@ -121,9 +104,9 @@ NOTE NEED CODE SNIPPETS HERE FROM FIRST FEW WEEKS, LABEL THEM AS "Code Snippet x
 
 For the first half of the weeks, most the developers followed the plan and finished tasks efficiently. This meant that the Kamban was often being updated, with developers self-assigning extra tasks when they completed the previous ones. On the other hand, development on the back end of the site was stagnant. This is because the developer had to wait for full front end and database integration. Subconcequently, this caused issues in later week which will be discussed in the "Weeks 5-10" section.
 
-One of the first proccesses that took place in the coding was development of the Header, Footer and sidebars. This is due to the fact these would persist on every page, so acted as a framing mechanism for the layout and color pallete for the rest of the website. Fortunatley, this was straightforward as the position of the Header and Footer - in addition to the elements nested within them such as the DishIT Icon and Profile icon - were laid out on the figma, so the design was copied over from there. 
+One of the first proccesses that took place in the coding was development of the Header, Footer and sidebars. This is due to the fact these would persist on every page, so acted as a framing mechanism for the layout and color pallete for the rest of the website. Fortunatley, this was straightforward as the position of the Header and Footer - in addition to the elements nested within them such as the DishIT Icon and Profile icon - were laid out on the figma, so the design was copied over from there.
 
-```<body className="min-h-full flex flex-col">
+```<body
         <Providers>
             <ThemeProvider>
               <AccessibilityProvider>
@@ -141,10 +124,8 @@ One of the first proccesses that took place in the coding was development of the
         </Providers>
       </body>
 ```
+
 _Code Snippet X: The layout for each page. As can be seen, every webpage (observed here as "{children}") is wrapped in a ThemeProvider for toggling Light/Dark mode, as well as possessing a Header above the page, and a Footer below._
-
-
-
 
 ### Sprint 1
 
@@ -162,7 +143,7 @@ Continuing on from the first sprint, this sprint took place on Week7 of the proj
 
 The third and final sprint occured on Week 9. Generally, this was geared towards more of a "cleanup" sprint oreintated towards identifying what still needed to be completed. This involved redistributing the tasks meaning some developers worked on parts of the tech stack they were not familiar with. For example, the Database developer worked on implementing testing. Overall, this helped to ensure all of the projects tasks would be completed on time.
 
-Despite most engineers working against the clock, for the second time this project the back end engineer failed to keep up with the workload. Causatively,  
+Despite most engineers working against the clock, for the second time this project the back end engineer failed to keep up with the workload. Causatively,
 
 ## Deployment and continuous integration
 
@@ -184,7 +165,6 @@ Another way the site was tested was through load testing. Since the software is 
 _Figure X: An example of a load test. This was done through a site called "Loadster". Despite the limitations of a free Render deploy, pages were still loading in less than 10 seconds, with no crashes or errors. This reflects how strongly the site is programmed_
 
 # Reflection
-
 
 ## What could be changed or improved if the same product was attempted again?
 
