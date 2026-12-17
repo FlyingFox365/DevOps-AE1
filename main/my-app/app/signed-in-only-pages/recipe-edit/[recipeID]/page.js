@@ -1,47 +1,19 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { useParams } from "next/navigation";
 
 export default function EditRecipe() {
   const params = useParams();
   const recipeID = params.recipeID;
-  const [recipes, setRecipes] = React.useState([
-    {
-      name: "Pasta",
-      image: "/placeholder-items/pasta.png",
-      privacy: "Public",
-      steps: [
-        "Cook The Pasta",
-        "Add The Sauce",
-        "Add Seasoning",
-        "Stir Thoroughly",
-        "Enjoy!",
-      ],
-      ingredients: [
-        "4 Onions",
-        "500g Pasta",
-        "3 Tomatoes",
-        "200ml Water",
-        "Salt",
-      ],
-    },
-
-    {
-      name: "Pizza",
-      image: "/placeholder-items/pizza.png",
-      privacy: "Public",
-      steps: [
-        "Make The Dough",
-        "Spread The Sauce",
-        "Sprinkle The Cheese",
-        "Add Your Toppings",
-        "Cook The Pizza",
-      ],
-      ingredients: ["Pizza Dough", "Tomato Sauce", "Cheese", "Toppings"],
-    },
-  ]);
-
+  const [recipes, setRecipes] = React.useState([]);
+  const [loading, setLoading] = React.useState(true);
+  const [pageError, setPageError] = React.useState("");
+  const [saving, setSaving] = useState(false);
+  const [deleteing, setDeleting] = useState(false);
+  const [saveError, setSaveError] = useState("");
+  const [imageFile, setImageFile] = React.useState(null);
+  const [imagePreview, setImagePreview] = React.useState(null);
   const [currentSelectedRecipe, setCurrentSelectedRecipe] = React.useState(0);
   const [currentlyEditingRecipe, setCurrentlyEditingRecipe] =
     React.useState("");
@@ -53,6 +25,170 @@ export default function EditRecipe() {
   const [privateRecipe, setPrivateRecipe] = React.useState(false);
   React.useState(false);
 
+  React.useEffect(() => {
+    if (!recipeID) return;
+
+    async function loadRecipe() {
+      setLoading(true);
+      setPageError("");
+
+      try {
+        const response =  await fetch(`/api/getRecipeById?${recipeID}`);
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error)
+        }
+
+        const recipe = data.recipe ?? data;
+
+        const formattedRecipe = {
+          id: recipe.id,
+          name: recipe.title,
+          description: recipe.description ?? "",
+          image: recipe.image ?? "/public/dish-icons/light-dish-icon.png",
+          privacy: recipe.is_public ? "Public" : "Private",
+          steps: recipe.steps.map(step => 
+            typeof step === "string" ? step : step.instruction
+          ),
+          ingredients: recipe.ingredients.map( ingredient => 
+            Array.isArray(ingredient) ? `${ingredient[0]}, ${ingredient[1]}` : `${ingredient.name}, ${ingredient.quantity}`
+          )
+        }
+
+        setRecipes([formattedRecipe]);
+        setCurrentSelectedRecipe(0);
+        setCurrentlyEditingRecipe("");
+      } catch (error) {
+        console.error("Loading recipe:", error);
+        setPageError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadRecipe()
+  }, [recipeID])
+
+  async function upadteRecipe() {
+    if (!currentlyEditingRecipe) return;
+
+    setSaveError("");
+    setEditedRecipeError(false);
+    setEditedStepsError(false);
+    setEditedIngredientsError(false);
+
+    const invalidName = currentlyEditingRecipe.name.trim() === "";
+
+    const invalidSteps = currentlyEditingRecipe.steps.some(step => step.trim() === "" );
+
+    const invalidIngredients = currentlyEditingRecipe.ingredients.some(ingredient => 
+      ingredient.trim() === ""
+    );
+
+    setEditedRecipeError(invalidName);
+    setEditedStepsError(invalidSteps);
+    setEditedIngredientsError(invalidIngredients);
+
+    if (invalidName || invalidSteps || invalidIngredients) {
+      return;
+    }
+
+    const formattedIngredients = currentlyEditingRecipe.ingredients.map(ingredient => {
+      const [name, ...quantity] = ingredient.split(",");
+
+      return [
+        name.trim(),
+        quantity.join(",").trim()
+      ];
+    });
+
+    if (formattedIngredients.some(
+      ingredient => !ingredient[0] || !ingredient[1]
+    )) {
+      setSaveError("Enter ingredients as: name, quantity");
+      return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("title", currentlyEditingRecipe.name);
+    formData.append("description", currentlyEditingRecipe.description ?? "");
+    formData.append("is_public", String(currentlyEditingRecipe.privacy === "Public"));
+    formData.append("is_hidden", String(currentlyEditingRecipe.privacy === "Private"));
+    formData.append("ingredients", JSON.stringify(formattedIngredients));
+    formData.append("steps", JSON.stringify(currentlyEditingRecipe.steps));
+    if (imageFile) {
+      formData.append("photos", imageFile);
+    }
+
+    setSaving(true);
+
+    try {
+        const response = await fetch(
+            `/api/editRecipe?recipeId=${recipes[currentSelectedRecipe].id}`,
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error);
+        }
+
+        const updatedRecipe = {
+            ...currentlyEditingRecipe,
+            image: imagePreview ||
+                recipes[currentSelectedRecipe].image
+        };
+
+        setRecipes(previous =>
+            previous.map((recipe, index) =>
+                index === currentSelectedRecipe
+                    ? updatedRecipe
+                    : recipe
+            )
+        );
+
+        setCurrentlyEditingRecipe("");
+        setImageFile(null);
+        setImagePreview(null);
+
+        console.log("Recipe updated:", data.recipeId);
+
+    } catch (error) {
+        console.error("Recipe update error:", error);
+        setSaveError(error.message);
+
+    } finally {
+        setSaving(false);
+    }
+  }
+
+  function selectNewImage(event) {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type) || file.size === 0 || file.size > 5 * 1024 * 1024) {
+        setSaveError("Select a JPG, PNG or WebP image under 5 MB.");
+        return;
+    }
+
+    setImageFile(file);
+    setImagePreview(URL.createObjectURL(file));
+    setSaveError("");
+}
 
     let publicorPrivate
 
@@ -275,62 +411,9 @@ export default function EditRecipe() {
         <button
           type="button"
           className="text-[30px] text-black dark:text-white"
-          onClick={() => {
-            setEditedRecipeError(false);
-            setEditedStepsError(false);
-            setEditedIngredientsError(false);
-
-            if (currentlyEditingRecipe.name.trim() === "") {
-              setEditedRecipeError(true);
-              return;
-            }
-
-            let editedStepsCounter = 0;
-
-            while (editedStepsCounter < currentlyEditingRecipe.steps.length) {
-              if (
-                currentlyEditingRecipe.steps[editedStepsCounter].trim() === ""
-              ) {
-                setEditedStepsError(true);
-                return;
-              }
-              editedStepsCounter++;
-            }
-
-            let editedIngredientsCounter = 0;
-
-            while (
-              editedIngredientsCounter <
-              currentlyEditingRecipe.ingredients.length
-            ) {
-              if (
-                currentlyEditingRecipe.ingredients[
-                  editedIngredientsCounter
-                ].trim() === ""
-              ) {
-                setEditedIngredientsError(true);
-                return;
-              }
-
-              editedIngredientsCounter++;
-            }
-
-            let editedRecipeCounter = 0;
-            const editedRecipesList = [];
-
-            while (editedRecipeCounter < recipes.length) {
-              if (editedRecipeCounter === currentSelectedRecipe) {
-                editedRecipesList.push(currentlyEditingRecipe);
-              } else {
-                editedRecipesList.push(recipes[editedRecipeCounter]);
-              }
-              editedRecipeCounter++;
-            }
-            setRecipes(editedRecipesList);
-            setCurrentlyEditingRecipe("");
-          }}
+          onClick={{upadteRecipe}}
         >
-          Save
+          {saving ? "Saving...": "Save"}
         </button>
 
         <button
@@ -401,6 +484,11 @@ export default function EditRecipe() {
           >
             Delete
           </button>
+          {saveError && (
+            <p className="text-red-500 mt-3">
+                {saveError}
+            </p>
+          )}
         </div>
       </div>
     );
@@ -467,12 +555,19 @@ export default function EditRecipe() {
         <div>
           <div className="w-[250px] h-[250px] bg-[#CCCCFF] dark:bg-[#37305C] p-[50px] md:ml-20 mt-5">
             <img
-              src={recipes[currentSelectedRecipe].image}
+              src={imagePreview ||recipes[currentSelectedRecipe].image}
               alt="Recipe Image"
               className={imageLayout}
             />
           </div>
-          {recipeName}
+          {currentlyEditingRecipe !== "" && (
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={selectNewImage}
+              className="mt-3 md:ml-20"
+            />
+          )}
         </div>
 
         <div className="w-full md:w-[600px] min-h-[450px] p-5 md:p-[50px]">
