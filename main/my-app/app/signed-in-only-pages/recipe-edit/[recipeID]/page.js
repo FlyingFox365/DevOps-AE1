@@ -85,7 +85,7 @@ export default function EditRecipe() {
       stepsList.push(
         <textarea
           key={stepsCounter + 1}
-          className="w-[250px] resize-none bg-white text-black h-[30px] break-words"
+          className="w-[220px] md:w-[250px] resize-none bg-white text-black h-[30px] break-words"
           value={currentlyEditingRecipe.steps[stepIndex]}
           onChange={(e) => {
             let editedStepsCounter = 0;
@@ -151,7 +151,7 @@ export default function EditRecipe() {
       ingredientsList.push(
         <textarea
           key={ingredientsCounter + 1}
-          className="w-[250px] h-[30px] bg-white text-black resize-none overflow-y-auto"
+          className="w-[220px] md:w-[250px] h-[30px] bg-white text-black resize-none overflow-y-auto"
           value={currentlyEditingRecipe.ingredients[ingredientIndex]}
           onChange={(e) => {
             let editedIngredientsCounter = 0;
@@ -335,7 +335,7 @@ export default function EditRecipe() {
 
         <button
           type="button"
-          className="text-[30px] text-black dark:text-white"
+          className="text-[30px] text-black dark:text-white -ml-8 md:ml-0"
           onClick={() => {
             setEditedRecipeError(false);
             setEditedStepsError(false);
@@ -435,6 +435,8 @@ export default function EditRecipe() {
   return (
     <div className="bg-[#D9D9D9] dark:bg-[#121212] text-black dark:text-white overflow-x-hidden">
 
+      <div className="rounded-xl mx-3 my-3 md:mx-10 md:my-10 bg-[#CCCCFF] dark:bg-[#37305C] border-2 border-white">
+
       
       <div className="flex justify-between items-center px-5 md:px-0">
         <h1 className="text-[28px] md:text-[40px] text-black dark:text-white md:ml-[80px]">Edit Recipe</h1>
@@ -488,7 +490,7 @@ export default function EditRecipe() {
               )}
             </div>
 
-            <div className="w-[250px]">
+            <div className="w-[250px] md:-ml-20">
               <h2 className="text-[28px] md:text-[40px] text-black dark:text-white">Ingredients</h2>
 
               {ingredientsList}
@@ -502,6 +504,7 @@ export default function EditRecipe() {
           {recipeChoices}
         </div>
       </div>
+    </div>
     </div>
   );
 }
