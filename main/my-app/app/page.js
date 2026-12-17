@@ -117,7 +117,7 @@ return (
                                     className="aspect-square w-60 h-60 rounded-xl bg-[#D9D9D9] dark:bg-[#121212] text-center border-2 border-white p-5 flex flex-col items-center justify-between relative">
                                     {(
                                           <Image
-                                                src="/placeholder-items/pasta.png"
+                                                src= "{recipe.photo_id || '/favicon.png'}"
                                                 alt="Recipe Image"
                                                 width={80}
                                                 height={80}
