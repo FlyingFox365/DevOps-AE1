@@ -49,7 +49,8 @@ export async function GET(request) {
         const sql = `
         SELECT 
             r.id,
-            rp.id AS photo_id,
+            rp.photo_data,
+            rp.photo_type,
             r.title AS title,
             r.created_at AS created_at,
             r.updated_at,
@@ -65,7 +66,8 @@ export async function GET(request) {
             ON r.id=l.recipe_id
         GROUP BY
             r.id,
-            photo_id,
+            rp.photo_data,
+            rp.photo_type,
             r.title,
             r.created_at,
             r.updated_at
@@ -73,13 +75,27 @@ export async function GET(request) {
 
         const [rows] = await pool.query(sql, [userId]);
 
+        const recipes = rows.map((recipe) => {
+            return {
+                id: recipe.id,
+                photo_id: recipe.photo_id,
+                title: recipe.title,
+                created_at: recipe.created_at,
+                updated_at: recipe.updated_at,
+                num_likes: recipe.num_likes,
+
+                image: recipe.photo_data ? `data:${recipe.photo_type};base64,${recipe.photo_data.toString("base64")}` : null
+            };
+        });
+
+
         if (rows.length === 0) {
             return Response.json(
             { error: 'No recipes found' },
             { status: 404 }
             );
         }
-        return Response.json({rows})
+        return Response.json({recipes})
         /*returns:
         recipe id
         photo (just url)
