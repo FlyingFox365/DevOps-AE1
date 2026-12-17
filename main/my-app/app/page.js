@@ -97,7 +97,7 @@ return (
                         >
                               <option value={["title", "ASC"]}>A-Z</option>
                               <option value={["title", "DESC"]}>Z-A</option>
-                              <option value={["title", "DESC"]}>Most Liked</option>
+                              <option value={["num_likes", "DESC"]}>Most Liked</option>
                               <option value={["created_at", "DESC"]}>Newest</option>
                               <option value={["created_at", "ASC"]}>Oldest</option>
                         </select>
