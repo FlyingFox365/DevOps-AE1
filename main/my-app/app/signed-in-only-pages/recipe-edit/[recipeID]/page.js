@@ -453,7 +453,7 @@ export default function EditRecipe() {
             setShowRecipeDropdown(!showRecipeDropdown);
           }}
         >
-          {recipes[currentSelectedRecipe].name}
+          {recipes[0].name}
         </button>
 
         {showRecipeDropdown && (

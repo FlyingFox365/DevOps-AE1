@@ -39,10 +39,19 @@ try {
       [recipeId]
 );
 
+      if (rows.length === 0) {
+    return Response.json(
+        { error: "Recipe not found" },
+        { status: 404 }
+    );
+}
+ 
       return Response.json({
-            RecipeDetails: rows,
-            Ingredients: ingredientsRows,
-            Steps: stepRows
+      recipe: {
+            ...rows[0],
+            ingredients: ingredientsRows,
+            steps: stepRows
+      }
       });
 
 } catch (err) {
