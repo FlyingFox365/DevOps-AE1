@@ -49,10 +49,10 @@ export default function EditRecipe() {
           description: recipe.description ?? "",
           image: recipe.image ?? "/public/dish-icons/light-dish-icon.png",
           privacy: recipe.is_public ? "Public" : "Private",
-          steps: recipe.steps.map(step => 
+          steps: (recipe.steps ?? []).map(step => 
             typeof step === "string" ? step : step.instruction
           ),
-          ingredients: recipe.ingredients.map( ingredient => 
+          ingredients: (recipe.ingredients ?? []).map( ingredient => 
             Array.isArray(ingredient) ? `${ingredient[0]}, ${ingredient[1]}` : `${ingredient.name}, ${ingredient.quantity}`
           )
         }
