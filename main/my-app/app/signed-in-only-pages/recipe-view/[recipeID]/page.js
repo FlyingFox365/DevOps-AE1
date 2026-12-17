@@ -86,7 +86,7 @@ export default function RecipePage() {
     async function getComments() {
         try {
                 const response = await fetch(
-                `/api/getCommentsByRecipeId?id=${encodeURIComponent(recipeID)}`
+                `/api/getCommentsByRecipeId?recipeId=${encodeURIComponent(recipeID)}`
                 );
 
                 const data = await response.json();
@@ -95,7 +95,7 @@ export default function RecipePage() {
                 throw new Error(data.error);
                 }
 
-                setDBComments(data);
+                setDBComments(data.Comments);
         } catch (error) {
                 console.error("Failed to retrieve comments:", error);
         } finally {
@@ -179,6 +179,49 @@ export default function RecipePage() {
             }
         } catch (err) {
             console.error(err)
+        }
+    }
+
+    async function handleAddComment() {
+    if (!session?.user?.email || !comment.trim()) return;
+
+    try {
+        const response = await fetch(
+            `/api/addComment?email=${encodeURIComponent(session.user.email)}&recipeId=${encodeURIComponent(recipeID)}`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    body: comment,
+                    is_hidden: false
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Failed to add comment");
+        }
+
+        setComment("");
+
+        const commentsResponse = await fetch(
+            `/api/getCommentsByRecipeId?recipeId=${encodeURIComponent(recipeID)}`
+        );
+
+        const commentsData = await commentsResponse.json();
+
+        if (!commentsResponse.ok) {
+            throw new Error(commentsData.error);
+        }
+
+        setDBComments(commentsData.Comments);
+
+        } catch (err) {
+            console.error("Failed to add comment:", err);
         }
     }
 
@@ -292,25 +335,15 @@ export default function RecipePage() {
         <div className="order-5 md:order-none w-[260px] md:w-[300px] ml-0 md:ml-20 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] text-center h-full flex-col border-2 border-white">
 
         <form onSubmit={(e) => {
-            e.preventDefault()
-            setCommentError(false)
+            e.preventDefault();
+            setCommentError(false);
 
             if (comment.trim() === "") {
-                setCommentError(true)
-                return
+                setCommentError(true);
+                return;
             }
 
-            let commentsCounter = 0
-            const newCommentsArray = []
-
-            while (commentsCounter < comments.length) {
-                newCommentsArray.push(comments[commentsCounter])
-                commentsCounter++
-            }
-
-            newCommentsArray.push(comment)
-            setComments(newCommentsArray)
-            setComment("")
+            handleAddComment();
         }}>
 
         <textarea
