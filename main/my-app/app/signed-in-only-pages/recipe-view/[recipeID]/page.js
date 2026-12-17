@@ -251,7 +251,7 @@ export default function RecipePage() {
                 className="w-[30px] h-[30px]"
             />
 
-            <div>
+            <div className="relative w-full pr-16">>
                 <p className="w-[240px] md:w-[280px] mb-[10px] text-left break-words">
                     {comment.body}
                 </p>
