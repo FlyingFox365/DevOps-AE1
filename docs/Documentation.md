@@ -62,7 +62,7 @@ MENTION ANYTHING EXTRA THAT WOULDN'T BE DISCUSSED IN THE REPORT OTHERWISE THAT Y
 
 ## Absent Features
 
-One of the key features that was in the initial plan was logging through 3rd party platforms, such as Google. There's three key points of justification as to why this was cut. Firstly, it wasn't in the initial assignment brief. At the end of the day, a Software Engineer's job is to provide the software they promised to the client. Therefore it is vital that the developers focused on the initial pitch rather than an extra feature. Secondly, the site is entirely usuable without it; logging in with Google is a quality of life feature independant from the other systems of the site cutting it does not decrease site usuability at all. Finally, after research the team discovered that [CITATION TO SHOW HOW MORE PEOPLE LOG IN NORMALLY ANYWAY]
+One of the key features that was in the initial plan was logging through 3rd party platforms, such as Google. There's three key points of justification as to why this was cut. Firstly, it wasn't in the initial assignment brief. At the end of the day, a Software Engineer's job is to provide the software they promised to the client. Therefore it is vital that the developers focused on the initial pitch rather than an extra feature. Secondly, the site is entirely usuable without it; logging in with Google is a quality of life feature independant from the other systems of the site cutting it does not decrease site usuability at all. Finally, after research the team discovered that "Username and password login is still the most common login choice, accounting for 62% of monthly user logins and 60% of monthly active users" (Okta 2023).
 
 ## Deployment
 
@@ -70,7 +70,7 @@ One of the key features that was in the initial plan was logging through 3rd par
 
 ### SQL Injection
 
-One of the most common web attacks [CITATION NEEDED] is SQL injection. To prevent this, the development team created an API to communicate with their database. This API used several routes (named in plain text as to not give away any information about the database) to ensure a user could not run queries through the browser. In these route files, parameterised queries were utilised. This tool helps validate query inputs, to prevent a user injecting SQL statements raw.
+One of the most common web attacks is SQL injection. OWASP (n.d.) describes SQL injection as "a common issue with database-driven web sites." To prevent this, the development team created an API to communicate with their database. This API used several routes (named in plain text as to not give away any information about the database) to ensure a user could not run queries through the browser. In these route files, parameterised queries were utilised. This tool helps validate query inputs, to prevent a user injecting SQL statements raw.
 
 ``const [recipeResults] = await connection.query(`             UPDATE recipes             SET title = ?,                 description = ?,                 is_public = ?,                 is_hidden = ?,                 updated_at = ?             WHERE id = ?         `, [             title,             description,             is_public,             is_hidden,             now,             recipeId         ]);         ``
 _Code Snippet X: In the editRecipe route, a parameterised query (As represented by the '?' characters) helps prevent SQL injection_
@@ -174,4 +174,6 @@ Another effective change would be increasing the frequency of sprints, but reduc
 
 # References
 
-HARVARD REFERENCE ANY RESEARCH USED
+OWASP, n.d. SQL Injection [viewed 17 December 2026]. Available from: https://owasp.org/www-community/attacks/SQL_Injection
+
+OKTA, 2023. Going deep with social login: a new analysis [viewed 17 December 2026]. Available from: https://www.okta.com/sites/default/files/2023-06/GoingDeepwithSocialLogin-Whitepaper-20230601-Final.pdf
