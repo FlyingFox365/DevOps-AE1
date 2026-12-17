@@ -259,6 +259,29 @@ export default function RecipePage() {
                 <p className="text-sm text-white text-left">
                     {comment.username}
                 </p>
+
+                {isLoggedIn && session.user.username === comment.username && (
+
+                <button
+                    type="button"
+                    className="cursor-pointer bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-6 py-2 rounded-lg absolute right-0 top-0"
+                    >
+                    Edit
+                </button>
+
+                )}
+
+                {isLoggedIn && session.user.username === comment.username && (
+
+                <button
+                    type="button"
+                    className="bg-[#E65021] p-3 text-white hover:bg-[#BF360C] w-fit px-2 py-1 absolute right-0 bottom-0"
+                    >
+                    Delete
+                </button>
+
+                )}
+
             </div>
         </div>
     ));
