@@ -166,7 +166,7 @@ return (
                         {fovouriteRecipePromiseWait ? (
                               <p>Loading recipes...</p>
                         ) : favouriteRecipes.length === 0 ? (
-                              <p>Upload a Recipe to Get Started!</p>
+                              <p>You have no favourite recipes.</p>
                         ) : (
                               favouriteRecipes.map((recipe) => (
                                     <div key={`${recipe.id}`} 
@@ -256,7 +256,7 @@ return (
                         {likedRecipePromiseWait ? (
                               <p>Loading recipes...</p>
                         ) : likedRecipes.length === 0 ? (
-                              <p>Upload a Recipe to Get Started!</p>
+                              <p>You have no liked recipes.</p>
                         ) : (
                               likedRecipes.map((recipe) => (
                                     <div key={`${recipe.id}`} 
