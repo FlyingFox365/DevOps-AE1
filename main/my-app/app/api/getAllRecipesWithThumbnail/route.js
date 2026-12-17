@@ -26,7 +26,8 @@ export async function GET(request) {
         const sql = `
         SELECT 
             recipes.id,
-            recipe_photos.id AS photo_id,
+            recipe_photos.photo_data,
+            recipe_photos.photo_type,
             recipes.title AS title,
             recipes.created_at AS created_at,
             recipes.updated_at,
@@ -40,7 +41,8 @@ export async function GET(request) {
         WHERE recipes.is_hidden = 0
         GROUP BY
             recipes.id,
-            photo_id,
+            recipe_photos.photo_data,
+            recipe_photos.photo_type,
             recipes.title,
             recipes.created_at,
             recipes.updated_at
@@ -54,8 +56,22 @@ export async function GET(request) {
             { status: 404 }
             );
         }
+
+        const recipes = rows.map((recipe) => {
+            return {
+                id: recipe.id,
+                photo_id: recipe.photo_id,
+                title: recipe.title,
+                created_at: recipe.created_at,
+                updated_at: recipe.updated_at,
+                num_likes: recipe.num_likes,
+
+                image: recipe.photo_data ? `data:${recipe.photo_type};base64,${recipe.photo_data.toString("base64")}` : null
+            };
+        });
+
         return Response.json({
-            RecipeDetails: rows
+            RecipeDetails: recipes
         })
         /*returns:
         recipe id
