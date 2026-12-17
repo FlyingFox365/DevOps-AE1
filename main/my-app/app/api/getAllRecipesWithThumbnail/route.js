@@ -41,7 +41,8 @@ export async function GET(request) {
         WHERE recipes.is_hidden = 0
         GROUP BY
             recipes.id,
-            photo_id,
+            recipe_photos.photo_data,
+            recipe_photos.photo_type,
             recipes.title,
             recipes.created_at,
             recipes.updated_at

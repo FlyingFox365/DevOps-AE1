@@ -136,6 +136,7 @@ return (
                                                 alt="Recipe Image"
                                                 width={80}
                                                 height={80}
+                                                unoptimized
                                         />
                                     )}
 
