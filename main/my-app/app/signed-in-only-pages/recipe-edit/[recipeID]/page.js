@@ -406,31 +406,31 @@ export default function EditRecipe() {
     );
   }
 
-  async function updatePrivacy() {
-      try {
-            const response = await fetch(
-              `/api/updateRecipePrivacy?recipeId=${recipes[currentSelectedRecipe].id}`,
-              {
-                  method: "POST",
-                  headers: {
-                      "Content-Type": "application/json"
-                  },
-                  body: JSON.stringify({
-                      is_public: recipes[currentSelectedRecipe].privacy === "Public" ? 1 : 0,
-                      is_hidden: recipes[currentSelectedRecipe].privacy === "Private" ? 1 : 0
-                  })
-              }
-          );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-            throw new Error(data.error);
+  async function updatePrivacy(newPrivacy) {
+    try {
+        const response = await fetch(
+            `/api/updateRecipePrivacy?recipeId=${recipes[currentSelectedRecipe].id}`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    is_public: newPrivacy === "Public" ? 1 : 0,
+                    is_hidden: newPrivacy === "Private" ? 1 : 0
+                })
             }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error);
+        }
       } catch (error) {
-            console.log(error)
+          console.log(error);
       }
-}
+  }
 
   return (
     <div className="bg-[#D9D9D9] dark:bg-[#121212] text-black dark:text-white overflow-x-hidden">
@@ -443,35 +443,19 @@ export default function EditRecipe() {
           type="button"
           className="text-[28px] md:text-[40px] text-black dark:text-white md:mr-[80px]"
           onClick={() => {
-            let privacyCounter = 0;
-            const changedPrivacyRecipesList = [];
+      const changedPrivacy =
+        recipes[currentSelectedRecipe].privacy === "Public"
+            ? "Private"
+            : "Public";
 
-            while (privacyCounter < recipes.length) {
-              if (privacyCounter === currentSelectedRecipe) {
-                let changedPrivacy;
+    updatePrivacy(changedPrivacy);
 
-                if (recipes[privacyCounter].privacy === "Public") {
-                  changedPrivacy = "Private";
-                } else {
-                  changedPrivacy = "Public";
-                }
-
-                const changedRecipe = {
-                  name: recipes[privacyCounter].name,
-                  image: recipes[privacyCounter].image,
-                  privacy: changedPrivacy,
-                  steps: recipes[privacyCounter].steps,
-                  ingredients: recipes[privacyCounter].ingredients,
-                };
-                changedPrivacyRecipesList.push(changedRecipe);
-              } else {
-                changedPrivacyRecipesList.push(recipes[privacyCounter]);
-              }
-              privacyCounter++;
-            }
-            updatePrivacy();
-            setRecipes(changedPrivacyRecipesList);
-          }}
+    setRecipes(prev => prev.map((recipe, index) =>
+        index === currentSelectedRecipe
+            ? { ...recipe, privacy: changedPrivacy }
+            : recipe
+          ));
+      }}
         >
           Recipe is {recipes[currentSelectedRecipe].privacy}
         </button> }
