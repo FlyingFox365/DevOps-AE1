@@ -44,7 +44,7 @@ try {
       const [recipeResults] = await connection.query(`
             UPDATE recipes
             SET is_public = ?,
-            is_hidden = ?,
+            is_hidden = ?
             WHERE id = ?
       `, [
             is_public,
