@@ -211,11 +211,10 @@ export default function RecipePage() {
                 alt="Guest Profile Icon"
                 className="w-[30px] h-[30px]"
             />
-            <p>{dBcomments[commentsCounter]?.username}</p>
 
             <div>
 
-            {/* <textarea
+            <textarea
                 className="w-[220px] md:w-[280px] h-[30px] resize-none"
                 value={currentlyEditing}
                 onChange={(e) => {setCurrentlyEditing(e.target.value)
@@ -224,7 +223,7 @@ export default function RecipePage() {
                     setEditedCommentError(false)
                 }
             }}
-            /> */}
+            />
 
             <div className="flex gap-[20px]">
 
