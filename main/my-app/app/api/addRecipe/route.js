@@ -19,15 +19,15 @@ export async function POST(request) {
             );
         }
 
-        const {
-            title,
-            description,
-            is_public,
-            is_hidden,
-            ingredients,
-            steps,
-            photos
-        } = await request.json();
+        const formData = await request.formData();
+        
+        const title = formData.get("title");
+        const description = formData.get("description");
+        const is_public = formData.get("is_public") === "true";
+        const is_hidden = formData.get("is_hidden") === "true";
+        const ingredients = JSON.parse(formData.get("ingredients"));
+        const steps = JSON.parse(formData.get("steps"));
+        const photos = formData.getAll("photos");
 
         const [userResults] = await connection.query(`
             SELECT id
@@ -87,10 +87,16 @@ export async function POST(request) {
         }
 
         for (const photo of photos ?? []) {
+            const photoBuffer = Buffer.from(
+                await photo.arrayBuffer()
+            );
+
+            const photoType = photo.type
+
             await connection.query(`
-                INSERT INTO recipe_photos(recipe_id, photo_url, is_thumbnail, uploaded_at)
-                    VALUES(?, ?, ?, ?)
-            `, [recipeId, photo[0], photo[1], now])
+                INSERT INTO recipe_photos(recipe_id, photo_data, photo_type, is_thumbnail, uploaded_at)
+                    VALUES(?, ?, ?, ?, ?)
+            `, [recipeId, photoBuffer, photoType, true, now])
         }
 
         await connection.commit();

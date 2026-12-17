@@ -1,22 +1,145 @@
 "use client"
-import React from "react";
+import React, { useState } from "react";
+import { useSession } from "next-auth/react";
 
 export default function RecipeUpload() {
+    const { data: session, status } = useSession();
 
-    const[uploadedImage,setUploadedImage]=React.useState()
-    const[steps, setSteps]=React.useState([""])
-    const[currentSteps, setCurrentSteps]=React.useState(0)
-    const [ingredients, setIngredients] = React.useState([""])
-    const [currentIngredients, setCurrentIngredients] = React.useState(0)
-    const[imageError,setImageError]=React.useState(false)
-    const[recipe,setRecipe]=React.useState("")
-    const[recipeError, setRecipeError]=React.useState(false);
-    const[stepsError, setStepsError] = React.useState(false)
-    const[ingredientsError, setIngredientsError] = React.useState(false)
+    const [uploadedImage,setUploadedImage] = React.useState();
+    const [imageFile, setImageFile] = React.useState();
+    const [steps, setSteps] = React.useState([""]);
+    const [currentSteps, setCurrentSteps] = React.useState(0);
+    const [ingredients, setIngredients] = React.useState([""]);
+    const [currentIngredients, setCurrentIngredients] = React.useState(0);
+    const [imageError,setImageError] = React.useState(false);
+    const [recipe,setRecipe] = React.useState("");
+    const [recipeError, setRecipeError] = React.useState(false);
+    const [stepsError, setStepsError] = React.useState(false);
+    const [ingredientsError, setIngredientsError] = React.useState(false);
+    const [saving, setSaving] = useState(false);
+    const [saveError, setSaveError] = useState("");
+    const [saveSuccess, setSaveSuccess] = useState(false);
+
+    const email = session?.user?.email;
+
+    async function saveRecipe(e) {
+        e.preventDefault();
+
+        setRecipeError(false);
+        setImageError(false);
+        setStepsError(false);
+        setIngredientsError(false);
+        setSaveError("");
+        setSaveSuccess(false);
+
+        const invalidRecipe = recipe.trim() === "";
+        const invalidImage = !imageFile;
+        const invalidSteps = steps.some(step => step.trim() === "");
+        const invalidIngredients = ingredients.some(ingredient => ingredient.trim() === "");
+
+        setRecipeError(invalidRecipe);
+        setImageError(invalidImage);
+        setStepsError(invalidSteps);
+        setIngredientsError(invalidIngredients);
+
+        if (invalidRecipe || invalidImage || invalidSteps || invalidIngredients) {
+            return;
+        }
+
+        if (status !== "authenticated" || !email) {
+            setSaveError("You must be logged in to save a recipe.");
+            return;
+        }
+
+        const formattedIngredients = ingredients.map(ingredient => {
+            const [name, ...quantity] = ingredient.split(",");
+
+            return [
+                name.trim(),
+                quantity.join(",").trim()
+            ];
+        })
+
+        if (formattedIngredients.some(
+            ingredient => !ingredient[0] || !ingredient[1]
+        )) {
+            setSaveError(
+                "Enter ingredients as: name, quantity"
+            );
+            return;
+        }
+
+        // const recipeData = {
+        //     title: recipe,
+        //     description: "",
+        //     is_public: true,
+        //     is_hidden: false,
+        //     ingredients: formattedIngredients,
+        //     steps: steps,
+        //     photos: []
+        // }
+
+        const formData = new FormData();
+
+        formData.append("title", recipe);
+        formData.append("description", "");
+        formData.append("is_public", "true");
+        formData.append("is_hidden", "false");
+        formData.append("ingredients", JSON.stringify(formattedIngredients));
+        formData.append("steps", JSON.stringify(steps));
+        formData.append("photos", imageFile);
+
+        setSaving(true);
+
+        try {
+            const response = await fetch(
+                `/api/addRecipe?email=${encodeURIComponent(email)}`,
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+            const data = await response.json();
+
+            if(!response.ok) {
+                throw new Error(data.error || "Failed to save recipe");
+            }
+
+            console.log("Recipe created", data.recipeId);
+
+            setSaveSuccess(true);
+        } catch(error) {
+            console.error("Error saving recipe:", error);
+            setSaveError(error.message);
+        } finally {
+            setSaving(false);
+        }
+    }
 
     function selectImage(event) {
-        setUploadedImage(URL.createObjectURL(event.target.files[0]))
-        setImageError(false)
+        const file = event.target.files?.[0];
+
+        if (!file) {
+            return;
+        }
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!allowedTypes.includes(file.type) || file.size === 0 || file.size > 5 * 1024 * 1024) {
+            setImageFile(null);
+            setUploadedImage(null);
+            setImageError(true);
+            return;
+        }
+
+        setImageFile(file);
+        setUploadedImage(URL.createObjectURL(file));
+        setImageError(false);
     }
 
     let image
@@ -35,36 +158,38 @@ export default function RecipeUpload() {
     return (
         <div className="overflow-x-hidden">
 
-        <form onSubmit={(e) => {
-            e.preventDefault();
-            setRecipeError(false);
-            setImageError(false)
-            setStepsError(false)
-            setIngredientsError(false)
-            if (recipe.trim() === "") {
-                setRecipeError(true);
-            }
-            if (!uploadedImage) {
-                setImageError(true)
-            }
+        <form onSubmit={ saveRecipe
+//             (e) => {
+//             e.preventDefault();
+//             setRecipeError(false);
+//             setImageError(false)
+//             setStepsError(false)
+//             setIngredientsError(false)
+//             if (recipe.trim() === "") {
+//                 setRecipeError(true);
+//             }
+//             if (!uploadedImage) {
+//                 setImageError(true)
+//             }
 
-        let stepsCounter = 0
+//         let stepsCounter = 0
     
-        while (stepsCounter < steps.length) {
-        if (steps[stepsCounter].trim() === "") {
-        setStepsError(true)
-        }
-        stepsCounter++
-    }
+//         while (stepsCounter < steps.length) {
+//         if (steps[stepsCounter].trim() === "") {
+//         setStepsError(true)
+//         }
+//         stepsCounter++
+//     }
 
-        let ingredientsCounter = 0
+//         let ingredientsCounter = 0
 
-        while (ingredientsCounter < ingredients.length) {
-        if (ingredients[ingredientsCounter].trim() === "") {
-        setIngredientsError(true)
-    }
-    ingredientsCounter++
-}}}>
+//         while (ingredientsCounter < ingredients.length) {
+//         if (ingredients[ingredientsCounter].trim() === "") {
+//         setIngredientsError(true)
+//     }
+//     ingredientsCounter++
+// }}
+}>
 
 
         <div className="flex flex-col md:flex-row items-center md:items-start md:gap-[150px]">
@@ -291,9 +416,22 @@ export default function RecipeUpload() {
 
         <button 
             type="submit" 
+            disabled={saving}
             className="ml-auto mr-16 md:mr-0 mt-[10px] cursor-pointer bg-[#7E7AE6] px-3 py-1 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] dark:border-[#7E7AE6]">
-            Save recipe
+            {saving? "saving...": "Save recipe"}
         </button>
+
+        {saveError && (
+            <p className="text-red-500 mt-3">
+                {saveError}
+            </p>
+        )}
+        
+        {saveSuccess && (
+            <p className="text-green-500 mt-3">
+                Recipe saved successfully!
+            </p>
+        )}
 
         </div> 
         </div>
