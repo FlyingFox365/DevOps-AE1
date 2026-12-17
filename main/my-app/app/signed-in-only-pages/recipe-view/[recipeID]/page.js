@@ -28,6 +28,7 @@ export default function RecipePage() {
     const [editedCommentError, setEditedCommentError] = React.useState(false)
     const [like, setLike] = React.useState(false)
     const [fav, setFav] = React.useState(false)
+    const [dBcomments, setDBComments] = React.useState([])
 
     const isLoggedIn = !!session;
 
@@ -82,7 +83,28 @@ export default function RecipePage() {
         }
     }
 
+    async function getComments() {
+        try {
+                const response = await fetch(
+                `/api/getCommentsByRecipeId?id=${encodeURIComponent(recipeID)}`
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                throw new Error(data.error);
+                }
+
+                setDBComments(data);
+        } catch (error) {
+                console.error("Failed to retrieve comments:", error);
+        } finally {
+                setRecipePromiseWait(false);
+        }
+    }
+
     getRecipes();
+    getComments();
     if (status ==="authenticated" && session?.user?.email) {
         checkLikeAndFavourite();
     }
@@ -169,21 +191,17 @@ export default function RecipePage() {
     ));
 
     const ingredientList = recipeIngredients.map((ingredient, index) => (
-        <div key={index} className="flex items-start gap-20">
-            <p className="text-black dark:text-white">{ingredient.name}</p>
-            <p className="absolute right-1 text-black dark:text-white">{ingredient.quantity}</p>
+        <div key={index} className="grid grid-cols-2 gap-20 w-full">
+            <p className="text-black dark:text-white text-left">{ingredient.name}</p>
+            <p className="text-black dark:text-white text-left">{ingredient.quantity}</p>
         </div>
     ));
 
-    let commentsCounter = 0
-    const commentsList = []
-
-    while (commentsCounter < comments.length) {
-        const commentIndex = commentsCounter
-        if (currentSelectedComment === commentsCounter){
-            commentsList.push(
-            <div key={commentsCounter + 1} className="flex items-start gap-[5px]">
-
+    const commentsList = dBcomments.map((comment, index) => (
+        <div
+            key={comment.id || index}
+            className="flex items-start gap-[5px] w-[260px] md:w-[300px] md:ml-3 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] border-2 border-white p-3"
+        >
             <img
                 src="/placeholder-items/profile.svg"
                 alt="Guest Profile Icon"
@@ -191,121 +209,16 @@ export default function RecipePage() {
             />
 
             <div>
+                <p className="w-[240px] md:w-[280px] mb-[10px] text-left break-words">
+                    {comment.body}
+                </p>
 
-            <textarea
-                className="w-[220px] md:w-[280px] h-[30px] resize-none"
-                value={currentlyEditing}
-                onChange={(e) => {setCurrentlyEditing(e.target.value)
-
-                if (e.target.value.trim() !== "") {
-                    setEditedCommentError(false)
-                }
-            }}
-            />
-
-            <div className="flex gap-[20px]">
-
-            <button
-                type="button"
-                onClick={() => {
-                setEditedCommentError(false)
-
-                if (currentlyEditing.trim() === "") {
-                    setEditedCommentError(true)
-                    return
-                }
-                
-                let editedCommentCounter = 0
-                const editedCommentsList = []
-
-                while (editedCommentCounter < comments.length) {
-                    if (editedCommentCounter === currentSelectedComment) {
-                            editedCommentsList.push(currentlyEditing)
-                        } else {
-                            editedCommentsList.push(comments[editedCommentCounter])
-                        }
-                        editedCommentCounter++
-                    }
-
-                    setComments(editedCommentsList)
-                    setCurrentSelectedComment("")
-                }}
-            >
-                Save
-            </button>
-
-            <button
-                type="button"
-                onClick={() => {
-                setCurrentSelectedComment("")
-                setCurrentlyEditing("")
-                setEditedCommentError(false)
-            }}
-        >
-            Cancel
-        </button>
-
+                <p className="text-sm text-white text-left">
+                    {comment.username}
+                </p>
             </div>
-
-            {editedCommentError && (<p className="text-sm text-[#FF0000] -ml-[50px]">Please enter a comment before saving</p>)}
-
-            </div>
-
-            </div>
-        )
-    } else {
-        commentsList.push(
-        <div key={commentsCounter + 1} className="flex items-start gap-[5px] w-[260px] md:w-[300px] md:ml-3 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] border-2 border-white p-3">
-
-            <img
-                src="/placeholder-items/profile.svg"
-                alt="Guest Profile Icon"
-                className="w-[30px] h-[30px]"
-            />
-
-            <div>
-
-            <p className="w-[240px] md:w-[280px] mb-[10px] text-left break-words"> 
-            {comments[commentsCounter]}</p>
-
-            <div className="flex gap-[20px]">
-
-            <button
-                type="button"
-                onClick={() => {
-                setCurrentSelectedComment(commentIndex)
-                setCurrentlyEditing(comments[commentIndex])
-            }}
-            >
-                Edit
-            </button>
-
-            <button
-                type="button"
-                className="translate-x-[10px]"
-                onClick={() => {
-                let removeCounter = 0
-                const remainingComments = []
-
-                while (removeCounter < comments.length) {
-                    if (removeCounter !== commentIndex) {
-                        remainingComments.push(comments[removeCounter])
-                    }
-                    removeCounter++
-                }
-                setComments(remainingComments)
-            }}
-        >
-            Remove
-        </button>
         </div>
-        </div>
-
-        </div>
-        )
-    }
-        commentsCounter++
-    }
+    ));
 
     let heartIcon
 
@@ -371,6 +284,9 @@ export default function RecipePage() {
 
         <h1 className="order-2 md:order-none text-[24px] md:text-[30px] text-black dark:text-white mt-12 md:mt-15 ml-0 md:-ml-[80px]">{recipeDetails?.title}</h1>
 
+        {isLoggedIn && ( 
+            <>
+
         <h1 className="order-4 md:order-none text-[24px] md:text-[30px] text-black dark:text-white mt-5 ml-0 md:-ml-[80px]">Comments</h1>
 
         <div className="order-5 md:order-none w-[260px] md:w-[300px] ml-0 md:ml-20 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] text-center h-full flex-col border-2 border-white">
@@ -426,7 +342,8 @@ export default function RecipePage() {
         <div className="order-7 md:order-none ml-0 md:ml-[70px] space-y-[25px] pb-[30px] mt-[15px]">
         {commentsList}
         </div>
-        
+        </>
+        )}
         </div>
 
         <div className="order-3 md:order-none w-full flex justify-center mt-10 p-5">
