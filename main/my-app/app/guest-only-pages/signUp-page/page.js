@@ -1,6 +1,7 @@
 "use client"
 import React from "react";
 import Link from "next/link";
+import { signOut } from "next-auth/react";
 
 export default function SignUp() {
     const [email, setEmail] = React.useState("");
@@ -33,7 +34,7 @@ export default function SignUp() {
                 }
     
                 await signOut({
-                redirectTo: "/guest-only-pages/signIn-page"
+                redirectTo: "/"
                 });
     
             } catch (error) {
