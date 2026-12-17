@@ -49,10 +49,10 @@ export default function EditRecipe() {
           description: recipe.description ?? "",
           image: recipe.image ?? "/public/dish-icons/light-dish-icon.png",
           privacy: recipe.is_public ? "Public" : "Private",
-          steps: recipe.steps.map(step => 
+          steps: (recipe.steps).map(step => 
             typeof step === "string" ? step : step.instruction
           ),
-          ingredients: recipe.ingredients.map( ingredient => 
+          ingredients: (recipe.ingredients).map( ingredient => 
             Array.isArray(ingredient) ? `${ingredient[0]}, ${ingredient[1]}` : `${ingredient.name}, ${ingredient.quantity}`
           )
         }
@@ -199,15 +199,28 @@ export default function EditRecipe() {
     }
 
 
+  if (loading) {
+      return (
+          <p className="text-black dark:text-white">
+              Loading recipe...
+          </p>
+      );
+  }
+
+  if (pageError) {
+      return (
+          <p className="text-red-500">
+              Error loading recipe: {pageError}
+          </p>
+      );
+  }
+
   if (recipes.length === 0) {
-    return (
-      <div className="-ml-15 md:ml-0">
-        <h1 className="text-[28px] md:text-[40px] text-black dark:text-white ml-[80px]">Edit Recipe</h1>
-        <p className="text-black dark:text-white ml-[80px] mt-5">
-          You haven't created any recipes yet.
-        </p>
-      </div>
-    );
+      return (
+          <p className="text-black dark:text-white">
+              Recipe not found.
+          </p>
+      );
   }
 
   let imageLayout = "w-[250px] h-[250px] object-cover -m-[50px] max-w-none";
@@ -411,7 +424,7 @@ export default function EditRecipe() {
         <button
           type="button"
           className="text-[30px] text-black dark:text-white"
-          onClick={{upadteRecipe}}
+          onClick={upadteRecipe}
         >
           {saving ? "Saving...": "Save"}
         </button>
