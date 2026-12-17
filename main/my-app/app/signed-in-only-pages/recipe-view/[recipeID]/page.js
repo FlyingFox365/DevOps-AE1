@@ -28,6 +28,7 @@ export default function RecipePage() {
     const [editedCommentError, setEditedCommentError] = React.useState(false)
     const [like, setLike] = React.useState(false)
     const [fav, setFav] = React.useState(false)
+    const [dBcomments, setDBComments] = React.useState([])
 
     const isLoggedIn = !!session;
 
@@ -82,7 +83,28 @@ export default function RecipePage() {
         }
     }
 
+    async function getComments() {
+        try {
+                const response = await fetch(
+                `/api/getCommentsByRecipeId?id=${encodeURIComponent(recipeID)}`
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                throw new Error(data.error);
+                }
+
+                setDBComments(data.Comments);
+        } catch (error) {
+                console.error("Failed to retrieve comments:", error);
+        } finally {
+                setRecipePromiseWait(false);
+        }
+    }
+
     getRecipes();
+    getComments();
     if (status ==="authenticated" && session?.user?.email) {
         checkLikeAndFavourite();
     }
@@ -178,21 +200,22 @@ export default function RecipePage() {
     let commentsCounter = 0
     const commentsList = []
 
-    while (commentsCounter < comments.length) {
+    while (commentsCounter < dBcomments.length) {
         const commentIndex = commentsCounter
         if (currentSelectedComment === commentsCounter){
             commentsList.push(
-            <div key={commentsCounter + 1} className="flex items-start gap-[5px]">
+            <div key={commentsCounter} className="flex items-start gap-[5px]">
 
             <img
                 src="/placeholder-items/profile.svg"
                 alt="Guest Profile Icon"
                 className="w-[30px] h-[30px]"
             />
+            <p>{dBcomments[commentsCounter]?.username}</p>
 
             <div>
 
-            <textarea
+            {/* <textarea
                 className="w-[220px] md:w-[280px] h-[30px] resize-none"
                 value={currentlyEditing}
                 onChange={(e) => {setCurrentlyEditing(e.target.value)
@@ -201,7 +224,7 @@ export default function RecipePage() {
                     setEditedCommentError(false)
                 }
             }}
-            />
+            /> */}
 
             <div className="flex gap-[20px]">
 
