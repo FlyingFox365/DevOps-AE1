@@ -371,6 +371,9 @@ export default function RecipePage() {
 
         <h1 className="order-2 md:order-none text-[24px] md:text-[30px] text-black dark:text-white mt-12 md:mt-15 ml-0 md:-ml-[80px]">{recipeDetails?.title}</h1>
 
+        {isLoggedIn && ( 
+            <>
+
         <h1 className="order-4 md:order-none text-[24px] md:text-[30px] text-black dark:text-white mt-5 ml-0 md:-ml-[80px]">Comments</h1>
 
         <div className="order-5 md:order-none w-[260px] md:w-[300px] ml-0 md:ml-20 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] text-center h-full flex-col border-2 border-white">
@@ -426,7 +429,8 @@ export default function RecipePage() {
         <div className="order-7 md:order-none ml-0 md:ml-[70px] space-y-[25px] pb-[30px] mt-[15px]">
         {commentsList}
         </div>
-        
+        </>
+        )}
         </div>
 
         <div className="order-3 md:order-none w-full flex justify-center mt-10 p-5">
