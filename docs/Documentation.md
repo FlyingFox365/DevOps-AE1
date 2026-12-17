@@ -39,7 +39,11 @@ COM619 required a development team to design, create and deploy a recipe manager
 
 # Discussion of the application
 
-## Features
+## Features (ONLY TALK ABOUT ONES THAT SHOW SOMETHING MEANINFUL. EG THE FACT YOU CAN TOGGLE AN ICON IS NOT MEANINGFUL)
+
+- User's can log in and have their session stored through the NextAuth library
+- User's have their accounts, recipes in addition to recipe related data (such as comments) saved in a Database so they can be retrived from any device accessing the web application
+- Due to NextJS routing, a user can navigate webpages through the custom GUI. For example, clicking the DishIT! Logo, regardless of site state, returns the user to the homepage
 
 ### Mobile Resposivness, Accomendating Window Sizes & Accessibility
 [TODO FIX THE TYPOS]
@@ -59,14 +63,33 @@ MENTION ANYTHING EXTRA THAT WOULDN'T BE DISCUSSED IN THE REPORT OTHERWISE THAT Y
 
 One of the key features that was in the initial plan was logging through 3rd party platforms, such as Google. There's three key points of justification as to why this was cut. Firstly, it wasn't in the initial assignment brief. At the end of the day, a Software Engineer's job is to provide the software they promised to the client. Therefore it is vital that the developers focused on the initial pitch rather than an extra feature. Secondly, the site is entirely usuable without it; logging in with Google is a quality of life feature independant from the other systems of the site cutting it does not decrease site usuability at all. Finally, after research the team discovered that [CITATION TO SHOW HOW MORE PEOPLE LOG IN NORMALLY ANYWAY]
 
+## Deployment
+
 ## Security
 
 ### SQL Injection
 
-One of the most common web attacks [CITATION NEEDED] is SQL injection. To prevent this, the development team created an API to communicate with their database. This API used several routes (named in plain text as to not give away any information about the database) to ensure a user could not run queries through the browser.
+One of the most common web attacks [CITATION NEEDED] is SQL injection. To prevent this, the development team created an API to communicate with their database. This API used several routes (named in plain text as to not give away any information about the database) to ensure a user could not run queries through the browser. In these route files, parameterised queries were utilised. This tool helps validate query inputs, to prevent a user injecting SQL statements raw.
 
-FIGMA PICTURE HERE
-_Figure X: The directory of the custom API. The various routes can be observed._ 
+
+```const [recipeResults] = await connection.query(`
+            UPDATE recipes
+            SET title = ?,
+                description = ?,
+                is_public = ?,
+                is_hidden = ?,
+                updated_at = ?
+            WHERE id = ?
+        `, [
+            title,
+            description,
+            is_public,
+            is_hidden,
+            now,
+            recipeId
+        ]);
+        ```
+_Code Snippet X: In the editRecipe route, a parameterised query (As represented by the '?' characters) helps prevent SQL injection_ 
 
 ### Passwords, Hashing and Encrypting private data
 
@@ -78,7 +101,7 @@ CODE SNIPPET HERE OR WHAT ANDREAS IS CURRENTLY WORKING ON
 
 Once the project commenced, the development team was assembled, and the brief was handed out. This gave the team a guide on what web project we were to create, including a step by step break down of required features. Using this the team researched and agreed upon a general color scheme and UI layout. This went through a handful of iterations as the front end development evolved, but the color scheme and components - including elements such as the header, footer and Logo placements - remains unchanged. Despite this, there was one major change in the dark mode. It was determined the white on black pallete was too basic, and a new one was devised by a front end developer midway through the project. This newer design incoperated more or a purple and blue pallete, complementing the light mode a lot more. Some initial wireframes for each page can be viewed below in FigureX, while the final mockups can be observed in FigureX.
 
-![alt text](image-3.png)
+![alt text](initialFigmaConcept.png)
 
 _Figure X: The initial mockup plan cross referenced throughout the project to design the front end. This was completed on software called Figma_ 
 
@@ -157,7 +180,7 @@ Another way the team practised continuous integration was through utilising sour
 
 - [Monitoring and logging](monitoring/MONITORING.md)
 
-Another way the site was tested was through load testing. Since the software is deployed on a Free Render platform, the sites capacity is inheritley limited. Because of this, the site was tested with a smaller amount in mind, 25 users. ![Load Test Image](image-1.png)
+Another way the site was tested was through load testing. Since the software is deployed on a Free Render platform, the sites capacity is inheritley limited. Because of this, the site was tested with a smaller amount in mind, 25 users. ![Load Test Image](loadTest.png)
 _Figure X: An example of a load test. This was done through a site called "Loadster". Despite the limitations of a free Render deploy, pages were still loading in less than 10 seconds, with no crashes or errors. This reflects how strongly the site is programmed_
 
 # Reflection
