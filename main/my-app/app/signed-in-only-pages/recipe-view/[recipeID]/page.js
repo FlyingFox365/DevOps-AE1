@@ -264,7 +264,7 @@ export default function RecipePage() {
 
                 <button
                     type="button"
-                    className="cursor-pointer bg-[#7E7AE6] p-3 text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-6 py-2 rounded-lg absolute right-0 top-0"
+                    className="flex items-center gap-1 bg-white/20 hover:bg-white/30 text-white text-sm font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
                     >
                     Edit
                 </button>
@@ -376,7 +376,7 @@ export default function RecipePage() {
 
         <textarea
             className="w-[230px] h-[30px] resize-none mt-[5px]"
-            placeholder="Write a comment...(30 Character Maximum)"
+            placeholder="Write a comment... (30 Character Maximum)"
             value={comment}
             onChange={(e) => {setComment(e.target.value)
 
