@@ -171,7 +171,7 @@ export default function RecipePage() {
     const ingredientList = recipeIngredients.map((ingredient, index) => (
         <div key={index} className="flex items-start gap-20">
             <p className="text-black dark:text-white">{ingredient.name}</p>
-            <p className="relative right-10 text-black dark:text-white">{ingredient.quantity}</p>
+            <p className="absolute right-10 text-black dark:text-white">{ingredient.quantity}</p>
         </div>
     ));
 
