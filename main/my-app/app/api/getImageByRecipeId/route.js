@@ -13,7 +13,6 @@ export async function GET(request) {
             FROM recipe_photos
             WHERE recipe_id = ?
             AND is_thumbnail = 1
-            LIMIT 1
         `, [recipeId]);
 
         if (rows.length === 0) {
