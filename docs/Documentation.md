@@ -78,6 +78,8 @@ Finally, general accessibility was also considered, highlighting how the site he
 
 One of the key features that was in the initial plan was logging through 3rd party platforms, such as Google. There are three key points of justification as to why this was cut. Firstly, it wasn't in the initial assignment brief. At the end of the day, a Software Engineer's job is to provide the software they promised to the client. Therefore, it is vital that the developers focused on the initial pitch rather than an extra feature. Secondly, the application remains fully usable without it, as third-party login would only provide an additional convenience. Finally, research found that "Username and password login is still the most common login choice, accounting for 62% of monthly user logins and 60% of monthly active users" (Okta 2023).
 
+Equally present on the login page is the Forgot Password button. While an important feature to have, it was determined that working with Email APIs was far above the projects cope, so it was never assigned in the Kanban.
+
 ## Deployment
 
 ## Security
@@ -158,11 +160,11 @@ _Code Snippet 2 The layout for each page. As can be seen, every webpage (observe
 
 ### Sprint 1
 
-Sprint 1 was a relatively short voice call between the team members; a simple task was outlined. The goal was to reach 50% completion on the website (including both the front end and back end) by the following week. This proved very achievable, as resultingly roughly half of the site was finished by the following week.
+Sprint 1 was a relatively short voice call between the team members; a simple task was outlined. The goal was to reach 50% completion on the website (encapsulating both the front end and back end) by the following week. This proved very achievable, as resultingly roughly half of the site was finished by the following week.
 
 ### Sprint 2
 
-Continuing on from the first sprint, this sprint took place on Week7 of the project. In order to allow for time to complete the documentation, README and other non-coding related tasks the goals set for this sprint involved reaching 100% completion by the following week. However, this goalpost was not met. In retrospect, this sprint should've outlined what that meant in more detail, and broke down the individual parts of the website further. This would have given an easier roadmap for the developers to follow, rather than scrambling to complete as many tasks as possible.
+Continuing on from the first sprint, this sprint transpired on Week7 of the project. In order to allow for time to complete the documentation, README and other non-coding related tasks the goals set for this sprint involved reaching 100% completion by the following week. However, this goalpost was not met. In retrospect, this sprint should've outlined what that meant in more detail, and broke down the individual parts of the website further. This would have given an easier roadmap for the developers to follow, rather than scrambling to complete as many tasks as possible.
 
 ### Sprint 3
 
