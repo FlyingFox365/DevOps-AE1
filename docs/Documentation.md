@@ -67,7 +67,7 @@ The application was designed to accommodate users across different devices, wind
 
 First, mobile responsiveness was considered, making sure that users, no matter what device they use, are able to view the site consistently across different devices.
 
-<img width="1284" height="2469" alt="Mobile View" src="https://github.com/user-attachments/assets/abb165b9-f008-40cf-b29e-ec5487b6cce9" />
+<img width="460" height="688" alt="Mobile View" src="https://github.com/user-attachments/assets/abb165b9-f008-40cf-b29e-ec5487b6cce9" />
 
 _Figure 1: a screenshot of the site on a mobile device_
 
