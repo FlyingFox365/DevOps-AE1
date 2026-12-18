@@ -78,7 +78,7 @@ Finally, general accessibility was also considered, highlighting how the site he
 
 One of the key features that was in the initial plan was logging through 3rd party platforms, such as Google. There are three key points of justification as to why this was cut. Firstly, it wasn't in the initial assignment brief. At the end of the day, a Software Engineer's job is to provide the software they promised to the client. Therefore, it is vital that the developers focused on the initial pitch rather than an extra feature. Secondly, the application remains fully usable without it, as third-party login would only provide an additional convenience. Finally, research found that "Username and password login is still the most common login choice, accounting for 62% of monthly user logins and 60% of monthly active users" (Okta 2023).
 
-Equally present on the login page is the Forgot Password button. While an important feature to have, it was determined that working with Email APIs was far above the projects cope, so it was never assigned in the Kanban.
+Equally present on the login page is the Forgot Password button. While an important feature to have, it was determined that working with Email APIs was far above the projects scope, so it was never assigned in the Kanban.
 
 ## Database
 
@@ -194,7 +194,7 @@ Continuing on from the first sprint, this sprint transpired on Week7 of the proj
 
 The third and final sprint occurred on Week 9. Generally, this was geared towards more of a "cleanup" sprint orientated towards identifying what still needed to be completed. This involved redistributing the tasks meaning some developers worked on parts of the tech stack they were not familiar with. For example, the Database developer worked on implementing testing. Overall, this helped to ensure all the projects tasks would be completed on time.
 
-Despite most engineers working against the clock, for the second time this project the back end engineer failed to keep up with the workload. Causatively, a lot of the workload was (against the majority of the team's best wishes) pushed back into the final week. The ramifications of this was a disruption to the DevOps workflow.
+Despite most engineers working against the clock, for the second time this project the back end engineer failed to keep up with the workload. Causatively, a lot of the workload was (against the majority of the team's best wishes) pushed back into the final week. The ramifications of this was a disruption to the DevOps workflow, and meant final testing couldn't officially be completed.
 
 ## Deployment and continuous integration
 
