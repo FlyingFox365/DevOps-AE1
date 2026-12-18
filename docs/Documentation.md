@@ -125,6 +125,7 @@ To ensure the work could be completed within the project timeline, the team arra
 TRELLO PICTURE HERE
 _Figure 3: The initial Trello (A Kanban Software) showing which tasks were assigned to whom_
 
+![Kanban](image.png)
 _Figure 4: The final Trello_
 
 As seen above in Figure 3, Trello was a useful tool for assigning tasks. Since an agile methodology was adapted, Trello was referenced weekly in the developers' scrum meeting, to review which tasks had been completed, and which tasks could be completed by the following week. This lent itself to a very adaptable workflow as the developers could slow down or speed up completing Trello tasks relative to their difficulty. However, to ensure the project would be completed on time there were three major sprints that took place Roughly 33% and 66% of the way through the project. These had - at the time - manageable goals for the team to meet. Despite this, the goalposts were not met. This will be reviewed below in more detail. 
