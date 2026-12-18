@@ -54,7 +54,11 @@ export async function GET(request) {
             r.title AS title,
             r.created_at AS created_at,
             r.updated_at,
-            COUNT(DISTINCT l.user_id) AS num_likes
+            (
+                SELECT COUNT(*)
+                FROM likes l
+                WHERE l.recipe_id = r.id
+            ) AS num_likes
         FROM recipes r
         INNER JOIN recipe_photos rp
             ON r.id=rp.recipe_id
@@ -62,15 +66,6 @@ export async function GET(request) {
         INNER JOIN favourites uf
             ON r.id=uf.recipe_id
             AND uf.user_id = ?
-        LEFT JOIN likes l
-            ON r.id=l.recipe_id
-        GROUP BY
-            r.id,
-            rp.photo_data,
-            rp.photo_type,
-            r.title,
-            r.created_at,
-            r.updated_at
         ORDER BY ${orderBy} ${direction}`
 
         const [rows] = await pool.query(sql, [userId]);
