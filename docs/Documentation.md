@@ -30,6 +30,8 @@
 
 - [MySQL](https://www.mysql.com/)
 
+USE THIS IF NEED IDEAS OF WHAT TO WRITE ABOUT: https://learn.solent.ac.uk/mod/resource/view.php?id=4333286&forceview=1
+
 # Introduction
 
 COM619 required a development team to design, create and deploy a recipe manager web application. The module focuses on DevOps, specifically emphasising the workflow and methodologies used by the team to create a collaborative project that satisfies the brief.
@@ -41,6 +43,7 @@ COM619 required a development team to design, create and deploy a recipe manager
 - User's can log in and have their session stored through the NextAuth library
 - User's have their accounts, recipes in addition to recipe related data (such as comments) saved in a Database so they can be retrived from any device accessing the web application
 - Due to NextJS routing, a user can navigate webpages through the custom GUI. For example, clicking the DishIT! Logo, regardless of site state, returns the user to the homepage
+- User's can upload images that can be viewed by other user's across various aspects of the site, such as the recipe thumbnails, or user's profile pictures in the comment section. This was done by [TRISTAN FINISH THIS BIT]
 
 ### Mobile Resposivness, Accomendating Window Sizes & Accessibility
 
@@ -134,6 +137,7 @@ Sprint 1 was a relatively short voice call between the team members; a simple ta
 ## Weeks 5-10
 
 (Discuss what changed, and the different approach to divide up tasks to complete application more efficiently)
+THIS MIGHT NOT BE NECCESSARY, DELETE HEADING IF WORD COUNT ISSUES
 
 ### Sprint 2
 
@@ -143,7 +147,7 @@ Continuing on from the first sprint, this sprint took place on Week7 of the proj
 
 The third and final sprint occured on Week 9. Generally, this was geared towards more of a "cleanup" sprint oreintated towards identifying what still needed to be completed. This involved redistributing the tasks meaning some developers worked on parts of the tech stack they were not familiar with. For example, the Database developer worked on implementing testing. Overall, this helped to ensure all of the projects tasks would be completed on time.
 
-Despite most engineers working against the clock, for the second time this project the back end engineer failed to keep up with the workload. Causatively,
+Despite most engineers working against the clock, for the second time this project the back end engineer failed to keep up with the workload. Causatively, a lot of the workload was (against majority of the team's best wishes) pushed back into the final week. The ramafacations of this was a disruption to the DevOps workflow.
 
 ## Deployment and continuous integration
 
@@ -151,9 +155,11 @@ DISCUSS CONTINUOUS INTEGRATION, BRANCHES AND DIFFERENT TEAM MEMBERS
 
 On Week 7 of the project, the site was successfully deployed. This shifted the workflow for the front and back end developers, as it increased the rate they could efficiently test their code. Rather than having to run and update their own local application, they could now just load a URL into the browser allowing for seemless continuous integration.
 
-![alt text](image-2.png)_Figure X: An example of branches created to practise continuous integration on GitHub_
+![alt text](branches.png)_Figure X: An example of branches created to practise continuous integration on GitHub_
 
-Another way the team practised continuous integration was through utilising source control software to create personal branches of the project. This meant developers could create and implement their own features (as outlined on Trello) at their own pace independent of what someone else was working on. Additionally, it enabled easy merging of features, with zero merge conflicts encountered until the final week!
+Another way the team practised continuous integration was through utilising source control software to create personal branches of the project. This meant developers could create and implement their own features (as outlined on Trello) at their own pace independent of what someone else was working on. The idea was each member would thoroughly test their specific branch before ever merging to main. This proccess kept up until the very last week, where due to the back end developer falling behind as discussed above, new features were getting tested on main branch out of haste. In future, this is something that will be avoided, as it caused issues, particualy when multiple developers attempted to push simutenously .
+
+Additionally, it enabled easy merging of features, with zero merge conflicts encountered until the final week! This was partially due to the unified conventions and coding standards established in Week one. For instance, every file and folder in the main directory follows Camel Case and HTML across the site was indented. This proved especially useful in latter weeks when back end developers and front end developers were working on different parts of the same file, as they could easily read what the others code was doing.
 
 ### Testing
 
@@ -170,7 +176,9 @@ _Figure X: An example of a load test. This was done through a site called "Loads
 
 One of the improvements the development team agrees upon is a more extensive Kamban, with an emphasis on assigning more tasks to the developers immediatley that cover a larger array of weeks. This would mean the backend developer had tasks to complete in earlier weeks, and would stop the last minute scramble of attempting to divide the unfinished workload equally between developers.
 
-Another effective change would be increasing the frequency of sprints, but reducing their capactiy. This would improve the responsivness in the agile methodology, as it means developers progress can be tracked more accurately.
+Another effective change would be increasing the frequency of sprints, but reducing their capacity for goals. This would improve the responsivness in the agile methodology, as it means developers progress can be tracked more accurately, rather than going weeks relying on everyone to keep up with desired progress.
+
+Finally, as covered earlier, it would be ideal to include the missing features. This was more of a scope issue than a workflow issue, and continuing to utilise our Agile Methodology, these few features would be easy to achieve with a week or two extra development time.
 
 # References
 
