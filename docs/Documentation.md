@@ -202,7 +202,7 @@ _Figure 6: An example of a load test. This was done through a site called "Loads
 
 # Reflection
 
-## What could be changed or improved if the same product was attempted again?
+One thing that proved successful was the initial agile strategy and weekly meetings. Even when progress was falling behind, the team had ample opportunity to adapt and change direction.
 
 One of the improvements the development team agrees upon is a more extensive Kanban, with an emphasis on assigning more tasks to the developers immediately that cover a larger array of weeks. This would mean the backend developer had tasks to complete in earlier weeks, and would stop the last minute scramble of attempting to divide the unfinished workload equally between developers.
 
