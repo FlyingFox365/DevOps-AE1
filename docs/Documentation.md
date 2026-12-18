@@ -67,8 +67,7 @@ The application was designed to accommodate users across different devices, wind
 
 First, mobile responsiveness was considered, making sure that users, no matter what device they use, are able to view the site consistently across different devices.
 
-<img width="460" height="688" alt="Mobile View" src="https://github.com/user-attachments/assets/abb165b9-f008-40cf-b29e-ec5487b6cce9" />
-
+![Mobile Viewport](mobile.png)
 _Figure 1: a screenshot of the site on a mobile device_
 
 Another way this project focuses on catering to users needs is by adapting to different window sizes, helping to ensure a consistent experience and provide greater accessibility. The site also has two alternating themes (Light and Dark mode) that the user can flip regardless of the page they are on to further fit their needs.
@@ -125,7 +124,7 @@ To ensure the work could be completed within the project timeline, the team arra
 TRELLO PICTURE HERE
 _Figure 3: The initial Trello (A Kanban Software) showing which tasks were assigned to whom_
 
-![Kanban](image.png)
+![Kanban](finalTrello.png)
 _Figure 4: The final Trello_
 
 As seen above in Figure 3, Trello was a useful tool for assigning tasks. Since an agile methodology was adapted, Trello was referenced weekly in the developers' scrum meeting, to review which tasks had been completed, and which tasks could be completed by the following week. This lent itself to a very adaptable workflow as the developers could slow down or speed up completing Trello tasks relative to their difficulty. However, to ensure the project would be completed on time there were three major sprints that took place Roughly 33% and 66% of the way through the project. These had - at the time - manageable goals for the team to meet. Despite this, the goalposts were not met. This will be reviewed below in more detail. 
