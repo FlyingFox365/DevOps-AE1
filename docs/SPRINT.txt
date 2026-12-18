@@ -1,31 +1,26 @@
-SPRINT 
-AE1 - DevOps
+# Sprint plan: AE1 DevOps
 
-23 november 
-50% - Frontend
-Half of the Pages
-Darkmode
-Clean it up
-Bug fixes
----------------------------------------------
-50% - Backend
-Half of the backend for the pages
-Start logging
-Start testing
+## 23 November: 50% milestone
 
-30 November 
-Both front and back up done 100%
+Frontend (50%)
+- Half of the pages built
+- Dark mode
+- Clean-up and bug fixes
 
-Logging
-Testing
+Backend (50%)
+- Half of the backend for the pages
+- Start logging
+- Start testing
 
-7 DESMEBER 
-99 % completed
+## 30 November: 100% feature complete
 
-Clean up
-Minor changes
-video recording of working project
+- Frontend and backend finished
+- Logging in place
+- Testing in place
 
+## 7 December: 99% complete
 
-DUE 10 Desember 
-HAND IN
+- Final clean-up and minor changes
+- Video recording of the working project
+
+## 10 December: hand-in deadline
