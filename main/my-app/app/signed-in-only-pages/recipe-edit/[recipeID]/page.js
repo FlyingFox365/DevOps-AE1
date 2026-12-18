@@ -41,7 +41,7 @@ export default function EditRecipe() {
       try {
         console.log("FETCHING RECIPE ID:", recipeID);
 
-        const response =  await fetch(`/api/getRecipeById?recipeId=${recipeID}`);
+        const response =  await fetch(`/api/getRecipeById?id=${recipeID}`);
 
         const data = await response.json();
 
