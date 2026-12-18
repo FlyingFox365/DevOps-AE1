@@ -61,7 +61,7 @@ async function getLikedRecipes() {
                   throw new Error(data.error);
             }
 
-            setLikedRecipes(data.rows)
+            setLikedRecipes(data.recipes)
       } catch (error) {
             console.error("Failed to retrieve recipes:", error);
       } finally {
@@ -81,7 +81,7 @@ async function getFavouriteRecipes() {
                   throw new Error(data.error);
             }
 
-            setfavouriteRecipes(data.rows)
+            setfavouriteRecipes(data.recipes)
       } catch (error) {
             console.error("Failed to retrieve recipes:", error);
       } finally {
