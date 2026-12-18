@@ -103,7 +103,7 @@ return (
             <div className="col-start-2 row-start-1 flex items-center justify-end gap-6 animate-icon-bounce md:col-auto md:row-auto">
 
                   <button type="button"
-                  className={`flex h-[50px] w-[50px] items-center justify-center p-0
+                  className={`flex h-[50px] w-[50px] items-center justify-center p-0 shrink-0 
                         ${darkModeColorChange ? "border-2 border-[#D9D9D9] rounded-lg" : "border-none"}`}
                         onClick={() => {
                               setDarkModeColorChange(!darkModeColorChange);
@@ -147,7 +147,7 @@ return (
                         </button>
 
                         {isLoggedIn && (
-                              <p className="text-white font-bold absolute -translate-x-1/5">
+                              <p className="text-white text-xs font-bold w-[100px] text-center break-all">
                                     {session.user.username}
                               </p>
                         )}
