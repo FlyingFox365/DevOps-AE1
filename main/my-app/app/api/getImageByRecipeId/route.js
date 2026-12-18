@@ -24,7 +24,7 @@ export async function GET(request) {
         }
 
         return Response.json({
-            image: rows[0].photo_data ? `data:${recipe.photo_type};base64,${recipe.photo_data.toString("base64")}` : null
+            image: rows[0].photo_data ? `data:${rows[0].photo_type};base64,${rows[0].photo_data.toString("base64")}` : null
         })
 
     } catch (err) {
