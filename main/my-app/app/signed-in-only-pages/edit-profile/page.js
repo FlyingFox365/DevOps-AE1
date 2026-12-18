@@ -149,7 +149,7 @@ async function updateUserInformation() {
 return (
       <div className="flex flex-col w-full items-center justify-center bg-[#D9D9D9] dark:bg-[#121212] p-1 md:p-10">
 
-            <div className="rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full flex flex-col md:flex-row border-2 border-white">
+            <div className="w-full rounded-xl bg-[#CCCCFF] dark:bg-[#37305C] text-center h-full flex flex-col md:flex-row border-2 border-white">
             
             <div className="relative w-full md:w-1/3 flex flex-col items-center justify-center">
                   
@@ -158,7 +158,7 @@ return (
                         alt="Manage Profile Icon"
                         width={300}
                         height={300}
-                        className="w-[300px] h-[300px] rounded-full object-cover"
+                        className="w-[220px] h-[220px] md:w-[300px] md:h-[300px] rounded-full object-cover"
                         unoptimized
                   />
 
@@ -167,14 +167,14 @@ return (
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
                         onChange={updateProfilePicture}
-                        // className="hidden"
+                        className="max-w-[90%] md:max-w-none"
                         aria-label="Choose profile picture"
                   />
 
                   <button
                         type="button"
                         disabled={uploadingPicture}
-                        className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] absolute -bottom-4 md:bottom-5 px-4 py-1 md:px-10 md:py-3"
+                        className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-4 py-1 md:px-10 md:py-3 mt-3"
                         onClick={() => fileInputRef.current?.click()}
                   >
                         {uploadingPicture ? "Uploading..." : "Change"}
