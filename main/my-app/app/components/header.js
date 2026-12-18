@@ -147,7 +147,7 @@ return (
                         </button>
 
                         {isLoggedIn && (
-                              <p className="text-white font-bold absolute -translate-x-1/5">
+                              <p className="text-white text-xs font-bold w-[100px] text-center break-all">
                                     {session.user.username}
                               </p>
                         )}
