@@ -372,7 +372,7 @@ export default function RecipePage() {
             {String(currentlyEditing) === String(comment.id) ? (
                 <div>
                     <textarea
-                        className="w-full min-h-[60px] resize-y rounded-lg p-2 text-black"
+                        className="w-full min-h-[60px] resize-y rounded-lg p-2 border border-gray-400 bg-white text-black dark:bg-[#2A2A2A] dark:text-white"
                         value={editedComment}
                         maxLength={30}
                         onChange={(e) => {
@@ -528,7 +528,7 @@ export default function RecipePage() {
                                     {isLoggedIn && (
                                         <>
                                             <textarea
-                                                className="w-[230px] h-[30px] resize-none mt-[5px]"
+                                                className="w-[230px] h-[30px] resize-none mt-[5px] bg-white text-black dark:bg-[#2A2A2A] dark:text-white"
                                                 placeholder="Write a comment... (30 Character Maximum)"
                                                 value={comment}
                                                 maxLength={30}
