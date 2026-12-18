@@ -29,6 +29,7 @@ export default function RecipePage() {
     const [like, setLike] = React.useState(false)
     const [fav, setFav] = React.useState(false)
     const [dBcomments, setDBComments] = React.useState([])
+    const [editedComment, setEditedComment] = useState("");
 
     const isLoggedIn = !!session;
 
@@ -225,6 +226,50 @@ export default function RecipePage() {
         }
     }
 
+    async function handleEditComment(commentId) {
+    if (!editedComment.trim()) {
+        setEditedCommentError(true);
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `/api/editComment?commentId=${encodeURIComponent(commentId)}`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    body: editedComment,
+                    is_hidden: false
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Failed to edit comment");
+        }
+
+        setDBComments(prev =>
+            prev.map(comment =>
+                comment.id === commentId
+                    ? { ...comment, body: editedComment }
+                    : comment
+            )
+        );
+
+        setCurrentlyEditing("");
+        setEditedComment("");
+        setEditedCommentError(false);
+
+        } catch (err) {
+            console.error("Failed to edit comment:", err);
+        }
+    }
+
     let imageLayout = "w-[250px] h-[250px] object-cover max-w-none -ml-[50px]"
 
     const stepsList = recipeSteps.map((step, index) => (
@@ -241,48 +286,50 @@ export default function RecipePage() {
     ));
 
     const commentsList = dBcomments.map((comment, index) => (
-        <div
-            key={comment.id || index}
-            className="flex items-start gap-[5px] w-[260px] md:w-[300px] md:ml-3 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] border-2 border-white p-3"
-        >
-            <img
-                src="/placeholder-items/profile.svg"
-                alt="Guest Profile Icon"
-                className="w-[30px] h-[30px]"
-            />
+    <div key={comment.id || index}>
+        {currentlyEditing === comment.id ? (
+            <div>
+                <textarea
+                    className="w-full min-h-[60px] resize-y rounded-lg p-2 text-black"
+                    value={editedComment}
+                    maxLength={30}
+                    onChange={(e) => {
+                        setEditedComment(e.target.value);
+                        setEditedCommentError(false);
+                    }}
+                />
 
-            <div className="relative w-full pr-16 bg-[#D9D9D9] dark:bg-[#121212]">
+                {editedCommentError && (
+                    <p className="text-red-500 text-sm">
+                        Comment cannot be blank.
+                    </p>
+                )}
+
+                <div className="flex gap-2 mt-2">
+                    <button
+                        type="button"
+                        onClick={() => handleEditComment(comment.id)}
+                    >
+                        Save
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => {
+                            setCurrentlyEditing("");
+                            setEditedComment("");
+                            setEditedCommentError(false);
+                        }}
+                    >
+                        Cancel
+                    </button>
+                </div>
+            </div>
+            ) : (
                 <p className="w-[240px] md:w-[280px] mb-[10px] text-left break-words">
                     {comment.body}
                 </p>
-
-                <p className="text-sm text-white text-left">
-                    {comment.username}
-                </p>
-
-                {isLoggedIn && username === comment.username && (
-
-                <button
-                    type="button"
-                    className="flex items-center gap-1 bg-white/20 hover:bg-white/30 text-white text-sm font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
-                    >
-                    Edit
-                </button>
-
-                )}
-
-                {isLoggedIn && session.user.username === comment.username && (
-
-                <button
-                    type="button"
-                    className="flex items-center gap-1 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
-                    >
-                    Delete
-                </button>
-
-                )}
-
-            </div>
+            )}
         </div>
     ));
 
