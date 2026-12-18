@@ -5,7 +5,7 @@
 - Benjamin Haigh-Shipp [Ben&#39;s Github](https://github.com/Fimy32)
 - Hamzah Hussain [Hamzah&#39;s Github](https://github.com/Hamzah572742)
 - Tristan Hall [Tristan&#39;s Github](https://github.com/flyingfox365)
-- Andreas Nilsen 
+- Andreas Nilsen
   [Andreas&#39; Github](https://github.com/AndreasOverasNilsen)
 
 ## Repository Link:
@@ -38,7 +38,7 @@
 * GitHub Actions logs, with the server log printed when e2e fails, and uploaded Cypress screenshots
 
 - [Cyprus]()
-**Monitoring**
+  **Monitoring**
 
 * The `/api/health` endpoint, which checks the database connection
 * Render health check, Events page and build-failure emails
@@ -80,7 +80,29 @@ One of the key features that was in the initial plan was logging through 3rd par
 
 Equally present on the login page is the Forgot Password button. While an important feature to have, it was determined that working with Email APIs was far above the projects cope, so it was never assigned in the Kanban.
 
+## Database
+
+DishIT uses MySQL 8. The schema and sample data are SQL files in db/init, loaded in Docker locally and in CI. Tables cover users, recipes, ingredients, steps, likes, favourites, comments and moderation. Images are stored as binary data in the database. On Render, the database runs as a private service.
+
+![1797606385153](image/Documentation/1797606385153.png)
+
+
+![1797606422914](image/Documentation/1797606422914.png)
+
+
+![1797606828748](image/Documentation/1797606828748.png)
+
+
+
 ## Deployment
+
+DishIT is hosted on Render as a web service. Every push to the main branch on GitHub triggers an automatic build and deploy from the main/my-app folder. Secrets and database settings are stored in Render's dashboard, not in the repository. If a build fails, the last working version stays live.
+
+![1797607032634](image/Documentation/1797607032634.png)
+
+![1797607083261](image/Documentation/1797607083261.png)
+
+![1797607104528](image/Documentation/1797607104528.png)
 
 ## Security
 
@@ -106,8 +128,8 @@ WHERE id = ?`,
   recipeId
 ]);
 ```
-_Code Snippet 1 In the editRecipe route, a parameterized query (As represented by the '?' characters) helps prevent SQL injection_
 
+_Code Snippet 1 In the editRecipe route, a parameterized query (As represented by the '?' characters) helps prevent SQL injection_
 
 # Implementation of DevOps, including Workflow and collaborative engineering
 
@@ -129,7 +151,7 @@ _Figure 3: The initial Trello (A Kanban Software) showing which tasks were assig
 ![Kanban](finalTrello.png)
 _Figure 4: The final Trello_
 
-As seen above in Figure 3, Trello was a useful tool for assigning tasks. Since an agile methodology was adapted, Trello was referenced weekly in the developers' scrum meeting, to review which tasks had been completed, and which tasks could be completed by the following week. This lent itself to a very adaptable workflow as the developers could slow down or speed up completing Trello tasks relative to their difficulty. However, to ensure the project would be completed on time there were three major sprints that took place Roughly 33% and 66% of the way through the project. These had - at the time - manageable goals for the team to meet. Despite this, the goalposts were not met. This will be reviewed below in more detail. 
+As seen above in Figure 3, Trello was a useful tool for assigning tasks. Since an agile methodology was adapted, Trello was referenced weekly in the developers' scrum meeting, to review which tasks had been completed, and which tasks could be completed by the following week. This lent itself to a very adaptable workflow as the developers could slow down or speed up completing Trello tasks relative to their difficulty. However, to ensure the project would be completed on time there were three major sprints that took place Roughly 33% and 66% of the way through the project. These had - at the time - manageable goals for the team to meet. Despite this, the goalposts were not met. This will be reviewed below in more detail.
 
 ## Weeks 1-5
 
@@ -191,7 +213,7 @@ Additionally, it enabled easy merging of features, with zero merge conflicts enc
 DishIT is tested at three levels, and every push to main is checked automatically by GitHub Actions. The pipeline has two jobs. The first installs the project on Node 22, runs ESLint with the Next.js rules, and runs the unit and component tests with coverage. The second starts a MySQL 8 database, loads the SQL files from the db folder, builds the app, starts it, and runs the end-to-end tests.
 
 - [Monitoring and logging](monitoring/MONITORING.md)
-Unit and component tests use Jest with React Testing Library, user-event and jest-dom, running in a simulated browser called jsdom. The Next.js Jest setup compiles the code. API routes are tested with the database mocked, so the tests are fast and need no real database. Jest also measures coverage and fails the build if it drops below a set minimum. That minimum is low at the moment.
+  Unit and component tests use Jest with React Testing Library, user-event and jest-dom, running in a simulated browser called jsdom. The Next.js Jest setup compiles the code. API routes are tested with the database mocked, so the tests are fast and need no real database. Jest also measures coverage and fails the build if it drops below a set minimum. That minimum is low at the moment.
 
 End-to-end tests use Cypress. They run in a real browser against the running app and database, and cover logging in, browsing and searching recipes, viewing a recipe, comments, the profile pages and the settings page. A route integrity test also checks that every link and API call in the code points to a page or route that exists.
 
