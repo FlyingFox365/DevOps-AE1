@@ -67,8 +67,8 @@ The application was designed to accommodate users across different devices, wind
 
 First, mobile responsiveness was considered, making sure that users, no matter what device they use, are able to view the site consistently across different devices.
 
+<img width="1284" height="2469" alt="Mobile View" src="https://github.com/user-attachments/assets/abb165b9-f008-40cf-b29e-ec5487b6cce9" />
 
-![1797543341945](image/Documentation/1797543341945.png)
 _Figure 1: a screenshot of the site on a mobile device_
 
 Another way this project focuses on catering to users needs is by adapting to different window sizes, helping to ensure a consistent experience and provide greater accessibility. The site also has two alternating themes (Light and Dark mode) that the user can flip regardless of the page they are on to further fit their needs.
