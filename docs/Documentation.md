@@ -112,13 +112,13 @@ _Code Snippet 1 In the editRecipe route, a parameterized query (As represented b
 
 ## Planning
 
-Once the project commenced, the development team was assembled, and the brief was handed out. This gave the team a guide on what web project we were to create, including a step by step break down of required features. Using this the team researched and agreed upon a general color scheme and UI layout. This went through a handful of iterations as the front end development evolved, but the color scheme and components - including elements such as the header, footer and Logo placements - remains unchanged. Despite this, there was one major change in the dark mode. It was determined the white on black pallet was too basic, and a new one was devised by a front end developer midway through the project. This newer design incorporated more or a purple and blue pallet, complementing the light mode a lot more. Some initial wireframes for each page can be viewed below in FigureX, while the final mockups can be observed in the final wireframes link.
+Once the project commenced, the development team was assembled, and the brief was handed out. This gave the team a guide on what web project we were to create, including a step by step break down of required features. Next the team researched and agreed upon a general color scheme and UI layout. This went through a handful of iterations as the front end development evolved, but the color scheme and components - including elements such as the header, footer and Logo placements - remains unchanged. Despite this, there was one major change in the dark mode. It was determined the white on black pallet was too basic, and a new one was devised by a front end developer midway through the project. This newer design incorporated more or a purple and blue pallet, complementing the light mode a lot more. Some initial wireframes for each page can be viewed below in FigureX, while the final mockups can be observed in the final wireframes link.
 
 ![](initialFigmaConcept.png)
 
 _Figure 2: The initial mockup plan cross-referenced throughout the project to design the front end. This was completed on software called Figma_
 
-[Final Wireframes](https://www.figma.com/design/9lWxODBapw1AybcrfsebRG/Main-Pages?node-id=5-2&p=f&t=NKjmMy4zunTLcg8T-0)
+[Final Wireframes](https://www.figma.com/design/9lWxODBapw1AybcrfsebRG/Main-Pages?node-id=5-2&t=1eGtEeH1WDqZchjM-1)
 
 To ensure the work could be completed within the project timeline, the team arranged an initial sprint after the first session. This time was used to conceptualize the project itself, as well as divide up tasks between team members.
 
