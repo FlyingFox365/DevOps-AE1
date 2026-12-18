@@ -525,26 +525,30 @@ export default function RecipePage() {
                                         handleAddComment();
                                     }}>
 
-                                        <textarea
-                                            className="w-[230px] h-[30px] resize-none mt-[5px]"
-                                            placeholder="Write a comment... (30 Character Maximum)"
-                                            value={comment}
-                                            maxLength={30}
-                                            onChange={(e) => {
-                                                setComment(e.target.value);
+                                    {loggedIn && (
+                                        <>
+                                            <textarea
+                                                className="w-[230px] h-[30px] resize-none mt-[5px]"
+                                                placeholder="Write a comment... (30 Character Maximum)"
+                                                value={comment}
+                                                maxLength={30}
+                                                onChange={(e) => {
+                                                    setComment(e.target.value);
 
-                                                if (e.target.value.trim() !== "") {
-                                                    setCommentError(false);
-                                                }
-                                            }}
-                                        />
+                                                    if (e.target.value.trim() !== "") {
+                                                        setCommentError(false);
+                                                    }
+                                                }}
+                                            />
 
-                                        <button
-                                            type="submit"
-                                            className="ml-[10px] md:-translate-y-[10px]"
-                                        >
-                                            Send
-                                        </button>
+                                            <button
+                                                type="submit"
+                                                className="ml-[10px] md:-translate-y-[10px]"
+                                            >
+                                                Send
+                                            </button>
+                                        </>
+                                        )}
 
                                     </form>
 
