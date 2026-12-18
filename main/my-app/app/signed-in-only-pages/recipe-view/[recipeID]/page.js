@@ -406,14 +406,19 @@ export default function RecipePage() {
                         </div>
                     </div>
                 ) : (
-                    <p className="w-full mb-[10px] text-left break-words text-black dark:text-white">
-                        {comment.body}
-                    </p>
+                    <>
+                        <p className="text-sm text-white text-left">
+                            {comment.username}
+                        </p>
+                        <p className="w-full mb-[10px] text-left break-words text-black dark:text-white">
+                            {comment.body}
+                        </p>
+
+                    </>
+                    
                 )}
 
-                <p className="text-sm text-white text-left">
-                    {comment.username}
-                </p>
+                
 
                 {isLoggedIn && username === comment.username && (
                     <div className="flex gap-2 mt-3">
@@ -561,7 +566,7 @@ export default function RecipePage() {
                                     </p>
                                 )}
 
-                                <div className="order-7 md:order-none ml-0 md:ml-[70px] space-y-[25px] pb-[30px] mt-[15px]">
+                                <div className="order-7 md:order-none ml-0 md:ml-[70px] space-y-[25px] mt-[15px]">
                                     {commentsList}
                                 </div>
 
