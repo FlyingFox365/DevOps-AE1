@@ -20,6 +20,7 @@ export default function RecipePage() {
     const params = useParams();
     const recipeID = params.recipeID;
 
+    const [recipeImage, setRecipeImage] = useState(null);
     const [comment,setComment]=React.useState("")
     const [comments, setComments] = React.useState([])
     const [currentSelectedComment, setCurrentSelectedComment] = React.useState("")
@@ -109,6 +110,45 @@ export default function RecipePage() {
         checkLikeAndFavourite();
     }
     }, [recipeID, session, status]);
+
+    useEffect(() => {
+        if (!recipeID) return;
+
+        let cancelled = false;
+
+        async function getRecipeImage() {
+            try {
+                setRecipeImage(null);
+
+                const response = await fetch(
+                    `/api/getImageByRecipeId?id=${recipeID}`
+                );
+
+                if (response.status === 404) {
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error);
+                }
+
+                if (!cancelled) {
+                    setRecipeImage(data.image);
+                }
+
+            } catch (err) {
+                console.error("Failed to retrieve recipe image:", err);
+            }
+        }
+
+        getRecipeImage();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [recipeID]);
 
     async function handleLike() {
         if (!session?.user?.email) return;
@@ -344,7 +384,11 @@ export default function RecipePage() {
 
                 )}
                
-        <img src="/placeholder-items/pasta.png" alt="Recipe Image" className={imageLayout}/>
+        <img 
+            src={recipeImage} 
+            alt="Recipe Image"
+            className={imageLayout}
+        />
 
         </div>
 
