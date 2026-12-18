@@ -81,7 +81,7 @@ async function updateProfilePicture(event) {
 
         formData.append("image", file);
 
-        const response = await fetch("/api/editProfilePic", {
+        const response = await fetch(`/api/editProfilePic?email=${encodeURIComponent(session.user.email)}`, {
             method: "POST",
             body: formData
         });
