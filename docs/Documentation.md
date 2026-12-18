@@ -88,10 +88,11 @@ DishIT uses MySQL 8. The schema and sample data are SQL files in db/init, loaded
 
 
 ![1797606422914](image/Documentation/1797606422914.png)
+_Figure 2 & 3: The schema used for the database_
 
 
-![1797606828748](image/Documentation/1797606828748.png)
-
+![1797606828748](image/Documentation/1797606828748.png) \
+_Figure 4: The Container for the DB_
 
 
 ## Deployment
@@ -103,6 +104,7 @@ DishIT is hosted on Render as a web service. Every push to the main branch on Gi
 ![1797607083261](image/Documentation/1797607083261.png)
 
 ![1797607104528](image/Documentation/1797607104528.png)
+_Figure 5, 6 & 7 demonstrating the Render Pipeline_
 
 ## Security
 
@@ -135,21 +137,21 @@ _Code Snippet 1 In the editRecipe route, a parameterized query (As represented b
 
 ## Planning
 
-Once the project commenced, the development team was assembled, and the brief was handed out. This gave the team a guide on what web project we were to create, including a step by step break down of required features. Next the team researched and agreed upon a general color scheme and UI layout. This went through a handful of iterations as the front end development evolved, but the color scheme and components - including elements such as the header, footer and Logo placements - remains unchanged. Despite this, there was one major change in the dark mode. It was determined the white on black pallet was too basic, and a new one was devised by a front end developer midway through the project. This newer design incorporated more or a purple and blue pallet, complementing the light mode a lot more. Some initial wireframes for each page can be viewed below in FigureX, while the final mockups can be observed in the final wireframes link.
+Once the project commenced, the development team was assembled, and the brief was handed out. This gave the team a guide on what web project we were to create, including a step by step break down of required features. Next the team researched and agreed upon a general color scheme and UI layout. This went through a handful of iterations as the front end development evolved, but the color scheme and components - including elements such as the header, footer and Logo placements - remains unchanged. Despite this, there was one major change in the dark mode. It was determined the white on black pallet was too basic, and a new one was devised by a front end developer midway through the project. This newer design incorporated more or a purple and blue pallet, complementing the light mode a lot more. Some initial wireframes for each page can be viewed below in Figure 8, while the final mockups can be observed in the final wireframes link.
 
 ![](initialFigmaConcept.png)
 
-_Figure 2: The initial mockup plan cross-referenced throughout the project to design the front end. This was completed on software called Figma_
+_Figure 8: The initial mockup plan cross-referenced throughout the project to design the front end. This was completed on software called Figma_
 
 [Final Wireframes](https://www.figma.com/design/9lWxODBapw1AybcrfsebRG/Main-Pages?node-id=5-2&t=1eGtEeH1WDqZchjM-1)
 
 To ensure the work could be completed within the project timeline, the team arranged an initial sprint after the first session. This time was used to conceptualize the project itself, as well as divide up tasks between team members.
 
 TRELLO PICTURE HERE
-_Figure 3: The initial Trello (A Kanban Software) showing which tasks were assigned to whom_
+_Figure 9: The initial Trello (A Kanban Software) showing which tasks were assigned to whom_
 
 ![Kanban](finalTrello.png)
-_Figure 4: The final Trello_
+_Figure 10: The final Trello_
 
 As seen above in Figure 3, Trello was a useful tool for assigning tasks. Since an agile methodology was adapted, Trello was referenced weekly in the developers' scrum meeting, to review which tasks had been completed, and which tasks could be completed by the following week. This lent itself to a very adaptable workflow as the developers could slow down or speed up completing Trello tasks relative to their difficulty. However, to ensure the project would be completed on time there were three major sprints that took place Roughly 33% and 66% of the way through the project. These had - at the time - manageable goals for the team to meet. Despite this, the goalposts were not met. This will be reviewed below in more detail.
 
@@ -200,7 +202,7 @@ DISCUSS CONTINUOUS INTEGRATION, BRANCHES AND DIFFERENT TEAM MEMBERS
 
 On Week 7 of the project, the site was successfully deployed. This shifted the workflow for the front and back end developers, as it increased the rate they could efficiently test their code. Rather than having to run and update their own local application, they could now just load a URL into the browser allowing for seamless continuous integration.
 
-![](branches.png)_Figure 5: An example of branches created to practice continuous integration on GitHub_
+![](branches.png)_Figure 11: An example of branches created to practice continuous integration on GitHub_
 
 Another way the team practiced continuous integration was through utilizing source control software to create personal branches of the project. This meant developers could create and implement their own features (as outlined on Trello) at their own pace independent of what someone else was working on. The idea was each member would thoroughly test their specific branch before ever merging to main. This process kept up until the very last week, where due to the back end developer falling behind as discussed above, new features were getting tested on main branch out of haste. In the future, this is something that will be avoided, as it caused issues, in particular when multiple developers attempted to push simultaneously.
 
@@ -222,7 +224,7 @@ For monitoring, the app has a health endpoint at /api/health. It checks the data
 For logging, the server writes errors to the console, and Render collects them on its Logs page. For local development, the npm script dev:log runs the app and saves a copy of the output to a timestamped file in docs/monitoring/logs. In the pipeline, the server log is printed when the end-to-end tests fail, and Cypress screenshots are uploaded as files to help find the cause.
 
 Another way the site was tested was through load testing. Since the software is deployed on a Free Render platform, the sites capacity is inherently limited. Because of this, the site was tested with a smaller amount in mind, 25 users. ![Load Test Image](loadTest.png)
-_Figure 6: An example of a load test. This was done through a site called "Loadster". Despite the limitations of a free Render deploy, pages were still loading in less than 10 seconds, with no crashes or errors. This reflects how strongly the site is programmed_
+_Figure 12: An example of a load test. This was done through a site called "Loadster". Despite the limitations of a free Render deploy, pages were still loading in less than 10 seconds, with no crashes or errors. This reflects how strongly the site is programmed_
 
 # Reflection
 
