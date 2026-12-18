@@ -12,6 +12,12 @@
 
 [Tristan&#39;s Github Repository](https://github.com/FlyingFox365/DevOps-AE1)
 
+## Deployed Website Link:
+
+https://devops-ae1.onrender.com/
+
+(Deployed on Render)
+
 ## Technologies Used (Tech Stack)
 
 ### Front End
