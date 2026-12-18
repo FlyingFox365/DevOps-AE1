@@ -359,7 +359,7 @@ export default function RecipePage() {
         >
             <div className="flex items-center gap-2 mb-3">
                 <img
-                    src="/placeholder-items/profile.svg"
+                    src={comment.profilePicture || "/placeholder-items/profile.svg"}
                     alt="Profile Icon"
                     className="w-[30px] h-[30px]"
                 />
