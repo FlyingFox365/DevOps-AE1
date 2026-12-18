@@ -29,7 +29,7 @@ export async function GET(request) {
                 ON c.recipe_id = r.id
             INNER JOIN users u
                 ON c.user_id = u.id
-            WHERE r.id = ?
+            WHERE r.id = ? AND c.is_hidden = 0
             ORDER BY c.created_at DESC
         `, [recipeId]);
 

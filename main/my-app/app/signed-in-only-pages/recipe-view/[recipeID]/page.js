@@ -557,7 +557,7 @@ export default function RecipePage() {
                                     </p>
                                 )}
 
-                                <div className="order-7 md:order-none ml-0 md:ml-[70px] grid grid-cols-1 md:grid-cols-2 gap-5 mt-[15px] pb-[30px]">
+                                <div className="order-7 md:order-none ml-0 md:ml-[70px] grid grid-cols-1 md:grid-cols-2 justify-items-center gap-5 mt-[15px] pb-[30px]">
                                     {commentsList}
                                 </div>
 
