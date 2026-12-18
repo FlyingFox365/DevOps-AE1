@@ -17,7 +17,9 @@ Our aim was to provide users with a platform to share their recipes and build a 
 
 ### Users
 
-Logged-in and logged-out users visiting the website are taken to the homepage. While this remains the same for both, their access to features differs, with logged-out users only able to browse recipes, whereas logged-in users have access to all features.
+Logged-in and logged-out users visiting the website are taken to the homepage. While this remains the same for both, their access to features differs, with logged-out users only able to browse recipes, whereas logged-in users have access to all features. A user commonly used for testing features is VeganVicky: \
+Email: _Vicky@example.com_ \
+Password: _pass333_
 
 
 ### Browsing Recipes
@@ -32,7 +34,7 @@ Logged-in and logged-out users can click the profile icon in the top corner of t
 
 New users can click the "Don't have an account?" link underneath the Sign In button. They will then be taken to the sign-up page, where they will be prompted to enter their email address, username and password.
 
-For users who have forgotten their password, they can click the "Forgot Password" link underneath the Sign In button. This will take them to the password reset page, where they will be prompted to enter their username or email address.
+For users who have forgotten their password, they can click the "Forgot Password" link underneath the Sign-In button. This will take them to the password reset page, where they will be prompted to enter their username or email address.
 
 
 ### Creating and Managing Recipes
@@ -48,7 +50,7 @@ Logged-in users can access their profile by clicking their profile picture and s
 
 ### Viewing Likes and Favourites
 
-Logged-in users can view their liked and favourited recipes by clicking their profile picture and selecting the Likes and Fav section from the dropdown menu. They can then scroll through their liked and favourited recipes.
+Logged-in users can view their liked and favorite recipes by clicking their profile picture and selecting the Likes and Fav section from the dropdown menu. They can then scroll through their liked and favorite recipes.
 
 ### Settings
 
