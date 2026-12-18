@@ -4,11 +4,12 @@ import Link from "next/link";
 import Image from "next/image";
 import Searchbar from "./search-bar";
 import ProfileMenu from "./profile-menu";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { signOut, useSession } from "next-auth/react";
 import { useTheme } from "./theme-provider";
 
 export default function Header() {
+const [profilePicture, setProfilePicture] = useState(null);
 const [profileMenuState, setProfileMenuState] = useState(false);
 const [darkModeColorChange, setDarkModeColorChange] = useState(false);
 const [profileColorChange, setProfileColorChange] = useState(false);
@@ -16,6 +17,47 @@ const [dishColorChange, setDishColorChange] = useState(false);
 const { data: session, status } = useSession();
 const isLoggedIn = !!session;
 const { theme, toggleTheme } = useTheme();
+
+const email = session?.user?.email;
+
+useEffect(() => {
+      if (!email) {
+            setProfilePicture(null);
+            return;
+      }
+
+      let cancelled = false;
+
+      async function getProfilePicture() {
+            try {
+                  setProfilePicture(null);
+
+                  const response = await fetch(`/api/getProfilePic?email=${encodeURIComponent(email)}`);
+
+                  if (!response.ok) {
+                        throw new Error("Failed to retrive profile picture");
+                  }
+
+                  const data = await response.json();
+
+                  if (!cancelled) {
+                        setProfilePicture(data.image);
+                  }
+            } catch (err) {
+                  console.error("Failed to retrive profile picture:", err);
+
+                  if (!cancelled) {
+                        setProfilePicture(null);
+                  }
+            }
+
+      }
+      getProfilePicture();
+
+      return () => {
+            cancelled = true;
+      }
+}, [email])
 
 
 return (
@@ -93,10 +135,14 @@ return (
                         }}
                   >
                         <Image
-                              src="/ui-buttons/profile-icon.png"
-                              alt="Guest Profile Icon"
+                              src={
+                                    isLoggedIn && profilePicture ? profilePicture : "/ui-buttons/profile-icon.png"
+                              }
+                              alt="Profile Icon"
                               width={50}
                               height={50}
+                              className="w-[50px] h-[50px] rounded-full object-cover"
+                              unoptimized
                         />
                         </button>
 
