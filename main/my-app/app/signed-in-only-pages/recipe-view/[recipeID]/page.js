@@ -305,10 +305,6 @@ export default function RecipePage() {
     }
 
     async function handleDeleteComment(commentId) {
-        if (!window.confirm("Are you sure you want to delete this comment?")) {
-            return;
-        }
-
         try {
             const response = await fetch(
                 `/api/deleteComment?commentId=${encodeURIComponent(commentId)}`,
@@ -420,7 +416,7 @@ export default function RecipePage() {
                 </p>
 
                 {isLoggedIn && username === comment.username && (
-                    <div className="flex gap-2 mt-3">
+                    <div className="flex gap-2 mt-3 rounded-xl bg-[#D9D9D9] dark:bg-[#121212] text-center border-2 border-white p-5 flex flex-col items-center justify-between relative">
 
                         <button
                             type="button"
