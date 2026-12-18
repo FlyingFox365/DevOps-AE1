@@ -355,7 +355,7 @@ export default function RecipePage() {
     const commentsList = dBcomments.map((comment, index) => (
         <div
             key={comment.id || index}
-            className="flex items-start gap-[5px] w-[260px] md:w-[300px] md:ml-3 rounded-xl bg-[#7E7AE6] dark:bg-[#D911CB] border-2 border-white p-3"
+            className="flex items-start gap-[5px] w-[260px] md:w-[300px] md:ml-3 rounded-xl bg-[#D9D9D9] dark:bg-[#121212] text-center border-2 border-white p-5 flex flex-col items-center justify-between relative"
         >
             <img
                 src="/placeholder-items/profile.svg"
@@ -363,7 +363,7 @@ export default function RecipePage() {
                 className="w-[30px] h-[30px]"
             />
 
-            <div className="w-full min-w-0 rounded-xl bg-[#D9D9D9] dark:bg-[#121212] text-center border-2 border-white p-5 flex flex-col items-center justify-between relative">
+            <div className="w-full min-w-0">
 
                 {String(currentlyEditing) === String(comment.id) ? (
                     <div>
