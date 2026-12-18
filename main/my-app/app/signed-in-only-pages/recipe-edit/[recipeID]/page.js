@@ -242,7 +242,7 @@ export default function EditRecipe() {
             )
         );
 
-        router.push("/main/myRecipes");
+        router.push("/signed-in-only-pages/my-recipes");
 
     } catch (error) {
         console.error("Recipe deletion error:", error);
