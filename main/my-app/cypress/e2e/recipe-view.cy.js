@@ -12,20 +12,21 @@ describe('Recipe view', () => {
     cy.contains('Done!');
   });
 
-    it('refuses an empty comment', () => {
+  it('refuses an empty comment', () => {
     cy.visit('/signed-in-only-pages/recipe-view/1');
     cy.contains('Cook the pasta');
     cy.wait(1500); // let React hydrate so the form handler is attached
     cy.contains('button', 'Send').click();
-    cy.contains("Please don't leave the comment blank");
+    cy.contains('Please enter a comment of up to 30 characters.');
   });
 
-  it('adds a comment (stored in page state only)', () => {
+  it('adds a comment and shows it in the list', () => {
+    const text = `Looks great ${Date.now()}`; // unique, and under the 30 character limit
     cy.visit('/signed-in-only-pages/recipe-view/1');
     cy.contains('Cook the pasta');
     cy.wait(1500); // let React hydrate
-    cy.get('textarea[placeholder="Write a comment..."]').type('Looks great').should('have.value', 'Looks great');
+    cy.get('textarea[placeholder^="Write a comment"]').type(text).should('have.value', text);
     cy.contains('button', 'Send').click();
-    cy.contains('Looks great');
+    cy.contains(text);
   });
 });
