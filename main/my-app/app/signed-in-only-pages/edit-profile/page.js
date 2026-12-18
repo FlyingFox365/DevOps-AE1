@@ -167,7 +167,7 @@ return (
                         type="file"
                         accept="image/jpeg,image/png"
                         onChange={updateProfilePicture}
-                        className="hidden"
+                        // className="hidden"
                         aria-label="Choose profile picture"
                   />
 
@@ -217,7 +217,7 @@ return (
                               <p role="alert" className="text-red-600 text-sm mt-5">
                                     {pictureError}
                               </p>
-                              )}
+                        )}
                   </div>
 
                   <div className="flex flex-col justify-center items-center py-1">
