@@ -2,15 +2,19 @@
 
 import React, { useState } from "react";
 import { useParams } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 export default function EditRecipe() {
+  const { data: session } = useSession();
+  const router = useRouter();
   const params = useParams();
   const recipeID = params.recipeID;
   const [recipes, setRecipes] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
   const [pageError, setPageError] = React.useState("");
   const [saving, setSaving] = useState(false);
-  const [deleteing, setDeleting] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [saveError, setSaveError] = useState("");
   const [imageFile, setImageFile] = React.useState(null);
   const [imagePreview, setImagePreview] = React.useState(null);
@@ -47,7 +51,7 @@ export default function EditRecipe() {
           id: recipe.id,
           name: recipe.title,
           description: recipe.description ?? "",
-          image: recipe.image ?? "/public/dish-icons/light-dish-icon.png",
+          image: recipe.image,
           privacy: recipe.is_public ? "Public" : "Private",
           steps: (recipe.steps).map(step => 
             typeof step === "string" ? step : step.instruction
@@ -103,6 +107,60 @@ export default function EditRecipe() {
         quantity.join(",").trim()
       ];
     });
+
+  async function deleteRecipe() {
+    if (deleting) return;
+
+    const recipe = recipes[currentSelectedRecipe];
+
+    if (!recipe) return;
+
+    if (!session?.user?.email) {
+        setSaveError("You must be logged in to delete a recipe.");
+        return;
+    }
+
+    const confirmDelete = window.confirm(
+        `Are you sure you want to delete "${recipe.name}"?`
+    );
+
+    if (!confirmDelete) return;
+
+    setDeleting(true);
+    setSaveError("");
+
+    try {
+        const response = await fetch(
+            `/api/editRecipe?recipeId=${encodeURIComponent(recipe.id)}&email=${encodeURIComponent(session.user.email)}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Failed to delete recipe");
+        }
+
+        console.log("Recipe deleted:", data.recipeId);
+
+        setRecipes(previous =>
+            previous.filter(
+                item => item.id !== recipe.id
+            )
+        );
+
+        router.push("/main/myRecipes");
+
+    } catch (error) {
+        console.error("Recipe deletion error:", error);
+        setSaveError(error.message);
+
+    } finally {
+        setDeleting(false);
+    }
+  }
 
     if (formattedIngredients.some(
       ingredient => !ingredient[0] || !ingredient[1]
@@ -477,25 +535,11 @@ export default function EditRecipe() {
 
           <button
             type="button"
+            disabled={deleting}
             className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] px-3 py-1 md:-translate-x-[80px]"
-            onClick={() => {
-              let removeCounter = 0;
-              const remainingRecipes = [];
-
-              while (removeCounter < recipes.length) {
-                if (removeCounter !== currentSelectedRecipe) {
-                  remainingRecipes.push(recipes[removeCounter]);
-                }
-                removeCounter++;
-              }
-              setRecipes(remainingRecipes);
-
-              if (remainingRecipes.length > 0) {
-                setCurrentSelectedRecipe(0);
-              }
-            }}
+            onClick={deleteRecipe}
           >
-            Delete
+            {deleting ? "Deleting...": "Delete"}
           </button>
           {saveError && (
             <p className="text-red-500 mt-3">
@@ -545,20 +589,20 @@ export default function EditRecipe() {
         {<button
           type="button"
           className="text-[28px] md:text-[40px] text-black dark:text-white md:mr-[80px]"
-          onClick={() => {
-      const changedPrivacy =
-        recipes[currentSelectedRecipe].privacy === "Public"
-            ? "Private"
-            : "Public";
+          onClick={async () => {
+            const changedPrivacy =
+              recipes[currentSelectedRecipe].privacy === "Public"
+                  ? "Private"
+                  : "Public";
 
-    updatePrivacy(changedPrivacy);
+          updatePrivacy(changedPrivacy);
 
-    setRecipes(prev => prev.map((recipe, index) =>
-        index === currentSelectedRecipe
-            ? { ...recipe, privacy: changedPrivacy }
-            : recipe
-          ));
-      }}
+          setRecipes(prev => prev.map((recipe, index) =>
+              index === currentSelectedRecipe
+                  ? { ...recipe, privacy: changedPrivacy }
+                  : recipe
+                ));
+            }}
         >
           Recipe is {recipes[currentSelectedRecipe].privacy}
         </button> }

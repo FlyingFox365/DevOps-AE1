@@ -254,7 +254,7 @@ export async function DELETE(request) {
         if (connection && transactionStarted) {
             try {
                 await connection.rollback();
-            } catch {
+            } catch (rollbackError) {
                 console.error("Rollback failed:", rollbackError);
             }
         }
