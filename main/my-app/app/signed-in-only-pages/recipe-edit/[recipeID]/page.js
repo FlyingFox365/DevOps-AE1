@@ -41,7 +41,7 @@ export default function EditRecipe() {
       try {
         console.log("FETCHING RECIPE ID:", recipeID);
 
-        const response =  await fetch(`/api/getRecipeById?recipeId=${recipeID}`);
+        const response =  await fetch(`/api/getRecipeById?id=${recipeID}`);
 
         const data = await response.json();
 
@@ -59,10 +59,10 @@ export default function EditRecipe() {
           description: recipe.description ?? "",
           image: recipe.image,
           privacy: recipe.is_public ? "Public" : "Private",
-          steps: (data.steps).map(step => 
+          steps: (data.Steps).map(step => 
             typeof step === "string" ? step : step.instruction
           ),
-          ingredients: (data.ingredients).map( ingredient => 
+          ingredients: (data.Ingredients).map( ingredient => 
             Array.isArray(ingredient) ? `${ingredient[0]}, ${ingredient[1]}` : `${ingredient.name}, ${ingredient.quantity}`
           )
         }
