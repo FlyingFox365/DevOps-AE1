@@ -505,7 +505,6 @@ export default function RecipePage() {
                             {recipeDetails?.title}
                         </h1>
 
-                        {isLoggedIn && (
                             <>
 
                                 <h1 className="order-4 md:order-none text-[24px] md:text-[30px] text-black dark:text-white mt-5 ml-0 md:-ml-[80px]">
@@ -562,7 +561,6 @@ export default function RecipePage() {
                                 </div>
 
                             </>
-                        )}
 
                     </div>
 
