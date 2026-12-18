@@ -525,7 +525,7 @@ export default function RecipePage() {
                                         handleAddComment();
                                     }}>
 
-                                    {loggedIn && (
+                                    {isLoggedIn && (
                                         <>
                                             <textarea
                                                 className="w-[230px] h-[30px] resize-none mt-[5px]"
