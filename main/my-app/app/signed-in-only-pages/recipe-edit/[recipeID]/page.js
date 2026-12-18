@@ -53,11 +53,30 @@ export default function EditRecipe() {
 
         const recipe = data.RecipeDetails[0];
 
+        let recipeImage = "/dish-icons/light-dish-icon.png";
+
+        try {
+            const imageResponse = await fetch(
+                `/api/getImageByRecipeId?id=${recipe.id}`
+            );
+
+            if (imageResponse.ok) {
+                const imageData = await imageResponse.json();
+
+                if (imageData.image) {
+                    recipeImage = imageData.image;
+                }
+            }
+
+        } catch (error) {
+            console.error("Failed to load recipe image:", error);
+        }
+
         const formattedRecipe = {
           id: recipe.id,
           name: recipe.title,
           description: recipe.description ?? "",
-          image: recipe.image,
+          image: recipeImage,
           privacy: recipe.is_public ? "Public" : "Private",
           steps: (data.Steps).map(step => 
             typeof step === "string" ? step : step.instruction
@@ -151,9 +170,10 @@ export default function EditRecipe() {
         }
 
         const updatedRecipe = {
+            ...recipes[currentSelectedRecipe],
             ...currentlyEditingRecipe,
-            image: imagePreview ||
-                recipes[currentSelectedRecipe].image
+            id: recipes[currentSelectedRecipe].id,
+            image: imagePreview || recipes[currentSelectedRecipe].image
         };
 
         setRecipes(previous =>
@@ -338,7 +358,11 @@ export default function EditRecipe() {
               steps: editedStepsList,
               ingredients: currentlyEditingRecipe.ingredients,
             };
-            setCurrentlyEditingRecipe(changedRecipe);
+
+            setCurrentlyEditingRecipe(previous => ({
+              ...previous,
+              steps: editedStepsList
+            }));
           }}
         />,
       );
@@ -412,7 +436,10 @@ export default function EditRecipe() {
               steps: currentlyEditingRecipe.steps,
               ingredients: editedIngredientsList,
             };
-            setCurrentlyEditingRecipe(changedRecipe);
+            setCurrentlyEditingRecipe(previous => ({
+              ...previous,
+              ingredients: editedIngredientsList
+            }));
           }}
         />,
       );
@@ -471,7 +498,10 @@ export default function EditRecipe() {
               steps: currentlyEditingRecipe.steps,
               ingredients: currentlyEditingRecipe.ingredients,
             };
-            setCurrentlyEditingRecipe(changedRecipe);
+            setCurrentlyEditingRecipe(previous => ({
+              ...previous,
+              name: e.target.value
+            }));
           }}
         />
 
@@ -487,6 +517,7 @@ export default function EditRecipe() {
       <div className="flex mt-[40px] md:-translate-x-[100px] gap-[100px]">
         <button
           type="button"
+          disabled={saving}
           className="text-[30px] text-black dark:text-white"
           onClick={upadteRecipe}
         >
