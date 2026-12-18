@@ -40,6 +40,14 @@ useEffect(() => {
 
                   const data = await response.json();
 
+                  console.log("Profile picture response:", {
+                        status: response.status,
+                        hasImage: !!data.image,
+                        imageStart: typeof data.image === "string"
+                              ? data.image.slice(0, 40)
+                              : null
+                        });
+
                   if (!cancelled) {
                         setProfilePicture(data.image);
                   }
