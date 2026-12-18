@@ -167,7 +167,7 @@ return (
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
                         onChange={updateProfilePicture}
-                        className="max-w-[90%] md:max-w-none"
+                        className="max-w-[90%] md:max-w-none md:ml-40"
                         aria-label="Choose profile picture"
                   />
 
