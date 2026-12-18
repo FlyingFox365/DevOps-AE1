@@ -1,5 +1,5 @@
 # DishIT
-https://devops-ae1.onrender.com/
+[Checkout the official deployed site!](https://devops-ae1.onrender.com/)
 
 ## Project Documentation
 
