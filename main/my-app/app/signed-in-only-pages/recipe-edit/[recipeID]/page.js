@@ -10,6 +10,8 @@ export default function EditRecipe() {
   const router = useRouter();
   const params = useParams();
   const recipeID = params.recipeID;
+  console.log("ROUTE PARAMS:", params);
+  console.log("RECIPE ID:", recipeID);
   const [recipes, setRecipes] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
   const [pageError, setPageError] = React.useState("");
@@ -37,6 +39,8 @@ export default function EditRecipe() {
       setPageError("");
 
       try {
+        console.log("FETCHING RECIPE ID:", recipeID);
+
         const response =  await fetch(`/api/getRecipeById?recipeId=${recipeID}`);
 
         const data = await response.json();
@@ -47,7 +51,7 @@ export default function EditRecipe() {
           throw new Error(data.error)
         }
 
-        const recipe = data.recipe ?? data;
+        const recipe = data.RecipeDetails[0];
 
         const formattedRecipe = {
           id: recipe.id,
@@ -55,10 +59,10 @@ export default function EditRecipe() {
           description: recipe.description ?? "",
           image: recipe.image,
           privacy: recipe.is_public ? "Public" : "Private",
-          steps: (recipe.steps).map(step => 
+          steps: (data.steps).map(step => 
             typeof step === "string" ? step : step.instruction
           ),
-          ingredients: (recipe.ingredients).map( ingredient => 
+          ingredients: (data.ingredients).map( ingredient => 
             Array.isArray(ingredient) ? `${ingredient[0]}, ${ingredient[1]}` : `${ingredient.name}, ${ingredient.quantity}`
           )
         }
