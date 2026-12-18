@@ -78,7 +78,6 @@ export async function GET(request) {
         const recipes = rows.map((recipe) => {
             return {
                 id: recipe.id,
-                photo_id: recipe.photo_id,
                 title: recipe.title,
                 created_at: recipe.created_at,
                 updated_at: recipe.updated_at,
