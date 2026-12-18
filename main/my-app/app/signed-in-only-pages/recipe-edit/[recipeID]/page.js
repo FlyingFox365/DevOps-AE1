@@ -41,6 +41,8 @@ export default function EditRecipe() {
 
         const data = await response.json();
 
+        console.log("API RESPONSE:", data);
+
         if (!response.ok) {
           throw new Error(data.error)
         }
@@ -108,60 +110,6 @@ export default function EditRecipe() {
       ];
     });
 
-  async function deleteRecipe() {
-    if (deleting) return;
-
-    const recipe = recipes[currentSelectedRecipe];
-
-    if (!recipe) return;
-
-    if (!session?.user?.email) {
-        setSaveError("You must be logged in to delete a recipe.");
-        return;
-    }
-
-    const confirmDelete = window.confirm(
-        `Are you sure you want to delete "${recipe.name}"?`
-    );
-
-    if (!confirmDelete) return;
-
-    setDeleting(true);
-    setSaveError("");
-
-    try {
-        const response = await fetch(
-            `/api/editRecipe?recipeId=${encodeURIComponent(recipe.id)}&email=${encodeURIComponent(session.user.email)}`,
-            {
-                method: "DELETE"
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.error || "Failed to delete recipe");
-        }
-
-        console.log("Recipe deleted:", data.recipeId);
-
-        setRecipes(previous =>
-            previous.filter(
-                item => item.id !== recipe.id
-            )
-        );
-
-        router.push("/main/myRecipes");
-
-    } catch (error) {
-        console.error("Recipe deletion error:", error);
-        setSaveError(error.message);
-
-    } finally {
-        setDeleting(false);
-    }
-  }
-
     if (formattedIngredients.some(
       ingredient => !ingredient[0] || !ingredient[1]
     )) {
@@ -224,6 +172,60 @@ export default function EditRecipe() {
 
     } finally {
         setSaving(false);
+    }
+  }
+
+  async function deleteRecipe() {
+    if (deleting) return;
+
+    const recipe = recipes[currentSelectedRecipe];
+
+    if (!recipe) return;
+
+    if (!session?.user?.email) {
+        setSaveError("You must be logged in to delete a recipe.");
+        return;
+    }
+
+    const confirmDelete = window.confirm(
+        `Are you sure you want to delete "${recipe.name}"?`
+    );
+
+    if (!confirmDelete) return;
+
+    setDeleting(true);
+    setSaveError("");
+
+    try {
+        const response = await fetch(
+            `/api/editRecipe?recipeId=${encodeURIComponent(recipe.id)}&email=${encodeURIComponent(session.user.email)}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Failed to delete recipe");
+        }
+
+        console.log("Recipe deleted:", data.recipeId);
+
+        setRecipes(previous =>
+            previous.filter(
+                item => item.id !== recipe.id
+            )
+        );
+
+        router.push("/main/myRecipes");
+
+    } catch (error) {
+        console.error("Recipe deletion error:", error);
+        setSaveError(error.message);
+
+    } finally {
+        setDeleting(false);
     }
   }
 
