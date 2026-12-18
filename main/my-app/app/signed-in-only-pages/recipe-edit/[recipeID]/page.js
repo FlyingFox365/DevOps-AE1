@@ -643,8 +643,8 @@ export default function EditRecipe() {
         >
           Recipe is {recipes[currentSelectedRecipe].privacy}
         </button> }
-        <p>defaults to private</p>
       </div>
+      <p>defaults to private</p>
 
       <div className="flex flex-col md:flex-row items-center md:items-start md:gap-[200px]">
         <div>
