@@ -123,7 +123,7 @@ _Figure 2: The initial mockup plan cross-referenced throughout the project to de
 To ensure the work could be completed within the project timeline, the team arranged an initial sprint after the first session. This time was used to conceptualize the project itself, as well as divide up tasks between team members.
 
 TRELLO PICTURE HERE
-_Figure 3: The initial Trello (A Kamban Software) showing which tasks were assigned to who_
+_Figure 3: The initial Trello (A Kanban Software) showing which tasks were assigned to whom_
 
 _Figure 4: The final Trello_
 
@@ -131,7 +131,7 @@ As seen above in Figure 3, Trello was a useful tool for assigning tasks. Since a
 
 ## Weeks 1-5
 
-For the first half of the weeks, most the developers followed the plan and finished tasks efficiently. This meant that the Kamban was often being updated, with developers self-assigning extra tasks when they completed the previous ones. On the other hand, development on the back end of the site was stagnant. This is because the developer had to wait for full front end and database integration. Subconcequently, this caused issues in later week which will be discussed in the "Weeks 5-10" section.
+For the first half of the weeks, most the developers followed the plan and finished tasks efficiently. This meant that the Kanban was often being updated, with developers self-assigning extra tasks when they completed the previous ones. On the other hand, development on the back end of the site was stagnant. This is because the developer had to wait for full front end and database integration. Subconcequently, this caused issues in later week which will be discussed in the "Weeks 5-10" section.
 
 One of the first processes that took place in the coding was development of the Header, Footer and sidebars. This is due to the fact these would persist on every page, so acted as a framing mechanism for the layout and color pallet for the rest of the website. Fortunately, this was straightforward as the position of the Header and Footer - in addition to the elements nested within them such as the DishIT Icon and Profile icon - were laid out on the Figma, so the design was copied over from there.
 
@@ -204,11 +204,11 @@ _Figure 6: An example of a load test. This was done through a site called "Loads
 
 ## What could be changed or improved if the same product was attempted again?
 
-One of the improvements the development team agrees upon is a more extensive Kamban, with an emphasis on assigning more tasks to the developers immediately that cover a larger array of weeks. This would mean the backend developer had tasks to complete in earlier weeks, and would stop the last minute scramble of attempting to divide the unfinished workload equally between developers.
+One of the improvements the development team agrees upon is a more extensive Kanban, with an emphasis on assigning more tasks to the developers immediately that cover a larger array of weeks. This would mean the backend developer had tasks to complete in earlier weeks, and would stop the last minute scramble of attempting to divide the unfinished workload equally between developers.
 
 Another effective change would be increasing the frequency of sprints, but reducing their capacity for goals. This would improve the responsiveness in the agile methodology, as it means developers progress can be tracked more accurately, rather than going weeks relying on everyone to keep up with desired progress.
 
-Finally, as covered earlier, it would be ideal to include the missing features. This was more of a scope issue than a workflow issue, and continuing to utilise our Agile Methodology, these few features would be easy to achieve with a week or two extra development time.
+Finally, as covered earlier, it would be ideal to include the missing features. This was more of a scope issue than a workflow issue, and continuing to utilize our Agile Methodology, these few features would be easy to achieve with a week or two extra development time.
 
 # References
 
