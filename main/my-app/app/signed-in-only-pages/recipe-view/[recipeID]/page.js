@@ -355,93 +355,89 @@ export default function RecipePage() {
     const commentsList = dBcomments.map((comment, index) => (
         <div
             key={comment.id || index}
-            className="flex items-start gap-[5px] w-[260px] md:w-[300px] md:ml-3 rounded-xl bg-[#D9D9D9] dark:bg-[#121212] text-center border-2 border-white p-5 flex flex-col items-center justify-between relative"
+            className="w-[260px] md:w-[300px] rounded-xl bg-[#D9D9D9] dark:bg-[#121212] border-2 border-white p-3"
         >
-            <img
-                src="/placeholder-items/profile.svg"
-                alt="Guest Profile Icon"
-                className="w-[30px] h-[30px]"
-            />
+            <div className="flex items-center gap-2 mb-3">
+                <img
+                    src="/placeholder-items/profile.svg"
+                    alt="Profile Icon"
+                    className="w-[30px] h-[30px]"
+                />
 
-            <div className="w-full min-w-0">
-
-                {String(currentlyEditing) === String(comment.id) ? (
-                    <div>
-                        <textarea
-                            className="w-full min-h-[60px] resize-y rounded-lg p-2 text-black"
-                            value={editedComment}
-                            maxLength={30}
-                            onChange={(e) => {
-                                setEditedComment(e.target.value);
-                                setEditedCommentError(false);
-                            }}
-                        />
-
-                        {editedCommentError && (
-                            <p className="text-red-200 text-sm">
-                                Comment cannot be blank.
-                            </p>
-                        )}
-
-                        <div className="flex gap-2 mt-2">
-                            <button
-                                type="button"
-                                className="bg-green-600 hover:bg-green-700 text-white text-sm px-3 py-1.5 rounded-lg"
-                                onClick={() => handleEditComment(comment.id)}
-                            >
-                                Save
-                            </button>
-
-                            <button
-                                type="button"
-                                className="bg-gray-500 hover:bg-gray-600 text-white text-sm px-3 py-1.5 rounded-lg"
-                                onClick={() => {
-                                    setCurrentlyEditing("");
-                                    setEditedComment("");
-                                    setEditedCommentError(false);
-                                }}
-                            >
-                                Cancel
-                            </button>
-                        </div>
-                    </div>
-                ) : (
-                    <p className="w-full mb-[10px] text-left break-words text-black dark:text-white">
-                        {comment.body}
-                    </p>
-                )}
-
-                <p className="text-sm text-white text-left">
+                <p className="text-sm text-black dark:text-white font-semibold">
                     {comment.username}
                 </p>
+            </div>
 
-                {isLoggedIn && username === comment.username && (
-                    <div className="flex gap-2 mt-3">
+            {String(currentlyEditing) === String(comment.id) ? (
+                <div>
+                    <textarea
+                        className="w-full min-h-[60px] resize-y rounded-lg p-2 text-black"
+                        value={editedComment}
+                        maxLength={30}
+                        onChange={(e) => {
+                            setEditedComment(e.target.value);
+                            setEditedCommentError(false);
+                        }}
+                    />
+
+                    {editedCommentError && (
+                        <p className="text-red-500 text-sm">
+                            Comment cannot be blank.
+                        </p>
+                    )}
+
+                    <div className="flex gap-2 mt-2">
+                        <button
+                            type="button"
+                            className="bg-green-600 hover:bg-green-700 text-white text-sm px-3 py-1.5 rounded-lg"
+                            onClick={() => handleEditComment(comment.id)}
+                        >
+                            Save
+                        </button>
 
                         <button
                             type="button"
-                            className="flex items-center gap-1 bg-white/20 hover:bg-white/30 text-white text-sm font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                            className="bg-gray-500 hover:bg-gray-600 text-white text-sm px-3 py-1.5 rounded-lg"
                             onClick={() => {
-                                setCurrentlyEditing(comment.id);
-                                setEditedComment(comment.body);
+                                setCurrentlyEditing("");
+                                setEditedComment("");
                                 setEditedCommentError(false);
                             }}
                         >
-                            Edit
+                            Cancel
                         </button>
-
-                        <button
-                            type="button"
-                            className="flex items-center gap-1 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
-                            onClick={() => handleDeleteComment(comment.id)}
-                        >
-                            Delete
-                        </button>
-
                     </div>
-                )}
+                </div>
+            ) : (
+                <p className="w-full mb-2 text-left break-words text-black dark:text-white">
+                    {comment.body}
+                </p>
+            )}
 
-            </div>
+            {isLoggedIn && username === comment.username && (
+                <div className="flex gap-2 mt-3">
+                    <button
+                        type="button"
+                        className="bg-white/20 hover:bg-white/30 text-black dark:text-white text-sm font-semibold px-3 py-1.5 rounded-lg"
+                        onClick={() => {
+                            setCurrentlyEditing(comment.id);
+                            setEditedComment(comment.body);
+                            setEditedCommentError(false);
+                        }}
+                    >
+                        Edit
+                    </button>
+
+                    <button
+                        type="button"
+                        className="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-3 py-1.5 rounded-lg"
+                        onClick={() => handleDeleteComment(comment.id)}
+                    >
+                        Delete
+                    </button>
+                </div>
+            )}
         </div>
     ));
 
@@ -561,7 +557,7 @@ export default function RecipePage() {
                                     </p>
                                 )}
 
-                                <div className="order-7 md:order-none ml-0 md:ml-[70px] space-y-[25px] pb-[30px] mt-[15px]">
+                                <div className="order-7 md:order-none ml-0 md:ml-[70px] grid grid-cols-1 md:grid-cols-2 gap-5 mt-[15px] pb-[30px]">
                                     {commentsList}
                                 </div>
 
