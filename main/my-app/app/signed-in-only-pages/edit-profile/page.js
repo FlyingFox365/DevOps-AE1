@@ -81,7 +81,7 @@ async function updateProfilePicture(event) {
 
         formData.append("image", file);
 
-        const response = await fetch("/api/editProfilePic", {
+        const response = await fetch(`/api/editProfilePic?email=${encodeURIComponent(session.user.email)}`, {
             method: "POST",
             body: formData
         });
@@ -99,7 +99,7 @@ async function updateProfilePicture(event) {
         setPictureError(err.message);
     } finally {
         setUploadingPicture(false);
-        event.target.value = "";
+      //   event.target.value = "";
     }
 }
 
@@ -165,7 +165,7 @@ return (
                   <input
                         ref={fileInputRef}
                         type="file"
-                        accept="image/jpeg,image/png"
+                        accept="image/jpeg,image/png,image/webp"
                         onChange={updateProfilePicture}
                         // className="hidden"
                         aria-label="Choose profile picture"

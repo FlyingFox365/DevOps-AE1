@@ -19,6 +19,8 @@ export async function GET(request) {
                 c.id,
                 r.title,
                 u.username,
+                u.profile_picture_data,
+                u.profile_picture_type,
                 c.parent_comment_id,
                 c.body,
                 c.is_hidden,
@@ -33,8 +35,18 @@ export async function GET(request) {
             ORDER BY c.created_at DESC
         `, [recipeId]);
 
+        const commentsWithPictures = rows.map(comment => ({
+            id: comment.id,
+            username: comment.username,
+            body: comment.body,
+
+            profilePicture: comment.profile_picture_data
+                ? `data:${comment.profile_picture_type};base64,${Buffer.from(comment.profile_picture_data).toString("base64")}`
+                : null
+        }));
+
         return Response.json({
-            Comments: rows
+            Comments: commentsWithPictures
         });
 
     } catch (err) {

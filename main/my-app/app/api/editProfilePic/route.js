@@ -1,17 +1,15 @@
 import { pool } from "@/lib/db";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request) {
     try {
-        const session = await getServerSession(authOptions);
-
-        if (!session?.user?.email) {
+        const { searchParams } = new URL(request.url);
+        const email = searchParams.get('email');
+        if (!email) {
             return Response.json(
-                { error: "Not authenticated" },
-                { status: 401 }
+                { error: 'Email is required' },
+                { status: 400 }
             );
         }
 
@@ -53,7 +51,7 @@ export async function POST(request) {
         `, [
             buffer,
             file.type,
-            session.user.email
+            email
         ]);
 
         if (result.affectedRows === 0) {
