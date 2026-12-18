@@ -363,7 +363,7 @@ export default function RecipePage() {
                 className="w-[30px] h-[30px]"
             />
 
-            <div className="w-full min-w-0">
+            <div className="w-full min-w-0 rounded-xl bg-[#D9D9D9] dark:bg-[#121212] text-center border-2 border-white p-5 flex flex-col items-center justify-between relative">
 
                 {String(currentlyEditing) === String(comment.id) ? (
                     <div>
@@ -416,7 +416,7 @@ export default function RecipePage() {
                 </p>
 
                 {isLoggedIn && username === comment.username && (
-                    <div className="flex gap-2 mt-3 rounded-xl bg-[#D9D9D9] dark:bg-[#121212] text-center border-2 border-white p-5 flex flex-col items-center justify-between relative">
+                    <div className="flex gap-2 mt-3">
 
                         <button
                             type="button"
