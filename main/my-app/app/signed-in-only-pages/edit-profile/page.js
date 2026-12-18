@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useSession } from "next-auth/react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { signOut } from "next-auth/react";
 
 export default function EditProfile() {
@@ -10,6 +10,11 @@ const { data: session, status } = useSession();
 
 const [username, setUsername] = useState("");
 const [theme, setTheme] = useState("light");
+const [profilePicture, setProfilePicture] = useState(null);
+const [uploadingPicture, setUploadingPicture] = useState(false);
+const [pictureError, setPictureError] = useState("");
+
+const fileInputRef = useRef(null)
 
 useEffect(() => {
       if (session?.user) {
@@ -17,6 +22,86 @@ useEffect(() => {
             setTheme(session.user.theme);
       }
 }, [session]);
+
+useEffect(() => {
+      if (!session?.user?.email) {
+            setProfilePicture(null);
+            return;
+      }
+
+      let cancelled = false;
+
+      async function getProfilePicture() {
+            try {
+                  const response = await fetch(`/api/getProfilePic?email=${encodeURIComponent(session.user.email)}`);
+
+                  if (!response.ok) {
+                        throw new Error("Failed to retrive profile picture");
+                  }
+
+                  const data = await response.json();
+
+                  if (!cancelled) {
+                        setProfilePicture(data.image);
+                  }
+            } catch (err) {
+                  console.error("Profile Picture error: ", err);
+            }
+      }
+      getProfilePicture();
+
+      return() => {
+            cancelled = true
+      }
+}, [session?.user?.email])
+
+async function updateProfilePicture(event) {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    setPictureError("");
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        setPictureError("Please select a JPEG, PNG or webp image.");
+        event.target.value = "";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        setPictureError("Image must be smaller than 5MB.");
+        event.target.value = "";
+        return;
+    }
+
+    setUploadingPicture(true);
+
+    try {
+        const formData = new FormData();
+
+        formData.append("image", file);
+
+        const response = await fetch("/api/editProfilePic", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Failed to upload image");
+        }
+
+        setProfilePicture(data.image);
+
+    } catch (err) {
+        console.error("Failed to update profile picture:", err);
+        setPictureError(err.message);
+    } finally {
+        setUploadingPicture(false);
+        event.target.value = "";
+    }
+}
 
 if (status === "loading") {
       return <p>Loading...</p>;
@@ -69,18 +154,30 @@ return (
             <div className="relative w-full md:w-1/3 flex flex-col items-center justify-center">
                   
                   <Image
-                        src="/ui-buttons/profile-icon.png"
+                        src={profilePicture || "/ui-buttons/profile-icon.png"}
                         alt="Manage Profile Icon"
                         width={300}
                         height={300}
-                        className="object-contain h-full w-auto"
+                        className="w-[300px] h-[300px] rounded-full object-cover"
+                        unoptimized
+                  />
+
+                  <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/jpeg,image/png"
+                        onChange={updateProfilePicture}
+                        className="hidden"
+                        aria-label="Choose profile picture"
                   />
 
                   <button
                         type="button"
+                        disabled={uploadingPicture}
                         className="cursor-pointer border-0 bg-[#7E7AE6] text-white hover:bg-[#6B68D8] dark:bg-[#D911CB] dark:hover:bg-[#A60D9B] absolute -bottom-4 md:bottom-5 px-4 py-1 md:px-10 md:py-3"
+                        onClick={() => fileInputRef.current?.click()}
                   >
-                        Change
+                        {uploadingPicture ? "Uploading..." : "Change"}
                   </button>
 
             </div>
@@ -115,6 +212,12 @@ return (
                         >
                         Locked
                         </button>
+
+                        {pictureError && (
+                              <p role="alert" className="text-red-600 text-sm mt-5">
+                                    {pictureError}
+                              </p>
+                              )}
                   </div>
 
                   <div className="flex flex-col justify-center items-center py-1">
